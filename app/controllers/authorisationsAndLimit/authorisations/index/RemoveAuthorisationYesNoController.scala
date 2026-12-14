@@ -36,13 +36,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveAuthorisationYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveAuthorisationYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveAuthorisationYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -59,30 +59,34 @@ class RemoveAuthorisationYesNoController @Inject() (
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, authorisationIndex: Index): Action[AnyContent] = actions
     .requireIndex(lrn, AuthorisationSection(authorisationIndex), addAnother(lrn, mode))
-    .andThen(getMandatoryPage.getFirst(AuthorisationTypePage(authorisationIndex), InferredAuthorisationTypePage(authorisationIndex))) {
-      implicit request =>
-        Ok(view(form, lrn, mode, authorisationIndex, authType.forDisplay))
-    }
+    .andThen(
+      getMandatoryPage
+        .getFirst(AuthorisationTypePage(authorisationIndex), InferredAuthorisationTypePage(authorisationIndex))
+    )(implicit request => Ok(view(form, lrn, mode, authorisationIndex, authType.forDisplay)))
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, authorisationIndex: Index): Action[AnyContent] = actions
     .requireIndex(lrn, AuthorisationSection(authorisationIndex), addAnother(lrn, mode))
-    .andThen(getMandatoryPage.getFirst(AuthorisationTypePage(authorisationIndex), InferredAuthorisationTypePage(authorisationIndex)))
-    .async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, authorisationIndex, authType.forDisplay))),
-            {
-              case true =>
-                AuthorisationSection(authorisationIndex)
-                  .removeFromUserAnswers()
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateTo(addAnother(lrn, mode))
-              case false =>
-                Future.successful(Redirect(addAnother(lrn, mode)))
-            }
-          )
+    .andThen(
+      getMandatoryPage
+        .getFirst(AuthorisationTypePage(authorisationIndex), InferredAuthorisationTypePage(authorisationIndex))
+    )
+    .async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, lrn, mode, authorisationIndex, authType.forDisplay))),
+          {
+            case true =>
+              AuthorisationSection(authorisationIndex)
+                .removeFromUserAnswers()
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateTo(addAnother(lrn, mode))
+            case false =>
+              Future.successful(Redirect(addAnother(lrn, mode)))
+          }
+        )
     }
+
 }

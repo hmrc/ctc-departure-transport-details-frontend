@@ -36,19 +36,19 @@ class RemoveDepartureMeansOfTransportYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "transportMeans.departure.removeTransportMeansOfDepartureYesNo"
 
-  behave like pageWithTitle(index.display)
+  behave.like(pageWithTitle(index.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Departure means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Departure means of transport"))
 
-  behave like pageWithHeading(index.display)
+  behave.like(pageWithHeading(index.display))
 
-  behave like pageWithRadioItems(args = Seq(index.display))
+  behave.like(pageWithRadioItems(args = Seq(index.display)))
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when inset text undefined" - {
     val view = injector
@@ -56,6 +56,7 @@ class RemoveDepartureMeansOfTransportYesNoViewSpec extends YesNoViewBehaviours {
       .apply(form, lrn, mode, index, None)(fakeRequest, messages)
     val doc = parseView(view)
 
-    behave like pageWithoutInsetText(doc)
+    behave.like(pageWithoutInsetText(doc))
   }
+
 }

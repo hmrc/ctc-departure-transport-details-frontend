@@ -29,8 +29,8 @@ import pages.sections.equipment.EquipmentSection
 import play.api.i18n.Messages
 
 case class EquipmentDomain(
-  containerId: Option[String],
-  seals: Option[SealsDomain]
+    containerId: Option[String],
+    seals: Option[SealsDomain]
 )(index: Index)
     extends JourneyDomainModel {
 
@@ -106,4 +106,5 @@ object EquipmentDomain {
         ).map(EquipmentDomain.apply(_, _)(equipmentIndex))
     }
   }
+
 }

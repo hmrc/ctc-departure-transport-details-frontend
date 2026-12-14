@@ -29,15 +29,15 @@ class AddVehicleCountryYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "transportMeans.departure.addVehicleCountryYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Departure means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Departure means of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

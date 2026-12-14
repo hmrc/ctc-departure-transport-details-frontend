@@ -25,7 +25,10 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import play.api.data.FormError
 
-class AuthorisationReferenceNumberFormProviderSpec extends StringFieldBehaviours with SpecBase with AppWithDefaultMockFixtures {
+class AuthorisationReferenceNumberFormProviderSpec
+    extends StringFieldBehaviours
+    with SpecBase
+    with AppWithDefaultMockFixtures {
 
   private val authorisationType = arbitrary[AuthorisationType].sample.value
   private val prefix            = Gen.alphaNumStr.sample.value
@@ -41,30 +44,39 @@ class AuthorisationReferenceNumberFormProviderSpec extends StringFieldBehaviours
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(maxAuthorisationRefNumberLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(maxAuthorisationRefNumberLength)
+      )
     )
 
-    behave like fieldWithMaxLength(
-      form,
-      fieldName,
-      maxLength = maxAuthorisationRefNumberLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(maxAuthorisationRefNumberLength))
+    behave.like(
+      fieldWithMaxLength(
+        form,
+        fieldName,
+        maxLength = maxAuthorisationRefNumberLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(maxAuthorisationRefNumberLength))
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey, Seq(dynamicTitle))
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey, Seq(dynamicTitle))
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form,
-      fieldName,
-      error = FormError(fieldName, invalidKey, Seq(alphaNumericRegex.regex)),
-      maxAuthorisationRefNumberLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form,
+        fieldName,
+        error = FormError(fieldName, invalidKey, Seq(alphaNumericRegex.regex)),
+        maxAuthorisationRefNumberLength
+      )
     )
   }
+
 }

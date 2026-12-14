@@ -31,4 +31,5 @@ case class IdentificationNumberPage(index: Index) extends QuestionPage[String] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.IdentificationNumberController.onPageLoad(userAnswers.lrn, mode, index))
+
 }

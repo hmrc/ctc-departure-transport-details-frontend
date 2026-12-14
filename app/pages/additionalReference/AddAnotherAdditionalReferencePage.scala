@@ -31,4 +31,5 @@ case object AddAnotherAdditionalReferencePage extends AddAnotherPage {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherAdditionalReferenceController.onPageLoad(userAnswers.lrn, mode))
+
 }

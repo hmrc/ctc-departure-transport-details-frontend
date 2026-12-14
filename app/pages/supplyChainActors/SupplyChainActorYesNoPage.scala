@@ -40,4 +40,5 @@ case object SupplyChainActorYesNoPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(SupplyChainActorsSection)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

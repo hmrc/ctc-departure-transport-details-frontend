@@ -33,11 +33,11 @@ class CheckYourAnswersViewSpec extends CheckYourAnswersViewBehaviours {
 
   override val prefix: String = "transportMeans.active.checkYourAnswers"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Border means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Border means of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 }

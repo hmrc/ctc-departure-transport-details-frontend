@@ -28,23 +28,25 @@ class RemoveSupplyChainActorViewSpec extends YesNoViewBehaviours {
   private val insetText = Gen.alphaNumStr.sample.value
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[RemoveSupplyChainActorView].apply(form, lrn, NormalMode, index, Some(insetText))(fakeRequest, messages)
+    injector
+      .instanceOf[RemoveSupplyChainActorView]
+      .apply(form, lrn, NormalMode, index, Some(insetText))(fakeRequest, messages)
 
   override val prefix: String = "supplyChainActors.index.removeSupplyChainActor"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Supply chain actor")
+  behave.like(pageWithSectionCaption("Transport details - Supply chain actor"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when inset text undefined" - {
     val view = injector
@@ -52,6 +54,7 @@ class RemoveSupplyChainActorViewSpec extends YesNoViewBehaviours {
       .apply(form, lrn, NormalMode, activeIndex, None)(fakeRequest, messages)
     val doc = parseView(view)
 
-    behave like pageWithoutInsetText(doc)
+    behave.like(pageWithoutInsetText(doc))
   }
+
 }

@@ -29,4 +29,5 @@ class PaymentMethodPageSpec extends PageBehaviours {
 
     beRemovable[PaymentMethod](PaymentMethodPage)
   }
+
 }

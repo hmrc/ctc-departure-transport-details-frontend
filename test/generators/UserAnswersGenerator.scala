@@ -25,7 +25,11 @@ import models.journeyDomain.authorisationsAndLimit.limit.LimitDomain
 import models.journeyDomain.equipment.seal.SealDomain
 import models.journeyDomain.equipment.{EquipmentDomain, EquipmentsDomain}
 import models.journeyDomain.supplyChainActors.SupplyChainActorDomain
-import models.journeyDomain.transportMeans.{TransportMeansActiveDomain, TransportMeansDepartureDomain, TransportMeansDomain}
+import models.journeyDomain.transportMeans.{
+  TransportMeansActiveDomain,
+  TransportMeansDepartureDomain,
+  TransportMeansDomain
+}
 import models.journeyDomain.{PreRequisitesDomain, TransportDomain}
 import models.{EoriNumber, Index, LocalReferenceNumber, RichJsObject, SubmissionState, UserAnswers}
 import org.scalacheck.Arbitrary.arbitrary
@@ -45,7 +49,7 @@ trait UserAnswersGenerator extends UserAnswersEntryGenerators {
     }
 
   protected def buildUserAnswers[T](
-    initialUserAnswers: UserAnswers
+      initialUserAnswers: UserAnswers
   )(implicit userAnswersReader: UserAnswersReader[T]): Gen[UserAnswers] = {
 
     def rec(userAnswers: UserAnswers): Gen[UserAnswers] =
@@ -53,11 +57,10 @@ trait UserAnswersGenerator extends UserAnswersEntryGenerators {
         case Left(ReaderError(page, _, _)) =>
           generateAnswer
             .apply(page)
-            .map {
-              value =>
-                userAnswers.copy(
-                  data = userAnswers.data.setObject(page.path, value).getOrElse(userAnswers.data)
-                )
+            .map { value =>
+              userAnswers.copy(
+                data = userAnswers.data.setObject(page.path, value).getOrElse(userAnswers.data)
+              )
             }
             .flatMap(rec)
         case Right(_) => Gen.const(userAnswers)
@@ -124,7 +127,10 @@ trait UserAnswersGenerator extends UserAnswersEntryGenerators {
       AdditionalReferenceDomain.userAnswersReader(additionalReferenceIndex).apply(Nil)
     )
 
-  def arbitraryAdditionalInformationAnswers(userAnswers: UserAnswers, additionalInformationIndex: Index): Gen[UserAnswers] =
+  def arbitraryAdditionalInformationAnswers(
+      userAnswers: UserAnswers,
+      additionalInformationIndex: Index
+  ): Gen[UserAnswers] =
     buildUserAnswers[AdditionalInformationDomain](userAnswers)(
       AdditionalInformationDomain.userAnswersReader(additionalInformationIndex).apply(Nil)
     )

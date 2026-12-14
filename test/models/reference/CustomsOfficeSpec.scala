@@ -28,82 +28,70 @@ class CustomsOfficeSpec extends SpecBase with ScalaCheckPropertyChecks {
   "CustomsOffice" - {
 
     "must serialise" - {
-      "when phone number defined" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr) {
-          (id, name, phoneNumber) =>
-            val customsOffice = CustomsOffice(id, name, Some(phoneNumber))
-            Json.toJson(customsOffice) mustEqual Json.parse(s"""
-                |{
-                |  "id": "$id",
-                |  "name": "$name",
-                |  "phoneNumber": "$phoneNumber"
-                |}
-                |""".stripMargin)
+      "when phone number defined" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr) { (id, name, phoneNumber) =>
+          val customsOffice = CustomsOffice(id, name, Some(phoneNumber))
+          Json.toJson(customsOffice) mustEqual Json.parse(s"""
+                                                             |{
+                                                             |  "id": "$id",
+                                                             |  "name": "$name",
+                                                             |  "phoneNumber": "$phoneNumber"
+                                                             |}
+                                                             |""".stripMargin)
         }
-      }
 
-      "when phone number undefined" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (id, name) =>
-            val customsOffice = CustomsOffice(id, name, None)
-            Json.toJson(customsOffice) mustEqual Json.parse(s"""
-                |{
-                |  "id": "$id",
-                |  "name": "$name"
-                |}
-                |""".stripMargin)
+      "when phone number undefined" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (id, name) =>
+          val customsOffice = CustomsOffice(id, name, None)
+          Json.toJson(customsOffice) mustEqual Json.parse(s"""
+                                                             |{
+                                                             |  "id": "$id",
+                                                             |  "name": "$name"
+                                                             |}
+                                                             |""".stripMargin)
         }
-      }
     }
 
     "must deserialise" - {
-      "when phone number defined" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr) {
-          (id, name, phoneNumber) =>
-            val customsOffice = CustomsOffice(id, name, Some(phoneNumber))
-            Json
-              .parse(s"""
-                |{
-                |  "id": "$id",
-                |  "name": "$name",
-                |  "phoneNumber": "$phoneNumber"
-                |}
-                |""".stripMargin)
-              .as[CustomsOffice] mustEqual customsOffice
+      "when phone number defined" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.alphaNumStr) { (id, name, phoneNumber) =>
+          val customsOffice = CustomsOffice(id, name, Some(phoneNumber))
+          Json
+            .parse(s"""
+                      |{
+                      |  "id": "$id",
+                      |  "name": "$name",
+                      |  "phoneNumber": "$phoneNumber"
+                      |}
+                      |""".stripMargin)
+            .as[CustomsOffice] mustEqual customsOffice
         }
-      }
 
-      "when phone number undefined" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (id, name) =>
-            val customsOffice = CustomsOffice(id, name, None)
-            Json
-              .parse(s"""
-                |{
-                |  "id": "$id",
-                |  "name": "$name"
-                |}
-                |""".stripMargin)
-              .as[CustomsOffice] mustEqual customsOffice
+      "when phone number undefined" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (id, name) =>
+          val customsOffice = CustomsOffice(id, name, None)
+          Json
+            .parse(s"""
+                      |{
+                      |  "id": "$id",
+                      |  "name": "$name"
+                      |}
+                      |""".stripMargin)
+            .as[CustomsOffice] mustEqual customsOffice
         }
-      }
     }
 
-    "must convert to select item" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[Boolean]) {
-        (id, name, selected) =>
-          val customsOffice = CustomsOffice(id, name, None)
-          customsOffice.toSelectItem(selected) mustEqual SelectItem(Some(id), s"$name ($id)", selected)
+    "must convert to select item" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[Boolean]) { (id, name, selected) =>
+        val customsOffice = CustomsOffice(id, name, None)
+        customsOffice.toSelectItem(selected) mustEqual SelectItem(Some(id), s"$name ($id)", selected)
       }
-    }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (id, name) =>
-          val customsOffice = CustomsOffice(id, name, None)
-          customsOffice.toString mustEqual s"$name ($id)"
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (id, name) =>
+        val customsOffice = CustomsOffice(id, name, None)
+        customsOffice.toString mustEqual s"$name ($id)"
       }
-    }
   }
 
 }

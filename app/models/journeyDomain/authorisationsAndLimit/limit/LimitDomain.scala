@@ -28,4 +28,5 @@ object LimitDomain {
 
   implicit val userAnswersReader: Read[LimitDomain] =
     LimitDatePage.reader.map(LimitDomain.apply)
+
 }

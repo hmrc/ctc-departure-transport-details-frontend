@@ -25,4 +25,5 @@ object Format {
     def formatAsString: String = localDate.format(DateTimeFormatter.ofPattern("d MMMM yyyy"))
     def formatForText: String  = localDate.format(DateTimeFormatter.ofPattern("dd MM yyyy"))
   }
+
 }

@@ -26,9 +26,13 @@ import uk.gov.hmrc.http.HeaderCarrier
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class MeansOfTransportIdentificationTypesService @Inject() (referenceDataConnector: ReferenceDataConnector)(implicit ec: ExecutionContext) {
+class MeansOfTransportIdentificationTypesService @Inject() (referenceDataConnector: ReferenceDataConnector)(
+    implicit ec: ExecutionContext
+) {
 
-  def getMeansOfTransportIdentificationTypes(inlandMode: Option[InlandMode])(implicit hc: HeaderCarrier): Future[Seq[Identification]] =
+  def getMeansOfTransportIdentificationTypes(
+      inlandMode: Option[InlandMode]
+  )(implicit hc: HeaderCarrier): Future[Seq[Identification]] =
     referenceDataConnector
       .getMeansOfTransportIdentificationTypes()
       .map(_.resolve())
@@ -36,11 +40,13 @@ class MeansOfTransportIdentificationTypesService @Inject() (referenceDataConnect
       .map(filter(_, inlandMode))
 
   private def filter(
-    identificationTypes: Seq[Identification],
-    inlandMode: Option[InlandMode]
+      identificationTypes: Seq[Identification],
+      inlandMode: Option[InlandMode]
   ): Seq[Identification] =
     inlandMode match {
-      case Some(InlandMode(code, _)) if code != Fixed && code != Unknown => identificationTypes.filter(_.code.startsWith(code))
-      case _                                                             => identificationTypes.filterNot(_.code == UnknownIdentification)
+      case Some(InlandMode(code, _)) if code != Fixed && code != Unknown =>
+        identificationTypes.filter(_.code.startsWith(code))
+      case _ => identificationTypes.filterNot(_.code == UnknownIdentification)
     }
+
 }

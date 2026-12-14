@@ -38,4 +38,5 @@ case object AddDepartureTransportMeansYesNoPage extends QuestionPage[Boolean] {
     case Some(false) => userAnswers.remove(DeparturesSection)
     case _           => super.cleanup(value, userAnswers)
   }
+
 }

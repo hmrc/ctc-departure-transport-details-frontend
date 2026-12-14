@@ -33,24 +33,22 @@ class IdentificationPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when answer changes" - {
-        "must remove identification number and vehicle country" in {
-          forAll(arbitrary[Identification]) {
-            identification =>
-              val userAnswers = emptyUserAnswers
-                .setValue(IdentificationPage(departureIndex), identification)
-                .setValue(MeansIdentificationNumberPage(departureIndex), arbitrary[String].sample.value)
-                .setValue(VehicleCountryPage(departureIndex), arbitrary[Nationality].sample.value)
+        "must remove identification number and vehicle country" in
+          forAll(arbitrary[Identification]) { identification =>
+            val userAnswers = emptyUserAnswers
+              .setValue(IdentificationPage(departureIndex), identification)
+              .setValue(MeansIdentificationNumberPage(departureIndex), arbitrary[String].sample.value)
+              .setValue(VehicleCountryPage(departureIndex), arbitrary[Nationality].sample.value)
 
-              forAll(arbitrary[Identification].retryUntil(_ != identification)) {
-                differentIdentification =>
-                  val result = userAnswers.setValue(IdentificationPage(departureIndex), differentIdentification)
+            forAll(arbitrary[Identification].retryUntil(_ != identification)) { differentIdentification =>
+              val result = userAnswers.setValue(IdentificationPage(departureIndex), differentIdentification)
 
-                  result.get(MeansIdentificationNumberPage(departureIndex)) must not be defined
-                  result.get(VehicleCountryPage(departureIndex)) must not be defined
-              }
+              result.get(MeansIdentificationNumberPage(departureIndex)) must not be defined
+              result.get(VehicleCountryPage(departureIndex)) must not be defined
+            }
           }
-        }
       }
     }
   }
+
 }

@@ -37,14 +37,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AuthorisationTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: AuthorisationNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AuthorisationTypeView,
-  service: AuthorisationTypesService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: AuthorisationNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AuthorisationTypeView,
+    service: AuthorisationTypesService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -52,8 +52,8 @@ class AuthorisationTypeController @Inject() (
   private def form(authorisationTypes: Seq[AuthorisationType]): Form[AuthorisationType] =
     formProvider[AuthorisationType]("authorisations.authorisationType", authorisationTypes)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, authorisationIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, authorisationIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       service.getAuthorisationTypes(request.userAnswers, Some(authorisationIndex)).flatMap {
         case authorisationType :: Nil =>
           redirect(mode, authorisationIndex, InferredAuthorisationTypePage.apply, authorisationType)
@@ -65,28 +65,30 @@ class AuthorisationTypeController @Inject() (
 
           Future.successful(Ok(view(preparedForm, lrn, authorisationTypes, mode, authorisationIndex)))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, authorisationIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getAuthorisationTypes(request.userAnswers, Some(authorisationIndex)).flatMap {
-        authorisationTypesList =>
-          form(authorisationTypesList)
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, authorisationTypesList, mode, authorisationIndex))),
-              value => redirect(mode, authorisationIndex, AuthorisationTypePage.apply, value)
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, authorisationIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getAuthorisationTypes(request.userAnswers, Some(authorisationIndex)).flatMap { authorisationTypesList =>
+        form(authorisationTypesList)
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future
+                .successful(BadRequest(view(formWithErrors, lrn, authorisationTypesList, mode, authorisationIndex))),
+            value => redirect(mode, authorisationIndex, AuthorisationTypePage.apply, value)
+          )
       }
-  }
+    }
 
   private def redirect(
-    mode: Mode,
-    index: Index,
-    page: Index => QuestionPage[AuthorisationType],
-    value: AuthorisationType
+      mode: Mode,
+      index: Index,
+      page: Index => QuestionPage[AuthorisationType],
+      value: AuthorisationType
   )(implicit request: DataRequest[?]): Future[Result] = {
     val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
     page(index).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
   }
+
 }

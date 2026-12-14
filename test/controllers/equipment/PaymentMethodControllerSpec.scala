@@ -154,4 +154,5 @@ class PaymentMethodControllerSpec extends SpecBase with AppWithDefaultMockFixtur
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

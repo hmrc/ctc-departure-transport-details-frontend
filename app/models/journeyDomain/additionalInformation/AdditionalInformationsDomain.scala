@@ -23,7 +23,7 @@ import pages.sections.additionalInformation.AdditionalInformationListSection
 import models.journeyDomain.RichRead
 
 case class AdditionalInformationsDomain(
-  value: Seq[AdditionalInformationDomain]
+    value: Seq[AdditionalInformationDomain]
 ) extends JourneyDomainModel {
 
   override def page(userAnswers: UserAnswers): Option[Section[?]] = Some(AdditionalInformationListSection)
@@ -42,4 +42,5 @@ object AdditionalInformationsDomain {
 
     additionalInformationsReader.map(AdditionalInformationsDomain.apply)
   }
+
 }

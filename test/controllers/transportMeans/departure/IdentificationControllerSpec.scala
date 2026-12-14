@@ -44,19 +44,25 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
   private val identificationTypes = arbitrary[Seq[Identification]].sample.value
   private val identification      = identificationTypes.head
 
-  private val formProvider             = new EnumerableFormProvider()
-  private val form                     = formProvider[Identification]("transportMeans.departure.identification", identificationTypes)
-  private val mode                     = NormalMode
+  private val formProvider = new EnumerableFormProvider()
+  private val form = formProvider[Identification]("transportMeans.departure.identification", identificationTypes)
+  private val mode = NormalMode
   private lazy val identificationRoute = routes.IdentificationController.onPageLoad(lrn, mode, departureIndex).url
-  private val identificationViewModel  = new IdentificationViewModel(Some(Identification(Road, "test")), departureIndex, Some(InlandMode("code", "desc")))
+
+  private val identificationViewModel =
+    new IdentificationViewModel(Some(Identification(Road, "test")), departureIndex, Some(InlandMode("code", "desc")))
 
   private val mockMeansOfIdentificationTypesService = mock[MeansOfTransportIdentificationTypesService]
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[TransportMeansDepartureNavigatorProvider]).toInstance(fakeTransportMeansDepartureNavigatorProvider))
-      .overrides(bind(classOf[MeansOfTransportIdentificationTypesService]).toInstance(mockMeansOfIdentificationTypesService))
+      .overrides(
+        bind(classOf[TransportMeansDepartureNavigatorProvider]).toInstance(fakeTransportMeansDepartureNavigatorProvider)
+      )
+      .overrides(
+        bind(classOf[MeansOfTransportIdentificationTypesService]).toInstance(mockMeansOfIdentificationTypesService)
+      )
 
   private val inlandMode = arbitrary[InlandMode](arbitraryNonRoadInlandMode).sample.value
 
@@ -66,7 +72,8 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
   override def beforeEach(): Unit = {
     super.beforeEach()
     reset(mockMeansOfIdentificationTypesService)
-    when(mockMeansOfIdentificationTypesService.getMeansOfTransportIdentificationTypes(any())(any())).thenReturn(Future.successful(identificationTypes))
+    when(mockMeansOfIdentificationTypesService.getMeansOfTransportIdentificationTypes(any())(any()))
+      .thenReturn(Future.successful(identificationTypes))
   }
 
   "Identification Controller" - {
@@ -103,7 +110,10 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, lrn, identificationTypes, mode, departureIndex, identificationViewModel)(request, messages).toString
+        view(filledForm, lrn, identificationTypes, mode, departureIndex, identificationViewModel)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
@@ -136,7 +146,10 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, lrn, identificationTypes, mode, departureIndex, identificationViewModel)(request, messages).toString
+        view(boundForm, lrn, identificationTypes, mode, departureIndex, identificationViewModel)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -165,4 +178,5 @@ class IdentificationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

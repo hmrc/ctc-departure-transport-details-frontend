@@ -21,8 +21,8 @@ import models.journeyDomain.JourneyDomainModel
 import pages.carrierDetails._
 
 case class CarrierDetailsDomain(
-  identificationNumber: String,
-  contactPerson: Option[ContactPersonDomain]
+    identificationNumber: String,
+    contactPerson: Option[ContactPersonDomain]
 ) extends JourneyDomainModel
 
 object CarrierDetailsDomain {

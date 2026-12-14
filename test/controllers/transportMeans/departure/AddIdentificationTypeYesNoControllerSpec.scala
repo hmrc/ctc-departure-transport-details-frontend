@@ -36,13 +36,20 @@ import views.html.transportMeans.departure.AddIdentificationTypeYesNoView
 
 import scala.concurrent.Future
 
-class AddIdentificationTypeYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddIdentificationTypeYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
-  private val formProvider                         = new YesNoFormProvider()
-  private val form                                 = formProvider("transportMeans.departure.addIdentificationTypeYesNo")
-  private val mode                                 = NormalMode
-  private lazy val addIdentificationTypeYesNoRoute = routes.AddIdentificationTypeYesNoController.onPageLoad(lrn, mode, departureIndex).url
-  private val addInlandModeYesNo                   = arbitrary[Boolean].sample.value
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("transportMeans.departure.addIdentificationTypeYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addIdentificationTypeYesNoRoute =
+    routes.AddIdentificationTypeYesNoController.onPageLoad(lrn, mode, departureIndex).url
+
+  private val addInlandModeYesNo = arbitrary[Boolean].sample.value
 
   private val viewModel = AddIdentificationTypeViewModel(addInlandModeYesNo)
 
@@ -159,4 +166,5 @@ class AddIdentificationTypeYesNoControllerSpec extends SpecBase with AppWithDefa
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -31,4 +31,5 @@ case object AddAnotherBorderTransportPage extends AddAnotherPage {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherBorderTransportController.onPageLoad(userAnswers.lrn, mode))
+
 }

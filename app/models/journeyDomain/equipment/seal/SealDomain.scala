@@ -26,7 +26,7 @@ import pages.sections.equipment.SealsSection
 import play.api.mvc.Call
 
 case class SealDomain(
-  identificationNumber: String
+    identificationNumber: String
 )(equipmentIndex: Index, sealIndex: Index)
     extends JourneyDomainModel {
 
@@ -39,10 +39,12 @@ case class SealDomain(
       case CompletingJourney =>
         SealsSection(equipmentIndex).route(userAnswers, mode)
     }
+
 }
 
 object SealDomain {
 
   implicit def userAnswersReader(equipmentIndex: Index, sealIndex: Index): Read[SealDomain] =
     IdentificationNumberPage(equipmentIndex, sealIndex).reader.map(SealDomain(_)(equipmentIndex, sealIndex))
+
 }

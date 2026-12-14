@@ -44,4 +44,5 @@ class SupplyChainActorYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

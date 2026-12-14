@@ -32,17 +32,24 @@ import views.html.transportMeans.active.AddVehicleIdentificationNumberYesNoView
 
 import scala.concurrent.Future
 
-class AddVehicleIdentificationNumberYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
+class AddVehicleIdentificationNumberYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar {
 
-  private val formProvider                                  = new YesNoFormProvider()
-  private val form                                          = formProvider("transportMeans.active.addVehicleIdentificationNumberYesNo")
-  private val mode                                          = NormalMode
-  private lazy val addVehicleIdentificationNumberYesNoRoute = routes.AddVehicleIdentificationNumberYesNoController.onPageLoad(lrn, mode, activeIndex).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("transportMeans.active.addVehicleIdentificationNumberYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addVehicleIdentificationNumberYesNoRoute =
+    routes.AddVehicleIdentificationNumberYesNoController.onPageLoad(lrn, mode, activeIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[TransportMeansActiveNavigatorProvider]).toInstance(fakeTransportMeansActiveNavigatorProvider))
+      .overrides(
+        bind(classOf[TransportMeansActiveNavigatorProvider]).toInstance(fakeTransportMeansActiveNavigatorProvider)
+      )
 
   "AddVehicleIdentificationNumberYesNo Controller" - {
 
@@ -140,4 +147,5 @@ class AddVehicleIdentificationNumberYesNoControllerSpec extends SpecBase with Ap
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

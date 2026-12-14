@@ -33,14 +33,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ContainerIndicatorController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportNavigatorProvider,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: OptionalYesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: ContainerIndicatorView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportNavigatorProvider,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: OptionalYesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: ContainerIndicatorView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -49,29 +49,32 @@ class ContainerIndicatorController @Inject() (
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
-    .andThen(getMandatoryPage(AdditionalDeclarationTypePage)) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(ContainerIndicatorPage) match {
-          case None        => form
-          case Some(value) => form.fill(value)
-        }
+    .andThen(getMandatoryPage(AdditionalDeclarationTypePage)) { implicit request =>
+      val preparedForm = request.userAnswers.get(ContainerIndicatorPage) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
 
-        Ok(view(preparedForm, lrn, mode, request.arg))
+      Ok(view(preparedForm, lrn, mode, request.arg))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(AdditionalDeclarationTypePage))
-    .async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, request.arg))),
-            value => {
-              val navigator: UserAnswersNavigator = navigatorProvider(mode)
-              ContainerIndicatorPage.writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-            }
-          )
+    .async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, request.arg))),
+          value => {
+            val navigator: UserAnswersNavigator = navigatorProvider(mode)
+            ContainerIndicatorPage
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
+          }
+        )
     }
+
 }

@@ -34,7 +34,7 @@ import scala.concurrent.Future
 class MeansOfTransportIdentificationTypesActiveServiceSpec extends SpecBase with BeforeAndAfterEach with Generators {
 
   private val mockRefDataConnector: ReferenceDataConnector = mock[ReferenceDataConnector]
-  private val service                                      = new MeansOfTransportIdentificationTypesActiveService(mockRefDataConnector)
+  private val service = new MeansOfTransportIdentificationTypesActiveService(mockRefDataConnector)
 
   private val borderModeOfTransport = arbitrary[BorderMode].sample.value
 
@@ -123,7 +123,9 @@ class MeansOfTransportIdentificationTypesActiveServiceSpec extends SpecBase with
           when(mockRefDataConnector.getMeansOfTransportIdentificationTypesActive()(any(), any()))
             .thenReturn(Future.successful(Right(identifications)))
 
-          service.getMeansOfTransportIdentificationTypesActive(Index(1), Some(borderModeOfTransport)).futureValue mustEqual
+          service
+            .getMeansOfTransportIdentificationTypesActive(Index(1), Some(borderModeOfTransport))
+            .futureValue mustEqual
             Seq(identification6, identification5, identification4, identification3, identification2, identification1)
 
           verify(mockRefDataConnector).getMeansOfTransportIdentificationTypesActive()(any(), any())
@@ -131,4 +133,5 @@ class MeansOfTransportIdentificationTypesActiveServiceSpec extends SpecBase with
       }
     }
   }
+
 }

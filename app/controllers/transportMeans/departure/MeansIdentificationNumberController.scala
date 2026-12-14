@@ -33,22 +33,22 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class MeansIdentificationNumberController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportMeansDepartureNavigatorProvider,
-  formProvider: DepartureTransportMeansIdentificationNumberFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: MeansIdentificationNumberView,
-  viewModelProvider: MeansIdentificationNumberViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportMeansDepartureNavigatorProvider,
+    formProvider: DepartureTransportMeansIdentificationNumberFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: MeansIdentificationNumberView,
+    viewModelProvider: MeansIdentificationNumberViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val prefix = "transportMeans.departure.meansIdentificationNumber"
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val form      = formProvider(prefix)
       val viewModel = viewModelProvider.apply(request.userAnswers, departureIndex)
       val preparedForm = request.userAnswers.get(MeansIdentificationNumberPage(departureIndex)) match {
@@ -56,10 +56,10 @@ class MeansIdentificationNumberController @Inject() (
         case Some(value) => form.fill(value)
       }
       Ok(view(preparedForm, lrn, mode, viewModel, departureIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val form = formProvider(prefix)
       form
         .bindFromRequest()
@@ -70,10 +70,14 @@ class MeansIdentificationNumberController @Inject() (
           },
           value => {
             val navigator: UserAnswersNavigator = navigatorProvider(mode, departureIndex)
-            MeansIdentificationNumberPage(departureIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
+            MeansIdentificationNumberPage(departureIndex)
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
           }
         )
 
-  }
+    }
 
 }

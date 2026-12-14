@@ -38,13 +38,11 @@ trait OptionalBooleanFieldBehaviours extends FieldBehaviours {
       result.value.value mustEqual OptionalBoolean.maybe
     }
 
-    "must not bind non-booleans" in {
-
-      forAll(nonOptionalBooleans -> "nonOptionalBoolean") {
-        nonBoolean =>
-          val result = form.bind(Map(fieldName -> nonBoolean)).apply(fieldName)
-          result.errors mustEqual Seq(invalidError)
+    "must not bind non-booleans" in
+      forAll(nonOptionalBooleans -> "nonOptionalBoolean") { nonBoolean =>
+        val result = form.bind(Map(fieldName -> nonBoolean)).apply(fieldName)
+        result.errors mustEqual Seq(invalidError)
       }
-    }
   }
+
 }

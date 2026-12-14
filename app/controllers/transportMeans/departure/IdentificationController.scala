@@ -37,15 +37,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IdentificationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportMeansDepartureNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: IdentificationView,
-  service: MeansOfTransportIdentificationTypesService,
-  viewModelProvider: IdentificationViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportMeansDepartureNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: IdentificationView,
+    service: MeansOfTransportIdentificationTypesService,
+    viewModelProvider: IdentificationViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -55,37 +55,43 @@ class IdentificationController @Inject() (
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .async {
-      implicit request =>
-        val viewModel = viewModelProvider(request.userAnswers, departureIndex)
-        service.getMeansOfTransportIdentificationTypes(request.userAnswers.get(InlandModePage)).map {
-          identificationTypes =>
-            val preparedForm = request.userAnswers.get(IdentificationPage(departureIndex)) match {
-              case None        => form(identificationTypes)
-              case Some(value) => form(identificationTypes).fill(value)
-            }
+    .async { implicit request =>
+      val viewModel = viewModelProvider(request.userAnswers, departureIndex)
+      service.getMeansOfTransportIdentificationTypes(request.userAnswers.get(InlandModePage)).map {
+        identificationTypes =>
+          val preparedForm = request.userAnswers.get(IdentificationPage(departureIndex)) match {
+            case None        => form(identificationTypes)
+            case Some(value) => form(identificationTypes).fill(value)
+          }
 
-            Ok(view(preparedForm, lrn, identificationTypes, mode, departureIndex, viewModel))
-        }
+          Ok(view(preparedForm, lrn, identificationTypes, mode, departureIndex, viewModel))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .async {
-      implicit request =>
-        val viewModel = viewModelProvider(request.userAnswers, departureIndex)
+    .async { implicit request =>
+      val viewModel = viewModelProvider(request.userAnswers, departureIndex)
 
-        service.getMeansOfTransportIdentificationTypes(request.userAnswers.get(InlandModePage)).flatMap {
-          identificationTypes =>
-            form(identificationTypes)
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, identificationTypes, mode, departureIndex, viewModel))),
-                value => {
-                  val navigator: UserAnswersNavigator = navigatorProvider(mode, departureIndex)
-                  IdentificationPage(departureIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-                }
-              )
-        }
+      service.getMeansOfTransportIdentificationTypes(request.userAnswers.get(InlandModePage)).flatMap {
+        identificationTypes =>
+          form(identificationTypes)
+            .bindFromRequest()
+            .fold(
+              formWithErrors =>
+                Future.successful(
+                  BadRequest(view(formWithErrors, lrn, identificationTypes, mode, departureIndex, viewModel))
+                ),
+              value => {
+                val navigator: UserAnswersNavigator = navigatorProvider(mode, departureIndex)
+                IdentificationPage(departureIndex)
+                  .writeToUserAnswers(value)
+                  .updateTask()
+                  .writeToSession(sessionRepository)
+                  .navigateWith(navigator)
+              }
+            )
+      }
     }
+
 }

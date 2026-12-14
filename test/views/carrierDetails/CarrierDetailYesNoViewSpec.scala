@@ -29,22 +29,24 @@ class CarrierDetailYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "carrierDetails.carrierDetailYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Carrier")
+  behave.like(pageWithSectionCaption("Transport details - Carrier"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "This is the company that transports the goods to the office of destination."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is the company that transports the goods to the office of destination."
+    )
   )
 
-  behave like pageWithHint("Adding a carrier is optional.")
+  behave.like(pageWithHint("Adding a carrier is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

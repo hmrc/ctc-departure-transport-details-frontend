@@ -39,4 +39,5 @@ case class AddIdentificationNumberYesNoPage(departureIndex: Index) extends Quest
       case Some(false) => userAnswers.remove(MeansIdentificationNumberPage(departureIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

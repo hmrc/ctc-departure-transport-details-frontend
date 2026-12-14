@@ -53,4 +53,5 @@ class SupplyChainActorsDomainSpec extends SpecBase with AppWithDefaultMockFixtur
       }
     }
   }
+
 }

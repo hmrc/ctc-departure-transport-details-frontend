@@ -40,4 +40,5 @@ case object AddTransportEquipmentYesNoPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(EquipmentsAndChargesSection)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

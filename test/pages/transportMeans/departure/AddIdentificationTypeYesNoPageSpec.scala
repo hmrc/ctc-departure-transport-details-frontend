@@ -32,19 +32,18 @@ class AddIdentificationTypeYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when no selected" - {
-        "must remove identification type" in {
-          forAll(arbitrary[Identification]) {
-            identification =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddIdentificationTypeYesNoPage(departureIndex), true)
-                .setValue(IdentificationPage(departureIndex), identification)
+        "must remove identification type" in
+          forAll(arbitrary[Identification]) { identification =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddIdentificationTypeYesNoPage(departureIndex), true)
+              .setValue(IdentificationPage(departureIndex), identification)
 
-              val result = userAnswers.setValue(AddIdentificationTypeYesNoPage(departureIndex), false)
+            val result = userAnswers.setValue(AddIdentificationTypeYesNoPage(departureIndex), false)
 
-              result.get(IdentificationPage(departureIndex)) must not be defined
+            result.get(IdentificationPage(departureIndex)) must not be defined
           }
-        }
       }
     }
   }
+
 }

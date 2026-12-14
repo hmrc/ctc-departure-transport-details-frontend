@@ -52,4 +52,5 @@ case object InlandModePage extends QuestionPage[InlandMode] {
       case None =>
         super.cleanup(value, userAnswers)
     }
+
 }

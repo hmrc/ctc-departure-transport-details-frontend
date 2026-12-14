@@ -31,7 +31,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks.forAll
 import pages.authorisationsAndLimit.AddAuthorisationsYesNoPage
-import pages.authorisationsAndLimit.authorisations.index.{AuthorisationReferenceNumberPage, AuthorisationTypePage, InferredAuthorisationTypePage}
+import pages.authorisationsAndLimit.authorisations.index.{
+  AuthorisationReferenceNumberPage,
+  AuthorisationTypePage,
+  InferredAuthorisationTypePage
+}
 import pages.external._
 import pages.transportMeans.InlandModePage
 
@@ -41,8 +45,10 @@ class AuthorisationDomainSpec extends SpecBase with Generators {
 
     "userAnswersReader" - {
 
-      val authTypeACR = AuthorisationType("C521", "ACR - authorisation for the status of authorised consignor for Union transit")
-      val authTypeTRD = AuthorisationType("C524", "TRD - authorisation to use transit declaration with a reduced dataset")
+      val authTypeACR =
+        AuthorisationType("C521", "ACR - authorisation for the status of authorised consignor for Union transit")
+      val authTypeTRD =
+        AuthorisationType("C524", "TRD - authorisation to use transit declaration with a reduced dataset")
 
       val referenceNumber    = Gen.alphaNumStr.sample.value.take(maxAuthorisationRefNumberLength)
       val maritimeInlandMode = InlandMode("1", "Maritime")
@@ -58,27 +64,26 @@ class AuthorisationDomainSpec extends SpecBase with Generators {
         "when DeclarationType is TIR (reduced data set is 0)" in {
           val inlandModeGen = Gen.oneOf(inlandModes.diff(authorisationTypeInlandModes))
 
-          forAll(inlandModeGen, arbitrary[AuthorisationType]) {
-            (inlandMode, authorisationType) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(ProcedureTypePage, Normal)
-                .setValue(DeclarationTypePage, TIR)
-                .setValue(InlandModePage, inlandMode)
-                .setValue(AuthorisationTypePage(authorisationIndex), authorisationType)
-                .setValue(AuthorisationReferenceNumberPage(authorisationIndex), referenceNumber)
+          forAll(inlandModeGen, arbitrary[AuthorisationType]) { (inlandMode, authorisationType) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(ProcedureTypePage, Normal)
+              .setValue(DeclarationTypePage, TIR)
+              .setValue(InlandModePage, inlandMode)
+              .setValue(AuthorisationTypePage(authorisationIndex), authorisationType)
+              .setValue(AuthorisationReferenceNumberPage(authorisationIndex), referenceNumber)
 
-              val expectedResult = AuthorisationDomain(
-                authorisationType = authorisationType,
-                referenceNumber = referenceNumber
-              )(authorisationIndex)
+            val expectedResult = AuthorisationDomain(
+              authorisationType = authorisationType,
+              referenceNumber = referenceNumber
+            )(authorisationIndex)
 
-              val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
+            val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                AuthorisationTypePage(authorisationIndex),
-                AuthorisationReferenceNumberPage(authorisationIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              AuthorisationTypePage(authorisationIndex),
+              AuthorisationReferenceNumberPage(authorisationIndex)
+            )
           }
         }
 
@@ -114,33 +119,30 @@ class AuthorisationDomainSpec extends SpecBase with Generators {
 
           "and inland mode is not 1,2 or 4" - {
             val inlandModeGen = Gen.oneOf(inlandModes.diff(authorisationTypeInlandModes))
-            "and procedure type is simplified" in {
+            "and procedure type is simplified" in
+              forAll(inlandModeGen, declarationTypeGen) { (inlandMode, declarationType) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(ProcedureTypePage, Simplified)
+                  .setValue(DeclarationTypePage, declarationType)
+                  .setValue(ApprovedOperatorPage, true)
+                  .setValue(InlandModePage, inlandMode)
+                  .setValue(InferredAuthorisationTypePage(authorisationIndex), authTypeACR)
+                  .setValue(AuthorisationReferenceNumberPage(authorisationIndex), referenceNumber)
 
-              forAll(inlandModeGen, declarationTypeGen) {
-                (inlandMode, declarationType) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(ProcedureTypePage, Simplified)
-                    .setValue(DeclarationTypePage, declarationType)
-                    .setValue(ApprovedOperatorPage, true)
-                    .setValue(InlandModePage, inlandMode)
-                    .setValue(InferredAuthorisationTypePage(authorisationIndex), authTypeACR)
-                    .setValue(AuthorisationReferenceNumberPage(authorisationIndex), referenceNumber)
+                val expectedResult = AuthorisationDomain(
+                  authorisationType = authTypeACR,
+                  referenceNumber = referenceNumber
+                )(authorisationIndex)
 
-                  val expectedResult = AuthorisationDomain(
-                    authorisationType = authTypeACR,
-                    referenceNumber = referenceNumber
-                  )(authorisationIndex)
+                val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
 
-                  val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
-
-                  result.value.value mustEqual expectedResult
-                  result.value.pages mustEqual Seq(
-                    AuthorisationReferenceNumberPage(authorisationIndex)
-                  )
+                result.value.value mustEqual expectedResult
+                result.value.pages mustEqual Seq(
+                  AuthorisationReferenceNumberPage(authorisationIndex)
+                )
               }
-            }
 
-            "and procedure type is normal" in {
+            "and procedure type is normal" in
               forAll(inlandModeGen, arbitrary[AuthorisationType], declarationTypeGen) {
                 (inlandMode, authorisationType, declarationType) =>
                   val userAnswers = emptyUserAnswers
@@ -164,78 +166,80 @@ class AuthorisationDomainSpec extends SpecBase with Generators {
                     AuthorisationReferenceNumberPage(authorisationIndex)
                   )
               }
-            }
           }
         }
 
-        "when reduced data set indicator is 0" in {
+        "when reduced data set indicator is 0" in
+          forAll(
+            arbitrary[ProcedureType.Value],
+            arbitrary[InlandMode],
+            arbitrary[AuthorisationType],
+            arbitrary[String](arbitraryNonTIRDeclarationType)
+          ) { (procedureType, inlandMode, authorisationType, declarationType) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(ProcedureTypePage, procedureType)
+              .setValue(DeclarationTypePage, declarationType)
+              .setValue(ApprovedOperatorPage, false)
+              .setValue(InlandModePage, inlandMode)
+              .setValue(AddAuthorisationsYesNoPage, true)
+              .setValue(AuthorisationTypePage(authorisationIndex), authorisationType)
+              .setValue(AuthorisationReferenceNumberPage(authorisationIndex), referenceNumber)
 
-          forAll(arbitrary[ProcedureType.Value], arbitrary[InlandMode], arbitrary[AuthorisationType], arbitrary[String](arbitraryNonTIRDeclarationType)) {
-            (procedureType, inlandMode, authorisationType, declarationType) =>
+            val expectedResult = AuthorisationDomain(
+              authorisationType = authorisationType,
+              referenceNumber = referenceNumber
+            )(authorisationIndex)
+
+            val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
+
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              AuthorisationTypePage(authorisationIndex),
+              AuthorisationReferenceNumberPage(authorisationIndex)
+            )
+          }
+      }
+
+      "cannot be parsed from user answers" - {
+
+        "and reduced data set is 0" - {
+          "must go to authorisation type page" in
+            forAll(
+              arbitrary[ProcedureType.Value],
+              arbitrary[InlandMode],
+              arbitrary[String](arbitraryNonTIRDeclarationType)
+            ) { (procedureType, inlandMode, declarationType) =>
               val userAnswers = emptyUserAnswers
                 .setValue(ProcedureTypePage, procedureType)
                 .setValue(DeclarationTypePage, declarationType)
                 .setValue(ApprovedOperatorPage, false)
                 .setValue(InlandModePage, inlandMode)
                 .setValue(AddAuthorisationsYesNoPage, true)
-                .setValue(AuthorisationTypePage(authorisationIndex), authorisationType)
-                .setValue(AuthorisationReferenceNumberPage(authorisationIndex), referenceNumber)
-
-              val expectedResult = AuthorisationDomain(
-                authorisationType = authorisationType,
-                referenceNumber = referenceNumber
-              )(authorisationIndex)
 
               val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                AuthorisationTypePage(authorisationIndex),
-                AuthorisationReferenceNumberPage(authorisationIndex)
+              result.left.value.page mustEqual AuthorisationTypePage(index)
+              result.left.value.pages mustEqual Seq(
+                AuthorisationTypePage(authorisationIndex)
               )
-          }
-        }
-      }
-
-      "cannot be parsed from user answers" - {
-
-        "and reduced data set is 0" - {
-          "must go to authorisation type page" in {
-            forAll(arbitrary[ProcedureType.Value], arbitrary[InlandMode], arbitrary[String](arbitraryNonTIRDeclarationType)) {
-              (procedureType, inlandMode, declarationType) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(ProcedureTypePage, procedureType)
-                  .setValue(DeclarationTypePage, declarationType)
-                  .setValue(ApprovedOperatorPage, false)
-                  .setValue(InlandModePage, inlandMode)
-                  .setValue(AddAuthorisationsYesNoPage, true)
-
-                val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
-
-                result.left.value.page mustEqual AuthorisationTypePage(index)
-                result.left.value.pages mustEqual Seq(
-                  AuthorisationTypePage(authorisationIndex)
-                )
             }
-          }
         }
 
         "and DeclarationType is TIR (reduced data set is 0)" - {
           "must go to authorisation type" in {
             val inlandModeGen = Gen.oneOf(authorisationTypeInlandModes)
-            forAll(inlandModeGen) {
-              inlandMode =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(ProcedureTypePage, Normal)
-                  .setValue(DeclarationTypePage, TIR)
-                  .setValue(InlandModePage, inlandMode)
+            forAll(inlandModeGen) { inlandMode =>
+              val userAnswers = emptyUserAnswers
+                .setValue(ProcedureTypePage, Normal)
+                .setValue(DeclarationTypePage, TIR)
+                .setValue(InlandModePage, inlandMode)
 
-                val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
+              val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual AuthorisationTypePage(index)
-                result.left.value.pages mustEqual Seq(
-                  AuthorisationTypePage(authorisationIndex)
-                )
+              result.left.value.page mustEqual AuthorisationTypePage(index)
+              result.left.value.pages mustEqual Seq(
+                AuthorisationTypePage(authorisationIndex)
+              )
             }
           }
         }
@@ -246,21 +250,20 @@ class AuthorisationDomainSpec extends SpecBase with Generators {
           "and inland mode is 1,2 or 4 " - {
             "must bypass authorisation type and go to authorisation reference number" in {
               val inlandModeGen = Gen.oneOf(authorisationTypeInlandModes)
-              forAll(inlandModeGen, declarationTypeGen) {
-                (inlandMode, declarationType) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(ProcedureTypePage, Normal)
-                    .setValue(DeclarationTypePage, declarationType)
-                    .setValue(ApprovedOperatorPage, true)
-                    .setValue(InlandModePage, inlandMode)
-                    .setValue(InferredAuthorisationTypePage(authorisationIndex), authTypeTRD)
+              forAll(inlandModeGen, declarationTypeGen) { (inlandMode, declarationType) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(ProcedureTypePage, Normal)
+                  .setValue(DeclarationTypePage, declarationType)
+                  .setValue(ApprovedOperatorPage, true)
+                  .setValue(InlandModePage, inlandMode)
+                  .setValue(InferredAuthorisationTypePage(authorisationIndex), authTypeTRD)
 
-                  val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
+                val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
 
-                  result.left.value.page mustEqual AuthorisationReferenceNumberPage(index)
-                  result.left.value.pages mustEqual Seq(
-                    AuthorisationReferenceNumberPage(authorisationIndex)
-                  )
+                result.left.value.page mustEqual AuthorisationReferenceNumberPage(index)
+                result.left.value.pages mustEqual Seq(
+                  AuthorisationReferenceNumberPage(authorisationIndex)
+                )
               }
             }
           }
@@ -269,21 +272,20 @@ class AuthorisationDomainSpec extends SpecBase with Generators {
             "and procedure type is simplified" - {
               "must bypass authorisation type and go to authorisation reference number" in {
                 val inlandModeGen = Gen.oneOf(inlandModes.diff(authorisationTypeInlandModes))
-                forAll(inlandModeGen, declarationTypeGen) {
-                  (inlandMode, declarationType) =>
-                    val userAnswers = emptyUserAnswers
-                      .setValue(ProcedureTypePage, Simplified)
-                      .setValue(DeclarationTypePage, declarationType)
-                      .setValue(ApprovedOperatorPage, true)
-                      .setValue(InlandModePage, inlandMode)
-                      .setValue(InferredAuthorisationTypePage(authorisationIndex), authTypeACR)
+                forAll(inlandModeGen, declarationTypeGen) { (inlandMode, declarationType) =>
+                  val userAnswers = emptyUserAnswers
+                    .setValue(ProcedureTypePage, Simplified)
+                    .setValue(DeclarationTypePage, declarationType)
+                    .setValue(ApprovedOperatorPage, true)
+                    .setValue(InlandModePage, inlandMode)
+                    .setValue(InferredAuthorisationTypePage(authorisationIndex), authTypeACR)
 
-                    val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
+                  val result = AuthorisationDomain.userAnswersReader(authorisationIndex).apply(Nil).run(userAnswers)
 
-                    result.left.value.page mustEqual AuthorisationReferenceNumberPage(index)
-                    result.left.value.pages mustEqual Seq(
-                      AuthorisationReferenceNumberPage(authorisationIndex)
-                    )
+                  result.left.value.page mustEqual AuthorisationReferenceNumberPage(index)
+                  result.left.value.pages mustEqual Seq(
+                    AuthorisationReferenceNumberPage(authorisationIndex)
+                  )
                 }
               }
             }
@@ -294,7 +296,7 @@ class AuthorisationDomainSpec extends SpecBase with Generators {
 
     "routeIfCompleted" - {
       "when accessing journey" - {
-        "must be auth. ref. number page" in {
+        "must be auth. ref. number page" in
           forAll(arbitrary[AuthorisationType], Gen.alphaNumStr, arbitrary[Mode], arbitrary[Index]) {
             (authorisationType, referenceNumber, mode, index) =>
               val authorisation = AuthorisationDomain(authorisationType, referenceNumber)(index)
@@ -302,11 +304,10 @@ class AuthorisationDomainSpec extends SpecBase with Generators {
               authorisation.routeIfCompleted(emptyUserAnswers, mode, Stage.AccessingJourney).value mustEqual
                 authorisationRoutes.AuthorisationReferenceNumberController.onPageLoad(lrn, mode, index)
           }
-        }
       }
 
       "when completing journey" - {
-        "and auth type inferred at next index but auth number isn't" in {
+        "and auth type inferred at next index but auth number isn't" in
           forAll(arbitrary[AuthorisationType], Gen.alphaNumStr, arbitrary[Mode]) {
             (authorisationType, referenceNumber, mode) =>
               val authorisation = AuthorisationDomain(authorisationType, referenceNumber)(Index(0))
@@ -318,9 +319,8 @@ class AuthorisationDomainSpec extends SpecBase with Generators {
               authorisation.routeIfCompleted(userAnswers, mode, Stage.CompletingJourney).value mustEqual
                 authorisationRoutes.AuthorisationReferenceNumberController.onPageLoad(lrn, mode, Index(1))
           }
-        }
 
-        "and nothing at next index" in {
+        "and nothing at next index" in
           forAll(arbitrary[AuthorisationType], Gen.alphaNumStr, arbitrary[Mode]) {
             (authorisationType, referenceNumber, mode) =>
               val authorisation = AuthorisationDomain(authorisationType, referenceNumber)(Index(0))
@@ -328,8 +328,8 @@ class AuthorisationDomainSpec extends SpecBase with Generators {
               authorisation.routeIfCompleted(emptyUserAnswers, mode, Stage.CompletingJourney).value mustEqual
                 authorisationsRoutes.AddAnotherAuthorisationController.onPageLoad(lrn, mode)
           }
-        }
       }
     }
   }
+
 }

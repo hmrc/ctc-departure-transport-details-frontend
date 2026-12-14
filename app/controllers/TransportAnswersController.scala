@@ -28,19 +28,18 @@ import views.html.TransportAnswersView
 import javax.inject.Inject
 
 class TransportAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: TransportAnswersView,
-  viewModelProvider: TransportAnswersViewModelProvider,
-  config: FrontendAppConfig
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: TransportAnswersView,
+    viewModelProvider: TransportAnswersViewModelProvider,
+    config: FrontendAppConfig
 ) extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      val sections = viewModelProvider(request.userAnswers).sections
-      Ok(view(lrn, sections))
+  def onPageLoad(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) { implicit request =>
+    val sections = viewModelProvider(request.userAnswers).sections
+    Ok(view(lrn, sections))
   }
 
   def onSubmit(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) {

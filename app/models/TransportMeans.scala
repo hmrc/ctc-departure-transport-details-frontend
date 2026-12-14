@@ -22,7 +22,11 @@ import play.api.i18n.Messages
 import play.api.libs.functional.syntax._
 import play.api.libs.json.Reads
 
-case class TransportMeans(index: Index, identificationType: Option[Identification], identificationNumber: Option[String]) {
+case class TransportMeans(
+    index: Index,
+    identificationType: Option[Identification],
+    identificationNumber: Option[String]
+) {
 
   def forRemoveDisplay: Option[String] = (identificationType, identificationNumber) match {
     case (Some(a), Some(b)) => Some(s"$a - $b")
@@ -41,17 +45,18 @@ case class TransportMeans(index: Index, identificationType: Option[Identificatio
     case _ =>
       messages("departureTransportMeans.label.noArgs", index.display)
   }
+
 }
 
 object TransportMeans {
 
   def apply(userAnswers: UserAnswers, departureIndex: Index): Option[TransportMeans] = {
-    implicit val reads: Reads[TransportMeans] = (
-      IdentificationPage(departureIndex).path.readNullable[Identification] and
-        MeansIdentificationNumberPage(departureIndex).path.readNullable[String]
-    ).apply {
-      (identifier, identificationNumber) => TransportMeans(departureIndex, identifier, identificationNumber)
-    }
+    implicit val reads: Reads[TransportMeans] =
+      IdentificationPage(departureIndex).path
+        .readNullable[Identification]
+        .and(MeansIdentificationNumberPage(departureIndex).path.readNullable[String])
+        .apply((identifier, identificationNumber) => TransportMeans(departureIndex, identifier, identificationNumber))
     userAnswers.data.asOpt[TransportMeans]
   }
+
 }

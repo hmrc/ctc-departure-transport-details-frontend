@@ -37,14 +37,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IdentificationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportMeansActiveNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: IdentificationView,
-  service: MeansOfTransportIdentificationTypesActiveService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportMeansActiveNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: IdentificationView,
+    service: MeansOfTransportIdentificationTypesActiveService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -54,9 +54,10 @@ class IdentificationController @Inject() (
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .async {
-      implicit request =>
-        service.getMeansOfTransportIdentificationTypesActive(activeIndex, request.userAnswers.get(BorderModeOfTransportPage)).flatMap {
+    .async { implicit request =>
+      service
+        .getMeansOfTransportIdentificationTypesActive(activeIndex, request.userAnswers.get(BorderModeOfTransportPage))
+        .flatMap {
           case identifier :: Nil =>
             redirect(mode, activeIndex, InferredIdentificationPage.apply, identifier)
           case identifiers =>
@@ -71,29 +72,30 @@ class IdentificationController @Inject() (
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .async {
-      implicit request =>
-        service.getMeansOfTransportIdentificationTypesActive(activeIndex, request.userAnswers.get(BorderModeOfTransportPage)).flatMap {
-          identificationTypeList =>
-            form(identificationTypeList)
-              .bindFromRequest()
-              .fold(
-                formWithErrors =>
-                  Future.successful(
-                    BadRequest(view(formWithErrors, lrn, identificationTypeList, mode, activeIndex))
-                  ),
-                value => redirect(mode, activeIndex, IdentificationPage.apply, value)
-              )
+    .async { implicit request =>
+      service
+        .getMeansOfTransportIdentificationTypesActive(activeIndex, request.userAnswers.get(BorderModeOfTransportPage))
+        .flatMap { identificationTypeList =>
+          form(identificationTypeList)
+            .bindFromRequest()
+            .fold(
+              formWithErrors =>
+                Future.successful(
+                  BadRequest(view(formWithErrors, lrn, identificationTypeList, mode, activeIndex))
+                ),
+              value => redirect(mode, activeIndex, IdentificationPage.apply, value)
+            )
         }
     }
 
   private def redirect(
-    mode: Mode,
-    index: Index,
-    page: Index => BaseIdentificationPage,
-    value: Identification
+      mode: Mode,
+      index: Index,
+      page: Index => BaseIdentificationPage,
+      value: Identification
   )(implicit request: DataRequest[?]): Future[Result] = {
     val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
     page(index).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
   }
+
 }

@@ -34,15 +34,19 @@ import scala.concurrent.Future
 
 class ConveyanceReferenceNumberYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                             = new YesNoFormProvider()
-  private val form                                     = formProvider("transportMeans.active.conveyanceReferenceNumberYesNo")
-  private val mode                                     = NormalMode
-  private lazy val conveyanceReferenceNumberYesNoRoute = routes.ConveyanceReferenceNumberYesNoController.onPageLoad(lrn, mode, index).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("transportMeans.active.conveyanceReferenceNumberYesNo")
+  private val mode         = NormalMode
+
+  private lazy val conveyanceReferenceNumberYesNoRoute =
+    routes.ConveyanceReferenceNumberYesNoController.onPageLoad(lrn, mode, index).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[TransportMeansActiveNavigatorProvider]).toInstance(fakeTransportMeansActiveNavigatorProvider))
+      .overrides(
+        bind(classOf[TransportMeansActiveNavigatorProvider]).toInstance(fakeTransportMeansActiveNavigatorProvider)
+      )
 
   "ConveyanceReferenceNumberYesNo Controller" - {
 
@@ -140,4 +144,5 @@ class ConveyanceReferenceNumberYesNoControllerSpec extends SpecBase with AppWith
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -32,7 +32,10 @@ class AddAnotherDepartureTransportMeansViewSpec extends ListWithActionsViewBehav
     new AddAnotherFormProvider()(viewModel.prefix, viewModel.allowMore)
 
   private val viewModel =
-    arbitrary[AddAnotherDepartureTransportMeansViewModel](arbitraryAddAnotherDepartureTransportMeansViewModelNonRoadInlandMode).sample.value
+    arbitrary[AddAnotherDepartureTransportMeansViewModel](
+      arbitraryAddAnotherDepartureTransportMeansViewModelNonRoadInlandMode
+    ).sample.value
+
   private val notMaxedOutViewModel = viewModel.copy(listItems = listItems)
   private val maxedOutViewModel    = viewModel.copy(listItems = maxedOutListItems)
 
@@ -50,13 +53,13 @@ class AddAnotherDepartureTransportMeansViewSpec extends ListWithActionsViewBehav
 
   override val prefix: String = "transportMeans.departure.addAnotherDepartureTransportMeans"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Departure means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Departure means of transport"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count)()
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel.count)())
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count)
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

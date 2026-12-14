@@ -36,7 +36,11 @@ case class IdentificationPage(departureIndex: Index) extends QuestionPage[Identi
     Some(routes.IdentificationController.onPageLoad(userAnswers.lrn, mode, departureIndex))
 
   override def cleanup(value: Option[Identification], userAnswers: UserAnswers): Try[UserAnswers] = value match {
-    case Some(_) => userAnswers.remove(MeansIdentificationNumberPage(departureIndex)).flatMap(_.remove(VehicleCountryPage(departureIndex)))
-    case None    => super.cleanup(value, userAnswers)
+    case Some(_) =>
+      userAnswers
+        .remove(MeansIdentificationNumberPage(departureIndex))
+        .flatMap(_.remove(VehicleCountryPage(departureIndex)))
+    case None => super.cleanup(value, userAnswers)
   }
+
 }

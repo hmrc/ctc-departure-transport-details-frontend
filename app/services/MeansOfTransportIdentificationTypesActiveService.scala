@@ -26,10 +26,12 @@ import uk.gov.hmrc.http.HeaderCarrier
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class MeansOfTransportIdentificationTypesActiveService @Inject() (referenceDataConnector: ReferenceDataConnector)(implicit ec: ExecutionContext) {
+class MeansOfTransportIdentificationTypesActiveService @Inject() (referenceDataConnector: ReferenceDataConnector)(
+    implicit ec: ExecutionContext
+) {
 
-  def getMeansOfTransportIdentificationTypesActive(index: Index, borderModeOfTransport: Option[BorderMode])(implicit
-    hc: HeaderCarrier
+  def getMeansOfTransportIdentificationTypesActive(index: Index, borderModeOfTransport: Option[BorderMode])(
+      implicit hc: HeaderCarrier
   ): Future[Seq[Identification]] =
     referenceDataConnector
       .getMeansOfTransportIdentificationTypesActive()
@@ -38,9 +40,9 @@ class MeansOfTransportIdentificationTypesActiveService @Inject() (referenceDataC
       .map(filter(_, index, borderModeOfTransport))
 
   private def filter(
-    identificationTypes: Seq[Identification],
-    index: Index,
-    borderModeOfTransport: Option[BorderMode]
+      identificationTypes: Seq[Identification],
+      index: Index,
+      borderModeOfTransport: Option[BorderMode]
   ): Seq[Identification] = {
     val identificationTypesExcludingUnknown = identificationTypes.filterNot(_.code == UnknownIdentification)
 
@@ -50,4 +52,5 @@ class MeansOfTransportIdentificationTypesActiveService @Inject() (referenceDataC
       case _ => identificationTypesExcludingUnknown
     }
   }
+
 }

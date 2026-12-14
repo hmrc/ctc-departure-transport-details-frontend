@@ -20,12 +20,16 @@ import models.journeyDomain.Stage.{AccessingJourney, CompletingJourney}
 import models.journeyDomain._
 import models.reference.additionalReference.AdditionalReferenceType
 import models.{Index, Mode, UserAnswers}
-import pages.additionalReference.index.{AddAdditionalReferenceNumberYesNoPage, AdditionalReferenceNumberPage, AdditionalReferenceTypePage}
+import pages.additionalReference.index.{
+  AddAdditionalReferenceNumberYesNoPage,
+  AdditionalReferenceNumberPage,
+  AdditionalReferenceTypePage
+}
 import play.api.mvc.Call
 
 case class AdditionalReferenceDomain(
-  `type`: AdditionalReferenceType,
-  number: Option[String]
+    `type`: AdditionalReferenceType,
+    number: Option[String]
 )(additionalReferenceIndex: Index)
     extends JourneyDomainModel {
 
@@ -34,18 +38,19 @@ case class AdditionalReferenceDomain(
   override def routeIfCompleted(userAnswers: UserAnswers, mode: Mode, stage: Stage): Option[Call] = Some {
     stage match {
       case AccessingJourney =>
-        controllers.additionalReference.index.routes.AdditionalReferenceTypeController.onPageLoad(userAnswers.lrn, mode, additionalReferenceIndex)
+        controllers.additionalReference.index.routes.AdditionalReferenceTypeController
+          .onPageLoad(userAnswers.lrn, mode, additionalReferenceIndex)
       case CompletingJourney =>
         controllers.additionalReference.routes.AddAnotherAdditionalReferenceController.onPageLoad(userAnswers.lrn, mode)
     }
   }
+
 }
 
 object AdditionalReferenceDomain {
 
-  def asString(`type`: AdditionalReferenceType, number: Option[String]): String = `type`.toString + number.fold("") {
-    value => s" - $value"
-  }
+  def asString(`type`: AdditionalReferenceType, number: Option[String]): String =
+    `type`.toString + number.fold("")(value => s" - $value")
 
   def userAnswersReader(additionalReferenceIndex: Index): Read[AdditionalReferenceDomain] =
     (
@@ -54,4 +59,5 @@ object AdditionalReferenceDomain {
         AdditionalReferenceNumberPage(additionalReferenceIndex).reader
       }
     ).map(AdditionalReferenceDomain.apply(_, _)(additionalReferenceIndex))
+
 }

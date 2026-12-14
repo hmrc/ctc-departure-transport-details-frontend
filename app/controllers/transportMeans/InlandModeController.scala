@@ -35,46 +35,50 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class InlandModeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: InlandModeView,
-  service: TransportModeCodesService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: InlandModeView,
+    service: TransportModeCodesService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(inlandModeCodes: Seq[InlandMode]): Form[InlandMode] = formProvider[InlandMode]("transportMeans.inlandMode", inlandModeCodes)
+  private def form(inlandModeCodes: Seq[InlandMode]): Form[InlandMode] =
+    formProvider[InlandMode]("transportMeans.inlandMode", inlandModeCodes)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getInlandModes().map {
-        inlandModeCodes =>
-          val preparedForm = request.userAnswers.get(InlandModePage) match {
-            case None        => form(inlandModeCodes)
-            case Some(value) => form(inlandModeCodes).fill(value)
-          }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getInlandModes().map { inlandModeCodes =>
+        val preparedForm = request.userAnswers.get(InlandModePage) match {
+          case None        => form(inlandModeCodes)
+          case Some(value) => form(inlandModeCodes).fill(value)
+        }
 
-          Ok(view(preparedForm, lrn, inlandModeCodes, mode))
+        Ok(view(preparedForm, lrn, inlandModeCodes, mode))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getInlandModes().flatMap {
-        inlandModeCodes =>
-          form(inlandModeCodes)
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, inlandModeCodes, mode))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode)
-                InlandModePage.writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getInlandModes().flatMap { inlandModeCodes =>
+        form(inlandModeCodes)
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, inlandModeCodes, mode))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode)
+              InlandModePage
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

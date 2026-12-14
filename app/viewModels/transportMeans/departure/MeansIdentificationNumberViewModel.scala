@@ -41,5 +41,7 @@ object MeansIdentificationNumberViewModel {
 
     def apply(userAnswers: UserAnswers, departureIndex: Index): MeansIdentificationNumberViewModel =
       new MeansIdentificationNumberViewModel(userAnswers.get(IdentificationPage(departureIndex)))
+
   }
+
 }

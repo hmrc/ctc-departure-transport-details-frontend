@@ -78,7 +78,8 @@ class LimitDateControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(LimitDatePage, date).setValue(OfficeOfDestinationPage, officeOfDestination)
+      val userAnswers =
+        emptyUserAnswers.setValue(LimitDatePage, date).setValue(OfficeOfDestinationPage, officeOfDestination)
 
       setExistingUserAnswers(userAnswers)
 
@@ -172,4 +173,5 @@ class LimitDateControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

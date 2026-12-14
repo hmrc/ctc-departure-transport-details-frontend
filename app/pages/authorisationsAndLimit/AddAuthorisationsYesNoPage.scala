@@ -44,4 +44,5 @@ case object AddAuthorisationsYesNoPage extends QuestionPage[Boolean] {
       case _ =>
         super.cleanup(value, userAnswers)
     }
+
 }

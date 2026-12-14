@@ -32,20 +32,19 @@ class AddInlandModeYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when answered no" - {
-        "must remove InlandModePage" in {
-          forAll(arbitrary[InlandMode]) {
-            inlandMode =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddInlandModeYesNoPage, true)
-                .setValue(InlandModePage, inlandMode)
+        "must remove InlandModePage" in
+          forAll(arbitrary[InlandMode]) { inlandMode =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddInlandModeYesNoPage, true)
+              .setValue(InlandModePage, inlandMode)
 
-              val result = userAnswers.setValue(AddInlandModeYesNoPage, false)
+            val result = userAnswers.setValue(AddInlandModeYesNoPage, false)
 
-              result.get(InlandModePage) must not be defined
+            result.get(InlandModePage) must not be defined
           }
-        }
       }
     }
 
   }
+
 }

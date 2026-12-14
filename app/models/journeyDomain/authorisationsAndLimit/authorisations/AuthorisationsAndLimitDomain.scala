@@ -23,8 +23,8 @@ import models.journeyDomain.authorisationsAndLimit.limit.LimitDomain
 import pages.external.AdditionalDeclarationTypePage
 
 case class AuthorisationsAndLimitDomain(
-  authorisationsDomain: AuthorisationsDomain,
-  limitDomain: Option[LimitDomain]
+    authorisationsDomain: AuthorisationsDomain,
+    limitDomain: Option[LimitDomain]
 ) extends JourneyDomainModel
 
 object AuthorisationsAndLimitDomain {
@@ -38,13 +38,13 @@ object AuthorisationsAndLimitDomain {
   }
 
   implicit val userAnswersReader: Read[AuthorisationsAndLimitDomain] =
-    AuthorisationsDomain.userAnswersReader.to {
-      authorisations =>
-        RichTuple2(
-          (
-            Read(authorisations),
-            limitReader(authorisations)
-          )
-        ).map(AuthorisationsAndLimitDomain.apply)
+    AuthorisationsDomain.userAnswersReader.to { authorisations =>
+      RichTuple2(
+        (
+          Read(authorisations),
+          limitReader(authorisations)
+        )
+      ).map(AuthorisationsAndLimitDomain.apply)
     }
+
 }

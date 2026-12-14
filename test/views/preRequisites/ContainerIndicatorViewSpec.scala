@@ -29,21 +29,23 @@ class ContainerIndicatorViewSpec extends OptionalYesNoViewBehaviours {
     applyView(form, "D")
 
   private def applyView(form: Form[OptionalBoolean], additionalDeclarationType: String): HtmlFormat.Appendable =
-    injector.instanceOf[ContainerIndicatorView].apply(form, lrn, NormalMode, additionalDeclarationType)(fakeRequest, messages)
+    injector
+      .instanceOf[ContainerIndicatorView]
+      .apply(form, lrn, NormalMode, additionalDeclarationType)(fakeRequest, messages)
 
   override val prefix: String = "preRequisites.containerIndicator"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details")
+  behave.like(pageWithSectionCaption("Transport details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when pre-lodge declaration" - {
     "must render 3 radio buttons not inlined" in {
@@ -62,4 +64,5 @@ class ContainerIndicatorViewSpec extends OptionalYesNoViewBehaviours {
       assertRenderedByClass(doc, "govuk-radios--inline")
     }
   }
+
 }

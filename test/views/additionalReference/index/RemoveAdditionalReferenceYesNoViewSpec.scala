@@ -35,19 +35,19 @@ class RemoveAdditionalReferenceYesNoViewSpec extends YesNoViewBehaviours with Ge
 
   override val prefix: String = "additionalReference.index.removeAdditionalReference"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Additional reference")
+  behave.like(pageWithSectionCaption("Transport details - Additional reference"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when inset text undefined" - {
     val view = injector
@@ -56,6 +56,7 @@ class RemoveAdditionalReferenceYesNoViewSpec extends YesNoViewBehaviours with Ge
 
     val doc = parseView(view)
 
-    behave like pageWithoutInsetText(doc)
+    behave.like(pageWithoutInsetText(doc))
   }
+
 }

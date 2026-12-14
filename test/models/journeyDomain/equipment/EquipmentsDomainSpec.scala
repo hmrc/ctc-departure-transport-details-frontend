@@ -31,9 +31,8 @@ class EquipmentsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with G
       "when there are equipments" in {
         val numberOfEquipments = Gen.choose(1, 5: Int).sample.value
 
-        val userAnswers = (0 until numberOfEquipments).foldLeft(emptyUserAnswers) {
-          (acc, i) =>
-            arbitraryEquipmentAnswers(acc, Index(i)).sample.value
+        val userAnswers = (0 until numberOfEquipments).foldLeft(emptyUserAnswers) { (acc, i) =>
+          arbitraryEquipmentAnswers(acc, Index(i)).sample.value
         }
 
         val result = EquipmentsDomain.userAnswersReader.apply(Nil).run(userAnswers)
@@ -51,4 +50,5 @@ class EquipmentsDomainSpec extends SpecBase with ScalaCheckPropertyChecks with G
       }
     }
   }
+
 }

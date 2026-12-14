@@ -45,38 +45,33 @@ class TransportDomainSpec extends SpecBase with Generators with ScalaCheckProper
           val initialUserAnswers = emptyUserAnswers
             .setValue(AddInlandModeYesNoPage, true)
             .setValue(InlandModePage, mailInlandMode)
-          forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-            userAnswers =>
-              val result = TransportDomain.userAnswersReader.run(userAnswers)
-              result.value.value.transportMeans must not be defined
-              result.value.pages.last mustEqual TransportSection
+          forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+            val result = TransportDomain.userAnswersReader.run(userAnswers)
+            result.value.value.transportMeans must not be defined
+            result.value.pages.last mustEqual TransportSection
           }
         }
 
-        "when non-Mail inland mode" in {
-          forAll(arbitrary[InlandMode](arbitraryNonMailInlandMode)) {
-            inlandMode =>
-              val initialUserAnswers = emptyUserAnswers
-                .setValue(AddInlandModeYesNoPage, true)
-                .setValue(InlandModePage, inlandMode)
-              forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-                userAnswers =>
-                  val result = TransportDomain.userAnswersReader.run(userAnswers)
-                  result.value.value.transportMeans must be(defined)
-                  result.value.pages.last mustEqual TransportSection
-              }
+        "when non-Mail inland mode" in
+          forAll(arbitrary[InlandMode](arbitraryNonMailInlandMode)) { inlandMode =>
+            val initialUserAnswers = emptyUserAnswers
+              .setValue(AddInlandModeYesNoPage, true)
+              .setValue(InlandModePage, inlandMode)
+            forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+              val result = TransportDomain.userAnswersReader.run(userAnswers)
+              result.value.value.transportMeans must be(defined)
+              result.value.pages.last mustEqual TransportSection
+            }
           }
-        }
       }
 
       "when addInlandMode is answered no" in {
 
         val initialUserAnswers = emptyUserAnswers.setValue(AddInlandModeYesNoPage, false)
-        forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-          userAnswers =>
-            val result = TransportDomain.userAnswersReader.run(userAnswers)
-            result.value.value.transportMeans must be(defined)
-            result.value.pages.last mustEqual TransportSection
+        forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+          val result = TransportDomain.userAnswersReader.run(userAnswers)
+          result.value.value.transportMeans must be(defined)
+          result.value.pages.last mustEqual TransportSection
         }
       }
 
@@ -86,145 +81,127 @@ class TransportDomainSpec extends SpecBase with Generators with ScalaCheckProper
           .setValue(ProcedureTypePage, Normal)
           .setValue(AddAuthorisationsYesNoPage, false)
 
-        forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-          userAnswers =>
-            val result = TransportDomain.userAnswersReader.run(userAnswers)
-            result.value.value.authorisationsAndLimit must not be defined
-            result.value.pages.last mustEqual TransportSection
+        forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+          val result = TransportDomain.userAnswersReader.run(userAnswers)
+          result.value.value.authorisationsAndLimit must not be defined
+          result.value.pages.last mustEqual TransportSection
         }
       }
 
       "when reduced data set indicator is false and procedure type is Normal" - {
-        "and AddAuthorisationsYesNoPage is true" in {
-          forAll(arbitrary[String](arbitraryNonTIRDeclarationType)) {
-            declarationType =>
-              val initialUserAnswers = emptyUserAnswers
-                .setValue(DeclarationTypePage, declarationType)
-                .setValue(ApprovedOperatorPage, false)
-                .setValue(ProcedureTypePage, Normal)
-                .setValue(AddAuthorisationsYesNoPage, true)
-
-              forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-                userAnswers =>
-                  val result = TransportDomain.userAnswersReader.run(userAnswers)
-                  result.value.value.authorisationsAndLimit must be(defined)
-                  result.value.pages.last mustEqual TransportSection
-              }
-          }
-        }
-      }
-
-      "when reduced data set indicator is false and procedure type is Simplified" - {
-        forAll(arbitrary[String](arbitraryNonTIRDeclarationType)) {
-          declarationType =>
+        "and AddAuthorisationsYesNoPage is true" in
+          forAll(arbitrary[String](arbitraryNonTIRDeclarationType)) { declarationType =>
             val initialUserAnswers = emptyUserAnswers
               .setValue(DeclarationTypePage, declarationType)
               .setValue(ApprovedOperatorPage, false)
-              .setValue(ProcedureTypePage, Simplified)
-
-            forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-              userAnswers =>
-                val result = TransportDomain.userAnswersReader.run(userAnswers)
-                result.value.value.authorisationsAndLimit must be(defined)
-                result.value.pages.last mustEqual TransportSection
-            }
-        }
-      }
-
-      "when reduced data set indicator is true and procedure type is Normal" in {
-        forAll(arbitrary[String](arbitraryNonTIRDeclarationType)) {
-          declarationType =>
-            val initialUserAnswers = emptyUserAnswers
-              .setValue(DeclarationTypePage, declarationType)
-              .setValue(ApprovedOperatorPage, true)
               .setValue(ProcedureTypePage, Normal)
+              .setValue(AddAuthorisationsYesNoPage, true)
 
-            forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-              userAnswers =>
-                val result = TransportDomain.userAnswersReader.run(userAnswers)
-                result.value.value.authorisationsAndLimit must be(defined)
-                result.value.pages.last mustEqual TransportSection
+            forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+              val result = TransportDomain.userAnswersReader.run(userAnswers)
+              result.value.value.authorisationsAndLimit must be(defined)
+              result.value.pages.last mustEqual TransportSection
             }
-        }
+          }
       }
+
+      "when reduced data set indicator is false and procedure type is Simplified" -
+        forAll(arbitrary[String](arbitraryNonTIRDeclarationType)) { declarationType =>
+          val initialUserAnswers = emptyUserAnswers
+            .setValue(DeclarationTypePage, declarationType)
+            .setValue(ApprovedOperatorPage, false)
+            .setValue(ProcedureTypePage, Simplified)
+
+          forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+            val result = TransportDomain.userAnswersReader.run(userAnswers)
+            result.value.value.authorisationsAndLimit must be(defined)
+            result.value.pages.last mustEqual TransportSection
+          }
+        }
+
+      "when reduced data set indicator is true and procedure type is Normal" in
+        forAll(arbitrary[String](arbitraryNonTIRDeclarationType)) { declarationType =>
+          val initialUserAnswers = emptyUserAnswers
+            .setValue(DeclarationTypePage, declarationType)
+            .setValue(ApprovedOperatorPage, true)
+            .setValue(ProcedureTypePage, Normal)
+
+          forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+            val result = TransportDomain.userAnswersReader.run(userAnswers)
+            result.value.value.authorisationsAndLimit must be(defined)
+            result.value.pages.last mustEqual TransportSection
+          }
+        }
 
       "when adding supply chain actors" in {
         val initialUserAnswers = emptyUserAnswers.setValue(SupplyChainActorYesNoPage, true)
-        forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-          userAnswers =>
-            val result = TransportDomain.userAnswersReader.run(userAnswers)
-            result.value.value.supplyChainActors must be(defined)
-            result.value.pages.last mustEqual TransportSection
+        forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+          val result = TransportDomain.userAnswersReader.run(userAnswers)
+          result.value.value.supplyChainActors must be(defined)
+          result.value.pages.last mustEqual TransportSection
         }
       }
 
       "when not adding supply chain actors" in {
         val initialUserAnswers = emptyUserAnswers.setValue(SupplyChainActorYesNoPage, false)
-        forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-          userAnswers =>
-            val result = TransportDomain.userAnswersReader.run(userAnswers)
-            result.value.value.supplyChainActors must not be defined
-            result.value.pages.last mustEqual TransportSection
+        forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+          val result = TransportDomain.userAnswersReader.run(userAnswers)
+          result.value.value.supplyChainActors must not be defined
+          result.value.pages.last mustEqual TransportSection
         }
       }
 
       "when adding carrier details" in {
         val initialUserAnswers = emptyUserAnswers.setValue(CarrierDetailYesNoPage, true)
-        forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-          userAnswers =>
-            val result = TransportDomain.userAnswersReader.run(userAnswers)
-            result.value.value.carrierDetails must be(defined)
-            result.value.pages.last mustEqual TransportSection
+        forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+          val result = TransportDomain.userAnswersReader.run(userAnswers)
+          result.value.value.carrierDetails must be(defined)
+          result.value.pages.last mustEqual TransportSection
         }
       }
 
       "when not adding carrier details" in {
         val initialUserAnswers = emptyUserAnswers.setValue(CarrierDetailYesNoPage, false)
-        forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-          userAnswers =>
-            val result = TransportDomain.userAnswersReader.run(userAnswers)
-            result.value.value.carrierDetails must not be defined
-            result.value.pages.last mustEqual TransportSection
+        forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+          val result = TransportDomain.userAnswersReader.run(userAnswers)
+          result.value.value.carrierDetails must not be defined
+          result.value.pages.last mustEqual TransportSection
         }
       }
 
       "when adding an additional reference" in {
         val initialUserAnswers = emptyUserAnswers.setValue(AddAdditionalReferenceYesNoPage, true)
-        forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-          userAnswers =>
-            val result = TransportDomain.userAnswersReader.run(userAnswers)
-            result.value.value.additionalReferences must be(defined)
-            result.value.pages.last mustEqual TransportSection
+        forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+          val result = TransportDomain.userAnswersReader.run(userAnswers)
+          result.value.value.additionalReferences must be(defined)
+          result.value.pages.last mustEqual TransportSection
         }
       }
 
       "when not adding an additional reference" in {
         val initialUserAnswers = emptyUserAnswers.setValue(AddAdditionalReferenceYesNoPage, false)
-        forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-          userAnswers =>
-            val result = TransportDomain.userAnswersReader.run(userAnswers)
-            result.value.value.additionalReferences must not be defined
-            result.value.pages.last mustEqual TransportSection
+        forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+          val result = TransportDomain.userAnswersReader.run(userAnswers)
+          result.value.value.additionalReferences must not be defined
+          result.value.pages.last mustEqual TransportSection
         }
       }
 
       "when adding an additional information" in {
         val initialUserAnswers = emptyUserAnswers.setValue(AddAdditionalInformationYesNoPage, true)
-        forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-          userAnswers =>
-            val result = TransportDomain.userAnswersReader.run(userAnswers)
-            result.value.value.additionalInformations must be(defined)
-            result.value.pages.last mustEqual TransportSection
+        forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+          val result = TransportDomain.userAnswersReader.run(userAnswers)
+          result.value.value.additionalInformations must be(defined)
+          result.value.pages.last mustEqual TransportSection
         }
       }
 
       "when not adding an additional information" in {
         val initialUserAnswers = emptyUserAnswers.setValue(AddAdditionalInformationYesNoPage, false)
-        forAll(arbitraryTransportAnswers(initialUserAnswers)) {
-          userAnswers =>
-            val result = TransportDomain.userAnswersReader.run(userAnswers)
-            result.value.value.additionalInformations must not be defined
-            result.value.pages.last mustEqual TransportSection
+        forAll(arbitraryTransportAnswers(initialUserAnswers)) { userAnswers =>
+          val result = TransportDomain.userAnswersReader.run(userAnswers)
+          result.value.value.additionalInformations must not be defined
+          result.value.pages.last mustEqual TransportSection
         }
       }
     }
@@ -262,4 +239,5 @@ class TransportDomainSpec extends SpecBase with Generators with ScalaCheckProper
       }
     }
   }
+
 }

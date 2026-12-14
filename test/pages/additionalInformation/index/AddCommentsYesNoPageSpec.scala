@@ -32,34 +32,31 @@ class AddCommentsYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when no selected" - {
-        "must remove additional information text" in {
-          forAll(Gen.alphaNumStr) {
-            text =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddCommentsYesNoPage(additionalInformationIndex), true)
-                .setValue(AdditionalInformationTextPage(additionalInformationIndex), text)
+        "must remove additional information text" in
+          forAll(Gen.alphaNumStr) { text =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddCommentsYesNoPage(additionalInformationIndex), true)
+              .setValue(AdditionalInformationTextPage(additionalInformationIndex), text)
 
-              val result = userAnswers.setValue(AddCommentsYesNoPage(additionalInformationIndex), false)
+            val result = userAnswers.setValue(AddCommentsYesNoPage(additionalInformationIndex), false)
 
-              result.get(AdditionalInformationTextPage(additionalInformationIndex)) must not be defined
+            result.get(AdditionalInformationTextPage(additionalInformationIndex)) must not be defined
           }
-        }
       }
 
       "when yes selected" - {
-        "must not remove additional information text" in {
-          forAll(Gen.alphaNumStr) {
-            text =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddCommentsYesNoPage(additionalInformationIndex), true)
-                .setValue(AdditionalInformationTextPage(additionalInformationIndex), text)
+        "must not remove additional information text" in
+          forAll(Gen.alphaNumStr) { text =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddCommentsYesNoPage(additionalInformationIndex), true)
+              .setValue(AdditionalInformationTextPage(additionalInformationIndex), text)
 
-              val result = userAnswers.setValue(AddCommentsYesNoPage(additionalInformationIndex), true)
+            val result = userAnswers.setValue(AddCommentsYesNoPage(additionalInformationIndex), true)
 
-              result.get(AdditionalInformationTextPage(additionalInformationIndex)) must be(defined)
+            result.get(AdditionalInformationTextPage(additionalInformationIndex)) must be(defined)
           }
-        }
       }
     }
   }
+
 }

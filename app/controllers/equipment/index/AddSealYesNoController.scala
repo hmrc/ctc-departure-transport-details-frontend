@@ -34,13 +34,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddSealYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: EquipmentNavigatorProvider,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddSealYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: EquipmentNavigatorProvider,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddSealYesNoView
 )(implicit ec: ExecutionContext, appConfig: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -48,35 +48,34 @@ class AddSealYesNoController @Inject() (
   private def form: Form[Boolean] = formProvider("equipment.index.addSealYesNo")
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] = actions
-    .requireData(lrn) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(AddSealYesNoPage(equipmentIndex)) match {
-          case None        => form
-          case Some(value) => form.fill(value)
-        }
+    .requireData(lrn) { implicit request =>
+      val preparedForm = request.userAnswers.get(AddSealYesNoPage(equipmentIndex)) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
 
-        Ok(view(preparedForm, lrn, mode, equipmentIndex))
+      Ok(view(preparedForm, lrn, mode, equipmentIndex))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, equipmentIndex))),
-            value => {
-              val navigator: UserAnswersNavigator = navigatorProvider(mode, equipmentIndex)
-              AddSealYesNoPage(equipmentIndex)
-                .writeToUserAnswers(value)
-                .appendTransportEquipmentUuidIfNotPresent(equipmentIndex)
-                .updateTask()
-                .writeToSession(sessionRepository)
-                .getNextPage(navigator)
-                .updateItems(lrn)
-                .navigate()
-            }
-          )
+    .async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, equipmentIndex))),
+          value => {
+            val navigator: UserAnswersNavigator = navigatorProvider(mode, equipmentIndex)
+            AddSealYesNoPage(equipmentIndex)
+              .writeToUserAnswers(value)
+              .appendTransportEquipmentUuidIfNotPresent(equipmentIndex)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .getNextPage(navigator)
+              .updateItems(lrn)
+              .navigate()
+          }
+        )
     }
+
 }

@@ -38,6 +38,7 @@ case class AddIdentificationTypeViewModel(addInlandModeYesNo: Boolean) {
   } else {
     None
   }
+
 }
 
 object AddIdentificationTypeViewModel {
@@ -48,5 +49,7 @@ object AddIdentificationTypeViewModel {
       val addInlandModeYesNo = userAnswers.get(AddInlandModeYesNoPage).getOrElse(false)
       new AddIdentificationTypeViewModel(addInlandModeYesNo)
     }
+
   }
+
 }

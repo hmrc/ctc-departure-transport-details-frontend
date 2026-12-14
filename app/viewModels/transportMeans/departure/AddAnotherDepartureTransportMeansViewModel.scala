@@ -27,24 +27,28 @@ import viewModels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherDepartureTransportMeansViewModel(
-  override val listItems: Seq[ListItem],
-  isRoadInlandMode: Boolean,
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    isRoadInlandMode: Boolean,
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
   override val prefix: String = "transportMeans.departure.addAnotherDepartureTransportMeans"
 
   override def allowMore(implicit config: FrontendAppConfig): Boolean =
-    if (isRoadInlandMode) count < config.maxRoadInlandModeDepartureTransportMeans else count < config.maxDepartureTransportMeans
+    if (isRoadInlandMode) count < config.maxRoadInlandModeDepartureTransportMeans
+    else count < config.maxDepartureTransportMeans
 
   override def maxLimitLabel(implicit messages: Messages): String =
     if (isRoadInlandMode) messages(s"$prefix.roadInlandMode.maxLimit.label") else messages(s"$prefix.maxLimit.label")
+
 }
 
 object AddAnotherDepartureTransportMeansViewModel {
 
   class AddAnotherDepartureTransportMeansViewModelProvider @Inject() (implicit config: FrontendAppConfig) {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages): AddAnotherDepartureTransportMeansViewModel = {
+    def apply(userAnswers: UserAnswers, mode: Mode)(
+        implicit messages: Messages
+    ): AddAnotherDepartureTransportMeansViewModel = {
       val isRoadInlandMode: Boolean = userAnswers.get(InlandModePage).exists(_.code == "3")
 
       val helper = new DeparturesTransportMeansAnswersHelper(userAnswers, mode)
@@ -57,8 +61,11 @@ object AddAnotherDepartureTransportMeansViewModel {
       new AddAnotherDepartureTransportMeansViewModel(
         listItems,
         isRoadInlandMode,
-        onSubmitCall = controllers.transportMeans.departure.routes.AddAnotherDepartureTransportMeansController.onSubmit(userAnswers.lrn, mode)
+        onSubmitCall = controllers.transportMeans.departure.routes.AddAnotherDepartureTransportMeansController
+          .onSubmit(userAnswers.lrn, mode)
       )
     }
+
   }
+
 }

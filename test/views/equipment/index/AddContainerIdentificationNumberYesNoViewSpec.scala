@@ -25,21 +25,23 @@ import views.html.equipment.index.AddContainerIdentificationNumberYesNoView
 class AddContainerIdentificationNumberYesNoViewSpec extends YesNoViewBehaviours {
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[AddContainerIdentificationNumberYesNoView].apply(form, lrn, NormalMode, equipmentIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[AddContainerIdentificationNumberYesNoView]
+      .apply(form, lrn, NormalMode, equipmentIndex)(fakeRequest, messages)
 
   override val prefix: String = "equipment.index.addContainerIdentificationNumberYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Transport equipment")
+  behave.like(pageWithSectionCaption("Transport details - Transport equipment"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is a unique number used to identify the container.")
+  behave.like(pageWithContent("p", "This is a unique number used to identify the container."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

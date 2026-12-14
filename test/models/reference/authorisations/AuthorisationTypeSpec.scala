@@ -25,60 +25,53 @@ class AuthorisationTypeSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   "AuthorisationType" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val authorisationType = AuthorisationType(code, description)
-          Json.toJson(authorisationType) mustEqual Json.parse(s"""
-               |{
-               |  "code": "$code",
-               |  "description": "$description"
-               |}
-               |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val authorisationType = AuthorisationType(code, description)
+        Json.toJson(authorisationType) mustEqual Json.parse(s"""
+                                                               |{
+                                                               |  "code": "$code",
+                                                               |  "description": "$description"
+                                                               |}
+                                                               |""".stripMargin)
       }
-    }
 
-    "must deserialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val authorisationType = AuthorisationType(code, description)
-          Json
-            .parse(s"""
-                       |{
-                       |  "key": "$code",
-                       |  "value": "$description"
-                       |}
-                       |""".stripMargin)
-            .as[AuthorisationType](AuthorisationType.reads) mustEqual authorisationType
+    "must deserialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val authorisationType = AuthorisationType(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "key": "$code",
+                    |  "value": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[AuthorisationType](AuthorisationType.reads) mustEqual authorisationType
       }
-    }
 
-    "must read from mongo" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val authorisationType = AuthorisationType(code, description)
-          Json
-            .parse(s"""
-                 |{
-                 |  "code": "$code",
-                 |  "description": "$description"
-                 |}
-                 |""".stripMargin)
-            .as[AuthorisationType] mustEqual authorisationType
+    "must read from mongo" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val authorisationType = AuthorisationType(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "code": "$code",
+                    |  "description": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[AuthorisationType] mustEqual authorisationType
       }
-    }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val authorisationType = AuthorisationType(code, description)
-          authorisationType.toString mustEqual s"$description"
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val authorisationType = AuthorisationType(code, description)
+        authorisationType.toString mustEqual s"$description"
       }
-    }
 
     "when description contains raw HTML" in {
       val authorisationType = AuthorisationType("test", "one &amp; two")
       authorisationType.toString mustEqual "one & two"
     }
   }
+
 }

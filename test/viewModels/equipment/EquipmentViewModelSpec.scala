@@ -55,9 +55,8 @@ class EquipmentViewModelSpec extends SpecBase with AppWithDefaultMockFixtures wi
 
         implicit class TestRichUserAnswers(userAnswers: UserAnswers) {
           def setSealsValues(): UserAnswers =
-            (0 until numberOfSeals).foldLeft(userAnswers) {
-              (acc, i) =>
-                acc.setValue(seals.IdentificationNumberPage(index, Index(i)), nonEmptyString.sample.value)
+            (0 until numberOfSeals).foldLeft(userAnswers) { (acc, i) =>
+              acc.setValue(seals.IdentificationNumberPage(index, Index(i)), nonEmptyString.sample.value)
             }
 
         }
@@ -88,4 +87,5 @@ class EquipmentViewModelSpec extends SpecBase with AppWithDefaultMockFixtures wi
       }
     }
   }
+
 }

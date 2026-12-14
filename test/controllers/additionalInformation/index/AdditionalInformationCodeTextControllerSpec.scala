@@ -34,15 +34,19 @@ import scala.concurrent.Future
 
 class AdditionalInformationCodeTextControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private lazy val formProvider                   = new AdditionalInformationFormProvider()
-  private lazy val form                           = formProvider("additionalInformation.index.additionalInformationText")
-  private val mode                                = NormalMode
-  private lazy val additionalInformationTextRoute = routes.AdditionalInformationTextController.onPageLoad(lrn, additionalInformationIndex, mode).url
+  private lazy val formProvider = new AdditionalInformationFormProvider()
+  private lazy val form         = formProvider("additionalInformation.index.additionalInformationText")
+  private val mode              = NormalMode
+
+  private lazy val additionalInformationTextRoute =
+    routes.AdditionalInformationTextController.onPageLoad(lrn, additionalInformationIndex, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[AdditionalInformationNavigatorProvider]).toInstance(fakeAdditionalInformationNavigatorProvider))
+      .overrides(
+        bind(classOf[AdditionalInformationNavigatorProvider]).toInstance(fakeAdditionalInformationNavigatorProvider)
+      )
 
   "AdditionalInformationText Controller" - {
 
@@ -64,7 +68,8 @@ class AdditionalInformationCodeTextControllerSpec extends SpecBase with AppWithD
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(AdditionalInformationTextPage(additionalInformationIndex), "test string")
+      val userAnswers =
+        emptyUserAnswers.setValue(AdditionalInformationTextPage(additionalInformationIndex), "test string")
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalInformationTextRoute)
@@ -143,4 +148,5 @@ class AdditionalInformationCodeTextControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

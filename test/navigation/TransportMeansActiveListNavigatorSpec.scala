@@ -21,7 +21,11 @@ import generators.Generators
 import models.*
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 
-class TransportMeansActiveListNavigatorSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class TransportMeansActiveListNavigatorSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "TransportMeansActiveNavigator" - {
 
@@ -32,15 +36,15 @@ class TransportMeansActiveListNavigatorSpec extends SpecBase with AppWithDefault
       val navigator         = navigatorProvider.apply(mode)
 
       "when answers complete" - {
-        "must redirect to add another active border" in {
-
-          forAll(arbitraryTransportMeansActiveAnswers(emptyUserAnswers, activeIndex)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.transportMeans.active.routes.AddAnotherBorderTransportController.onPageLoad(answers.lrn, mode))
+        "must redirect to add another active border" in
+          forAll(arbitraryTransportMeansActiveAnswers(emptyUserAnswers, activeIndex)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(
+                controllers.transportMeans.active.routes.AddAnotherBorderTransportController
+                  .onPageLoad(answers.lrn, mode)
+              )
           }
-        }
 
       }
 
@@ -51,17 +55,18 @@ class TransportMeansActiveListNavigatorSpec extends SpecBase with AppWithDefault
         val navigator         = navigatorProvider.apply(mode)
 
         "when answers complete" - {
-          "must redirect to transport means check your answers" in {
-
-            forAll(arbitraryTransportMeansAnswers(emptyUserAnswers)) {
-              answers =>
-                navigator
-                  .nextPage(answers, None)
-                  .mustEqual(controllers.transportMeans.routes.TransportMeansCheckYourAnswersController.onPageLoad(answers.lrn, mode))
+          "must redirect to transport means check your answers" in
+            forAll(arbitraryTransportMeansAnswers(emptyUserAnswers)) { answers =>
+              navigator
+                .nextPage(answers, None)
+                .mustEqual(
+                  controllers.transportMeans.routes.TransportMeansCheckYourAnswersController
+                    .onPageLoad(answers.lrn, mode)
+                )
             }
-          }
         }
       }
     }
   }
+
 }

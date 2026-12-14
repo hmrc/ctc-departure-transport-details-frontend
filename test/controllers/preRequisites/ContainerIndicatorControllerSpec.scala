@@ -47,7 +47,7 @@ class ContainerIndicatorControllerSpec extends SpecBase with AppWithDefaultMockF
       .overrides(bind(classOf[TransportNavigatorProvider]).toInstance(fakeTransportNavigatorProvider))
 
   private val additionalDeclarationType = Gen.oneOf("A", "D").sample.value
-  private val baseAnswers               = emptyUserAnswers.setValue(AdditionalDeclarationTypePage, additionalDeclarationType)
+  private val baseAnswers = emptyUserAnswers.setValue(AdditionalDeclarationTypePage, additionalDeclarationType)
 
   "ContainerIndicator Controller" - {
 
@@ -147,4 +147,5 @@ class ContainerIndicatorControllerSpec extends SpecBase with AppWithDefaultMockF
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

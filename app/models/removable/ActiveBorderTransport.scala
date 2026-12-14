@@ -34,12 +34,11 @@ case class ActiveBorderTransport(identification: Identification, identificationN
 object ActiveBorderTransport {
 
   def apply(userAnswers: UserAnswers, activeIndex: Index): Option[ActiveBorderTransport] = {
-    implicit val reads: Reads[ActiveBorderTransport] = (
-      IdentificationPage(activeIndex).path.read[Identification] and
-        IdentificationNumberPage(activeIndex).path.readNullable[String]
-    ).apply {
-      (identification, identificationNumber) => ActiveBorderTransport(identification, identificationNumber)
-    }
+    implicit val reads: Reads[ActiveBorderTransport] =
+      IdentificationPage(activeIndex).path
+        .read[Identification]
+        .and(IdentificationNumberPage(activeIndex).path.readNullable[String])
+        .apply((identification, identificationNumber) => ActiveBorderTransport(identification, identificationNumber))
     userAnswers.data.asOpt[ActiveBorderTransport]
   }
 

@@ -31,9 +31,7 @@ object AdditionalInformation {
     implicit val reads: Reads[AdditionalInformation] =
       AdditionalInformationTypePage(additionalInformationIndex).path
         .read[AdditionalInformationCode]
-        .map {
-          additionalInformationCode => AdditionalInformation(additionalInformationCode)
-        }
+        .map(additionalInformationCode => AdditionalInformation(additionalInformationCode))
     userAnswers.data.asOpt[AdditionalInformation]
   }
 

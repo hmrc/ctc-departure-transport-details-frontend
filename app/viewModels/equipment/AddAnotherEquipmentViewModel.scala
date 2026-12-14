@@ -26,8 +26,8 @@ import viewModels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherEquipmentViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
   override val prefix: String = "equipment.addAnotherEquipment"
 
@@ -51,5 +51,7 @@ object AddAnotherEquipmentViewModel {
         onSubmitCall = controllers.equipment.routes.AddAnotherEquipmentController.onSubmit(userAnswers.lrn, mode)
       )
     }
+
   }
+
 }

@@ -102,34 +102,32 @@ class PreRequisitesDomainSpec extends SpecBase with Generators {
             )
           }
 
-          "goods NOT transport to another country after transit" in {
-            forAll(Gen.oneOf(OptionalBoolean.no, OptionalBoolean.maybe)) {
-              selection =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(DeclarationTypePage, TIR)
-                  .setValue(SameUcrYesNoPage, false)
-                  .setValue(SameCountryOfDispatchYesNoPage, false)
-                  .setValue(AddCountryOfDestinationPage, selection)
-                  .setValue(ContainerIndicatorPage, OptionalBoolean.yes)
+          "goods NOT transport to another country after transit" in
+            forAll(Gen.oneOf(OptionalBoolean.no, OptionalBoolean.maybe)) { selection =>
+              val userAnswers = emptyUserAnswers
+                .setValue(DeclarationTypePage, TIR)
+                .setValue(SameUcrYesNoPage, false)
+                .setValue(SameCountryOfDispatchYesNoPage, false)
+                .setValue(AddCountryOfDestinationPage, selection)
+                .setValue(ContainerIndicatorPage, OptionalBoolean.yes)
 
-                val expectedResult = PreRequisitesDomain(
-                  ucr = None,
-                  countryOfDispatch = None,
-                  countryOfDestination = None,
-                  containerIndicator = OptionalBoolean.yes
-                )
+              val expectedResult = PreRequisitesDomain(
+                ucr = None,
+                countryOfDispatch = None,
+                countryOfDestination = None,
+                containerIndicator = OptionalBoolean.yes
+              )
 
-                val result = PreRequisitesDomain.userAnswersReader.apply(Nil).run(userAnswers)
+              val result = PreRequisitesDomain.userAnswersReader.apply(Nil).run(userAnswers)
 
-                result.value.value mustEqual expectedResult
-                result.value.pages mustEqual Seq(
-                  SameUcrYesNoPage,
-                  SameCountryOfDispatchYesNoPage,
-                  AddCountryOfDestinationPage,
-                  ContainerIndicatorPage
-                )
+              result.value.value mustEqual expectedResult
+              result.value.pages mustEqual Seq(
+                SameUcrYesNoPage,
+                SameCountryOfDispatchYesNoPage,
+                AddCountryOfDestinationPage,
+                ContainerIndicatorPage
+              )
             }
-          }
         }
       }
 
@@ -168,13 +166,12 @@ class PreRequisitesDomainSpec extends SpecBase with Generators {
                 .setValue(ItemsDestinationCountryPage, itemsDestinationCountry)
                 .setValue(ContainerIndicatorPage, OptionalBoolean.yes)
 
-              mandatoryPages.map {
-                mandatoryPage =>
-                  val updatedAnswers = userAnswers.removeValue(mandatoryPage)
+              mandatoryPages.map { mandatoryPage =>
+                val updatedAnswers = userAnswers.removeValue(mandatoryPage)
 
-                  val result = PreRequisitesDomain.userAnswersReader.apply(Nil).run(updatedAnswers)
+                val result = PreRequisitesDomain.userAnswersReader.apply(Nil).run(updatedAnswers)
 
-                  result.left.value.page mustEqual mandatoryPage
+                result.left.value.page mustEqual mandatoryPage
               }
             }
 
@@ -200,45 +197,41 @@ class PreRequisitesDomainSpec extends SpecBase with Generators {
                   .setValue(ItemsDestinationCountryPage, itemsDestinationCountry)
                   .setValue(ContainerIndicatorPage, OptionalBoolean.yes)
 
-                mandatoryPages.map {
-                  mandatoryPage =>
+                mandatoryPages.map { mandatoryPage =>
+                  val updatedAnswers = userAnswers.removeValue(mandatoryPage)
+
+                  val result = PreRequisitesDomain.userAnswersReader.apply(Nil).run(updatedAnswers)
+
+                  result.left.value.page mustEqual mandatoryPage
+                }
+              }
+
+              "goods NOT transport to another country after transit" in
+                forAll(Gen.oneOf(OptionalBoolean.no, OptionalBoolean.maybe)) { selection =>
+                  val mandatoryPages: Seq[QuestionPage[?]] = Seq(
+                    SameUcrYesNoPage,
+                    UniqueConsignmentReferencePage,
+                    SameCountryOfDispatchYesNoPage,
+                    AddCountryOfDestinationPage,
+                    ContainerIndicatorPage
+                  )
+
+                  val userAnswers = emptyUserAnswers
+                    .setValue(DeclarationTypePage, TIR)
+                    .setValue(SameUcrYesNoPage, true)
+                    .setValue(UniqueConsignmentReferencePage, ucr)
+                    .setValue(SameCountryOfDispatchYesNoPage, false)
+                    .setValue(AddCountryOfDestinationPage, selection)
+                    .setValue(ContainerIndicatorPage, OptionalBoolean.yes)
+
+                  mandatoryPages.map { mandatoryPage =>
                     val updatedAnswers = userAnswers.removeValue(mandatoryPage)
 
                     val result = PreRequisitesDomain.userAnswersReader.apply(Nil).run(updatedAnswers)
 
                     result.left.value.page mustEqual mandatoryPage
+                  }
                 }
-              }
-
-              "goods NOT transport to another country after transit" in {
-                forAll(Gen.oneOf(OptionalBoolean.no, OptionalBoolean.maybe)) {
-                  selection =>
-                    val mandatoryPages: Seq[QuestionPage[?]] = Seq(
-                      SameUcrYesNoPage,
-                      UniqueConsignmentReferencePage,
-                      SameCountryOfDispatchYesNoPage,
-                      AddCountryOfDestinationPage,
-                      ContainerIndicatorPage
-                    )
-
-                    val userAnswers = emptyUserAnswers
-                      .setValue(DeclarationTypePage, TIR)
-                      .setValue(SameUcrYesNoPage, true)
-                      .setValue(UniqueConsignmentReferencePage, ucr)
-                      .setValue(SameCountryOfDispatchYesNoPage, false)
-                      .setValue(AddCountryOfDestinationPage, selection)
-                      .setValue(ContainerIndicatorPage, OptionalBoolean.yes)
-
-                    mandatoryPages.map {
-                      mandatoryPage =>
-                        val updatedAnswers = userAnswers.removeValue(mandatoryPage)
-
-                        val result = PreRequisitesDomain.userAnswersReader.apply(Nil).run(updatedAnswers)
-
-                        result.left.value.page mustEqual mandatoryPage
-                    }
-                }
-              }
             }
           }
 
@@ -263,17 +256,17 @@ class PreRequisitesDomainSpec extends SpecBase with Generators {
               .setValue(ItemsDestinationCountryPage, itemsDestinationCountry)
               .setValue(ContainerIndicatorPage, OptionalBoolean.yes)
 
-            mandatoryPages.map {
-              mandatoryPage =>
-                val updatedAnswers = userAnswers.removeValue(mandatoryPage)
+            mandatoryPages.map { mandatoryPage =>
+              val updatedAnswers = userAnswers.removeValue(mandatoryPage)
 
-                val result = PreRequisitesDomain.userAnswersReader.apply(Nil).run(updatedAnswers)
+              val result = PreRequisitesDomain.userAnswersReader.apply(Nil).run(updatedAnswers)
 
-                result.left.value.page mustEqual mandatoryPage
+              result.left.value.page mustEqual mandatoryPage
             }
           }
         }
       }
     }
   }
+
 }

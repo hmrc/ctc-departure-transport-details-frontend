@@ -28,4 +28,5 @@ case class EquipmentSection(equipmentIndex: Index) extends Section[JsObject] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.EquipmentAnswersController.onPageLoad(userAnswers.lrn, mode, equipmentIndex))
+
 }

@@ -32,14 +32,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IdentificationNumberController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportMeansActiveNavigatorProvider,
-  formProvider: IdentificationNumberFormProvider,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: IdentificationNumberView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportMeansActiveNavigatorProvider,
+    formProvider: IdentificationNumberFormProvider,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: IdentificationNumberView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -64,18 +64,23 @@ class IdentificationNumberController @Inject() (
     actions
       .requireData(lrn)
       .andThen(getMandatoryPage(IdentificationPage(activeIndex), InferredIdentificationPage(activeIndex)))
-      .async {
-        implicit request =>
-          val identificationType = request.arg
-          val form               = formProvider(prefix)
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, activeIndex, identificationType.asString))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, activeIndex)
-                IdentificationNumberPage(activeIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+      .async { implicit request =>
+        val identificationType = request.arg
+        val form               = formProvider(prefix)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(BadRequest(view(formWithErrors, lrn, mode, activeIndex, identificationType.asString))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, activeIndex)
+              IdentificationNumberPage(activeIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
+
 }

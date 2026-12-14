@@ -32,19 +32,18 @@ class AddIdentificationYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must clean up IdentificationPage" in {
-          forAll(arbitrary[Identification]) {
-            identification =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddIdentificationYesNoPage(activeIndex), true)
-                .setValue(IdentificationPage(activeIndex), identification)
+        "must clean up IdentificationPage" in
+          forAll(arbitrary[Identification]) { identification =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddIdentificationYesNoPage(activeIndex), true)
+              .setValue(IdentificationPage(activeIndex), identification)
 
-              val result = userAnswers.setValue(AddIdentificationYesNoPage(activeIndex), false)
+            val result = userAnswers.setValue(AddIdentificationYesNoPage(activeIndex), false)
 
-              result.get(IdentificationPage(activeIndex)) must not be defined
+            result.get(IdentificationPage(activeIndex)) must not be defined
           }
-        }
       }
     }
   }
+
 }

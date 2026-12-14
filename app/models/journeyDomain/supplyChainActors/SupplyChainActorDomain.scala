@@ -26,8 +26,8 @@ import play.api.i18n.Messages
 import play.api.mvc.Call
 
 case class SupplyChainActorDomain(
-  role: SupplyChainActorType,
-  identification: String
+    role: SupplyChainActorType,
+    identification: String
 )(index: Index)
     extends JourneyDomainModel {
 
@@ -37,11 +37,13 @@ case class SupplyChainActorDomain(
   override def routeIfCompleted(userAnswers: UserAnswers, mode: Mode, stage: Stage): Option[Call] = Some {
     stage match {
       case AccessingJourney =>
-        controllers.supplyChainActors.index.routes.SupplyChainActorTypeController.onPageLoad(userAnswers.lrn, mode, index)
+        controllers.supplyChainActors.index.routes.SupplyChainActorTypeController
+          .onPageLoad(userAnswers.lrn, mode, index)
       case CompletingJourney =>
         controllers.supplyChainActors.routes.AddAnotherSupplyChainActorController.onPageLoad(userAnswers.lrn, mode)
     }
   }
+
 }
 
 object SupplyChainActorDomain {

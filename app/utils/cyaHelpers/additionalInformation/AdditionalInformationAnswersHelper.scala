@@ -25,20 +25,21 @@ import play.api.i18n.Messages
 import utils.cyaHelpers.AnswersHelper
 import viewModels.ListItem
 
-class AdditionalInformationAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit
-  messages: Messages,
-  config: FrontendAppConfig
+class AdditionalInformationAnswersHelper(userAnswers: UserAnswers, mode: Mode)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
 ) extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(AdditionalInformationListSection) {
-      additionalInformationIndex =>
-        buildListItem[AdditionalInformationDomain](
-          nameWhenComplete = _.toString,
-          nameWhenInProgress = userAnswers.get(AdditionalInformationTypePage(additionalInformationIndex)).map(_.toString),
-          removeRoute =
-            Some(controllers.additionalInformation.index.routes.RemoveAdditionalInformationYesNoController.onPageLoad(lrn, additionalInformationIndex, mode))
-        )(AdditionalInformationDomain.userAnswersReader(additionalInformationIndex).apply(Nil))
+    buildListItems(AdditionalInformationListSection) { additionalInformationIndex =>
+      buildListItem[AdditionalInformationDomain](
+        nameWhenComplete = _.toString,
+        nameWhenInProgress = userAnswers.get(AdditionalInformationTypePage(additionalInformationIndex)).map(_.toString),
+        removeRoute = Some(
+          controllers.additionalInformation.index.routes.RemoveAdditionalInformationYesNoController
+            .onPageLoad(lrn, additionalInformationIndex, mode)
+        )
+      )(AdditionalInformationDomain.userAnswersReader(additionalInformationIndex).apply(Nil))
     }
 
 }

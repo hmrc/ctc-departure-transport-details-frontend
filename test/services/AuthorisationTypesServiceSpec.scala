@@ -144,4 +144,5 @@ class AuthorisationTypesServiceSpec extends SpecBase with BeforeAndAfterEach {
       }
     }
   }
+
 }

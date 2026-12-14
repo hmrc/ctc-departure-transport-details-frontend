@@ -36,11 +36,17 @@ import viewModels.supplyChainActors.AddAnotherSupplyChainActorViewModel
 import viewModels.supplyChainActors.AddAnotherSupplyChainActorViewModel.AddAnotherSupplyChainActorViewModelProvider
 import views.html.supplyChainActors.AddAnotherSupplyChainActorView
 
-class AddAnotherSupplyChainActorControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherSupplyChainActorControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
-  private val formProvider                         = new AddAnotherFormProvider()
-  private val mode                                 = NormalMode
-  private lazy val addAnotherSupplyChainActorRoute = routes.AddAnotherSupplyChainActorController.onPageLoad(lrn, mode).url
+  private val formProvider = new AddAnotherFormProvider()
+  private val mode         = NormalMode
+
+  private lazy val addAnotherSupplyChainActorRoute =
+    routes.AddAnotherSupplyChainActorController.onPageLoad(lrn, mode).url
 
   private def form(viewModel: AddAnotherSupplyChainActorViewModel) =
     formProvider(viewModel.prefix, viewModel.allowMore(frontendAppConfig))
@@ -58,8 +64,8 @@ class AddAnotherSupplyChainActorControllerSpec extends SpecBase with AppWithDefa
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxSupplyChainActors - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxSupplyChainActors - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxSupplyChainActors)(listItem)
 
   private val viewModel = arbitrary[AddAnotherSupplyChainActorViewModel].sample.value
@@ -298,4 +304,5 @@ class AddAnotherSupplyChainActorControllerSpec extends SpecBase with AppWithDefa
       }
     }
   }
+
 }

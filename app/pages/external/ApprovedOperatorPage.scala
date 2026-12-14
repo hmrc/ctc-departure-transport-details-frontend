@@ -31,4 +31,5 @@ case object ApprovedOperatorPage extends ReadOnlyPage[Boolean] {
     case TIR => UserAnswersReader.success(false)
     case _   => ApprovedOperatorPage.reader
   }
+
 }

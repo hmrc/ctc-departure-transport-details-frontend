@@ -151,9 +151,7 @@ trait ModelGenerators {
     Arbitrary {
       Gen
         .pick(CountryCode.Constants.countryCodeLength, 'A' to 'Z')
-        .map(
-          code => CountryCode(code.mkString)
-        )
+        .map(code => CountryCode(code.mkString))
     }
 
   implicit lazy val arbitraryNationality: Arbitrary[Nationality] =
@@ -172,7 +170,9 @@ trait ModelGenerators {
       } yield AdditionalReferenceType(docType, desc)
     }
 
-  implicit def arbitrarySelectableList[T <: Selectable](implicit arbitrary: Arbitrary[T]): Arbitrary[SelectableList[T]] = Arbitrary {
+  implicit def arbitrarySelectableList[T <: Selectable](
+      implicit arbitrary: Arbitrary[T]
+  ): Arbitrary[SelectableList[T]] = Arbitrary {
     for {
       values <- listWithMaxLength[T]()
     } yield SelectableList(values.distinctBy(_.value))
@@ -339,11 +339,12 @@ trait ModelGenerators {
       Gen.oneOf(Locked, Unlocked, LockCheckFailure)
     }
 
-  implicit def arbitraryRadioableList[T <: Radioable[T]](implicit arbitrary: Arbitrary[T]): Arbitrary[Seq[T]] = Arbitrary {
-    for {
-      values <- listWithMaxLength[T]()
-    } yield values.distinctBy(_.code)
-  }
+  implicit def arbitraryRadioableList[T <: Radioable[T]](implicit arbitrary: Arbitrary[T]): Arbitrary[Seq[T]] =
+    Arbitrary {
+      for {
+        values <- listWithMaxLength[T]()
+      } yield values.distinctBy(_.code)
+    }
 
   implicit lazy val arbitraryAdditionalInformationCode: Arbitrary[AdditionalInformationCode] =
     Arbitrary {
@@ -352,4 +353,5 @@ trait ModelGenerators {
         desc <- nonEmptyString
       } yield AdditionalInformationCode(code, desc)
     }
+
 }

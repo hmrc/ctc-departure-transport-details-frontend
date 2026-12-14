@@ -28,23 +28,25 @@ class ConfirmRemoveBorderTransportViewSpec extends YesNoViewBehaviours {
   private val insetText = Gen.alphaNumStr.sample.value
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[ConfirmRemoveBorderTransportView].apply(form, lrn, NormalMode, activeIndex, Some(insetText))(fakeRequest, messages)
+    injector
+      .instanceOf[ConfirmRemoveBorderTransportView]
+      .apply(form, lrn, NormalMode, activeIndex, Some(insetText))(fakeRequest, messages)
 
   override val prefix: String = "transportMeans.active.confirmRemoveBorderTransport"
 
-  behave like pageWithTitle(activeIndex.display)
+  behave.like(pageWithTitle(activeIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Border means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Border means of transport"))
 
-  behave like pageWithHeading(activeIndex.display)
+  behave.like(pageWithHeading(activeIndex.display))
 
-  behave like pageWithRadioItems(args = Seq(activeIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(activeIndex.display)))
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when inset text undefined" - {
     val view = injector
@@ -52,6 +54,7 @@ class ConfirmRemoveBorderTransportViewSpec extends YesNoViewBehaviours {
       .apply(form, lrn, NormalMode, activeIndex, None)(fakeRequest, messages)
     val doc = parseView(view)
 
-    behave like pageWithoutInsetText(doc)
+    behave.like(pageWithoutInsetText(doc))
   }
+
 }

@@ -32,20 +32,19 @@ class AddVehicleCountryYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must clean up Vehicle Country Page" in {
-          forAll(arbitrary[Nationality]) {
-            nationality =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddVehicleCountryYesNoPage(departureIndex), true)
-                .setValue(VehicleCountryPage(departureIndex), nationality)
+        "must clean up Vehicle Country Page" in
+          forAll(arbitrary[Nationality]) { nationality =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddVehicleCountryYesNoPage(departureIndex), true)
+              .setValue(VehicleCountryPage(departureIndex), nationality)
 
-              val result = userAnswers.setValue(AddVehicleCountryYesNoPage(departureIndex), false)
+            val result = userAnswers.setValue(AddVehicleCountryYesNoPage(departureIndex), false)
 
-              result.get(VehicleCountryPage(departureIndex)) must not be defined
+            result.get(VehicleCountryPage(departureIndex)) must not be defined
           }
-        }
       }
     }
 
   }
+
 }

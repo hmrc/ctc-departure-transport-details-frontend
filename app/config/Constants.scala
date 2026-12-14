@@ -60,4 +60,5 @@ object Constants {
   object AdditionalInformation {
     val `30600` = "30600"
   }
+
 }

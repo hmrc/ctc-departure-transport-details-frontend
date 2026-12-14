@@ -37,15 +37,21 @@ import viewModels.additionalInformation.AddAnotherAdditionalInformationViewModel
 import viewModels.additionalInformation.AddAnotherAdditionalInformationViewModel.AddAnotherAdditionalInformationViewModelProvider
 import views.html.additionalInformation.AddAnotherAdditionalInformationView
 
-class AddAnotherAdditionalInformationControllerSpecCode extends SpecBase with AppWithDefaultMockFixtures with Generators with MockitoSugar {
+class AddAnotherAdditionalInformationControllerSpecCode
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with MockitoSugar {
 
   private val formProvider = new AddAnotherFormProvider()
 
   private def form(viewModel: AddAnotherAdditionalInformationViewModel): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore(frontendAppConfig))
 
-  private val mode                                      = NormalMode
-  private lazy val addAnotherAdditionalInformationRoute = routes.AddAnotherAdditionalInformationController.onPageLoad(lrn, mode).url
+  private val mode = NormalMode
+
+  private lazy val addAnotherAdditionalInformationRoute =
+    routes.AddAnotherAdditionalInformationController.onPageLoad(lrn, mode).url
 
   private val mockViewModelProvider = mock[AddAnotherAdditionalInformationViewModelProvider]
 
@@ -60,8 +66,8 @@ class AddAnotherAdditionalInformationControllerSpecCode extends SpecBase with Ap
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalInformation - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalInformation - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxAdditionalInformation)(listItem)
 
   private val viewModel = arbitrary[AddAnotherAdditionalInformationViewModel].sample.value
@@ -185,7 +191,9 @@ class AddAnotherAdditionalInformationControllerSpecCode extends SpecBase with Ap
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.additionalInformation.index.routes.AdditionalInformationTypeController.onPageLoad(Index(listItems.length), lrn, mode).url
+            controllers.additionalInformation.index.routes.AdditionalInformationTypeController
+              .onPageLoad(Index(listItems.length), lrn, mode)
+              .url
         }
       }
 
@@ -276,4 +284,5 @@ class AddAnotherAdditionalInformationControllerSpecCode extends SpecBase with Ap
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

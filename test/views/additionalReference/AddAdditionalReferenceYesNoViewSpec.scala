@@ -29,21 +29,24 @@ class AddAdditionalReferenceYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "additionalReference.addAdditionalReferenceYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Additional reference")
+  behave.like(pageWithSectionCaption("Transport details - Additional reference"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p",
-                              "This can be any other reference you want to declare, such as a certificate number, import licence or accompanying document."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This can be any other reference you want to declare, such as a certificate number, import licence or accompanying document."
+    )
   )
 
-  behave like pageWithHint("Adding an additional reference is optional.")
+  behave.like(pageWithHint("Adding an additional reference is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

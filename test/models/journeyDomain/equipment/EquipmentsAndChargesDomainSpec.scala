@@ -27,7 +27,11 @@ import pages.equipment._
 import pages.external.SecurityDetailsTypePage
 import pages.preRequisites.ContainerIndicatorPage
 
-class EquipmentsAndChargesDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generators with UserAnswersGenerator {
+class EquipmentsAndChargesDomainSpec
+    extends SpecBase
+    with ScalaCheckPropertyChecks
+    with Generators
+    with UserAnswersGenerator {
 
   "Equipment and charges domain" - {
 
@@ -59,10 +63,9 @@ class EquipmentsAndChargesDomainSpec extends SpecBase with ScalaCheckPropertyChe
             .setValue(SecurityDetailsTypePage, NoSecurityDetails)
             .setValue(ContainerIndicatorPage, OptionalBoolean.maybe)
 
-          forAll(arbitraryEquipmentAnswers(initialAnswers, Index(0))) {
-            userAnswers =>
-              val result = EquipmentsAndChargesDomain.equipmentsReader.apply(Nil).run(userAnswers)
-              result.value.value must not be defined
+          forAll(arbitraryEquipmentAnswers(initialAnswers, Index(0))) { userAnswers =>
+            val result = EquipmentsAndChargesDomain.equipmentsReader.apply(Nil).run(userAnswers)
+            result.value.value must not be defined
           }
         }
       }
@@ -92,10 +95,9 @@ class EquipmentsAndChargesDomainSpec extends SpecBase with ScalaCheckPropertyChe
           val initialAnswers = emptyUserAnswers
             .setValue(ContainerIndicatorPage, OptionalBoolean.yes)
 
-          forAll(arbitraryEquipmentAnswers(initialAnswers, Index(0))) {
-            userAnswers =>
-              val result = EquipmentsAndChargesDomain.equipmentsReader.apply(Nil).run(userAnswers)
-              result.value.value must be(defined)
+          forAll(arbitraryEquipmentAnswers(initialAnswers, Index(0))) { userAnswers =>
+            val result = EquipmentsAndChargesDomain.equipmentsReader.apply(Nil).run(userAnswers)
+            result.value.value must be(defined)
           }
         }
 
@@ -105,10 +107,9 @@ class EquipmentsAndChargesDomainSpec extends SpecBase with ScalaCheckPropertyChe
               .setValue(ContainerIndicatorPage, OptionalBoolean.no)
               .setValue(AddTransportEquipmentYesNoPage, true)
 
-            forAll(arbitraryEquipmentAnswers(initialAnswers, Index(0))) {
-              userAnswers =>
-                val result = EquipmentsAndChargesDomain.equipmentsReader.apply(Nil).run(userAnswers)
-                result.value.value must be(defined)
+            forAll(arbitraryEquipmentAnswers(initialAnswers, Index(0))) { userAnswers =>
+              val result = EquipmentsAndChargesDomain.equipmentsReader.apply(Nil).run(userAnswers)
+              result.value.value must be(defined)
             }
           }
 
@@ -158,25 +159,23 @@ class EquipmentsAndChargesDomainSpec extends SpecBase with ScalaCheckPropertyChe
         }
 
         "when there is security" - {
-          "and add payment method yes/no is false" in {
-            forAll(arbitrary[String](arbitrarySomeSecurityDetailsType)) {
-              security =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(SecurityDetailsTypePage, security)
-                  .setValue(AddPaymentMethodYesNoPage, false)
+          "and add payment method yes/no is false" in
+            forAll(arbitrary[String](arbitrarySomeSecurityDetailsType)) { security =>
+              val userAnswers = emptyUserAnswers
+                .setValue(SecurityDetailsTypePage, security)
+                .setValue(AddPaymentMethodYesNoPage, false)
 
-                val expectedResult = None
+              val expectedResult = None
 
-                val result = EquipmentsAndChargesDomain.chargesReader.apply(Nil).run(userAnswers)
+              val result = EquipmentsAndChargesDomain.chargesReader.apply(Nil).run(userAnswers)
 
-                result.value.value mustEqual expectedResult
-                result.value.pages mustEqual Seq(
-                  AddPaymentMethodYesNoPage
-                )
+              result.value.value mustEqual expectedResult
+              result.value.pages mustEqual Seq(
+                AddPaymentMethodYesNoPage
+              )
             }
-          }
 
-          "and add payment method yes/no is true" in {
+          "and add payment method yes/no is true" in
             forAll(arbitrary[String](arbitrarySomeSecurityDetailsType), arbitrary[PaymentMethod]) {
               (security, paymentMethod) =>
                 val userAnswers = emptyUserAnswers
@@ -194,47 +193,43 @@ class EquipmentsAndChargesDomainSpec extends SpecBase with ScalaCheckPropertyChe
                   PaymentMethodPage
                 )
             }
-          }
         }
       }
 
       "cannot be read from user answers" - {
         "when there is security" - {
-          "and add payment method yes/no is unanswered" in {
-            forAll(arbitrary[String](arbitrarySomeSecurityDetailsType)) {
-              security =>
+          "and add payment method yes/no is unanswered" in
+            forAll(arbitrary[String](arbitrarySomeSecurityDetailsType)) { security =>
+              val userAnswers = emptyUserAnswers
+                .setValue(SecurityDetailsTypePage, security)
+
+              val result = EquipmentsAndChargesDomain.chargesReader.apply(Nil).run(userAnswers)
+
+              result.left.value.page mustEqual AddPaymentMethodYesNoPage
+              result.left.value.pages mustEqual Seq(
+                AddPaymentMethodYesNoPage
+              )
+            }
+
+          "and add payment method yes/no is true" - {
+            "and payment method is unanswered" in
+              forAll(arbitrary[String](arbitrarySomeSecurityDetailsType)) { security =>
                 val userAnswers = emptyUserAnswers
                   .setValue(SecurityDetailsTypePage, security)
+                  .setValue(AddPaymentMethodYesNoPage, true)
 
                 val result = EquipmentsAndChargesDomain.chargesReader.apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual AddPaymentMethodYesNoPage
+                result.left.value.page mustEqual PaymentMethodPage
                 result.left.value.pages mustEqual Seq(
-                  AddPaymentMethodYesNoPage
+                  AddPaymentMethodYesNoPage,
+                  PaymentMethodPage
                 )
-            }
-          }
-
-          "and add payment method yes/no is true" - {
-            "and payment method is unanswered" in {
-              forAll(arbitrary[String](arbitrarySomeSecurityDetailsType)) {
-                security =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(SecurityDetailsTypePage, security)
-                    .setValue(AddPaymentMethodYesNoPage, true)
-
-                  val result = EquipmentsAndChargesDomain.chargesReader.apply(Nil).run(userAnswers)
-
-                  result.left.value.page mustEqual PaymentMethodPage
-                  result.left.value.pages mustEqual Seq(
-                    AddPaymentMethodYesNoPage,
-                    PaymentMethodPage
-                  )
               }
-            }
           }
         }
       }
     }
   }
+
 }

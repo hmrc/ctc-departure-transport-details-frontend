@@ -25,7 +25,11 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.transportMeans.InlandModePage
 import viewModels.transportMeans.departure.IdentificationViewModel.IdentificationViewModelProvider
 
-class IdentificationViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class IdentificationViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when InlandMode mode is not ROAD" in {
@@ -55,4 +59,5 @@ class IdentificationViewModelSpec extends SpecBase with AppWithDefaultMockFixtur
       result.para.value mustEqual "You must add the registration number of the road trailer for your inland mode."
     }
   }
+
 }

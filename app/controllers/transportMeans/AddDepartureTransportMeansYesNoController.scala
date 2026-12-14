@@ -33,14 +33,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddDepartureTransportMeansYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportMeansNavigatorProvider,
-  viewModel: AddDepartureTransportMeansYesNoViewModelProvider,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddDepartureTransportMeansYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportMeansNavigatorProvider,
+    viewModel: AddDepartureTransportMeansYesNoViewModelProvider,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddDepartureTransportMeansYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -48,27 +48,31 @@ class AddDepartureTransportMeansYesNoController @Inject() (
   private val form = formProvider("transportMeans.addDepartureTransportMeansYesNo")
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
-    .requireData(lrn) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(AddDepartureTransportMeansYesNoPage) match {
-          case None        => form
-          case Some(value) => form.fill(value)
-        }
-        Ok(view(preparedForm, lrn, mode, viewModel(request.userAnswers)))
+    .requireData(lrn) { implicit request =>
+      val preparedForm = request.userAnswers.get(AddDepartureTransportMeansYesNoPage) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
+      Ok(view(preparedForm, lrn, mode, viewModel(request.userAnswers)))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
-    .async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, viewModel(request.userAnswers)))),
-            value => {
-              val navigator: UserAnswersNavigator = navigatorProvider(mode)
-              AddDepartureTransportMeansYesNoPage.writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-            }
-          )
+    .async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, lrn, mode, viewModel(request.userAnswers)))),
+          value => {
+            val navigator: UserAnswersNavigator = navigatorProvider(mode)
+            AddDepartureTransportMeansYesNoPage
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
+          }
+        )
     }
+
 }

@@ -36,15 +36,21 @@ import views.html.additionalInformation.RemoveAdditionalInformationYesNoView
 
 import scala.concurrent.Future
 
-class RemoveAdditionalInformationYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class RemoveAdditionalInformationYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new YesNoFormProvider()
 
   private def form: Form[Boolean] =
     formProvider("additionalInformation.index.removeAdditionalInformationYesNo")
 
-  private val mode                                  = NormalMode
-  private lazy val removeAdditionalInformationRoute = routes.RemoveAdditionalInformationYesNoController.onPageLoad(lrn, additionalInformationIndex, mode).url
+  private val mode = NormalMode
+
+  private lazy val removeAdditionalInformationRoute =
+    routes.RemoveAdditionalInformationYesNoController.onPageLoad(lrn, additionalInformationIndex, mode).url
 
   val additionalInformationCode: AdditionalInformationCode = arbitrary[AdditionalInformationCode].sample.value
   val additionalInformation: AdditionalInformation         = AdditionalInformation(additionalInformationCode)
@@ -65,7 +71,10 @@ class RemoveAdditionalInformationYesNoControllerSpec extends SpecBase with AppWi
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, lrn, additionalInformationIndex, Some(additionalInformationCode.toString), mode)(request, messages).toString
+        view(form, lrn, additionalInformationIndex, Some(additionalInformationCode.toString), mode)(
+          request,
+          messages
+        ).toString
     }
 
     "when yes submitted must redirect to add another additional information and remove additional information at specified index" in {
@@ -121,7 +130,8 @@ class RemoveAdditionalInformationYesNoControllerSpec extends SpecBase with AppWi
 
       setExistingUserAnswers(userAnswers)
 
-      val request   = FakeRequest(POST, removeAdditionalInformationRoute).withFormUrlEncodedBody(("value", "invalid value"))
+      val request =
+        FakeRequest(POST, removeAdditionalInformationRoute).withFormUrlEncodedBody(("value", "invalid value"))
       val boundForm = form.bind(Map("value" -> "invalid value"))
 
       val result = route(app, request).value
@@ -131,7 +141,10 @@ class RemoveAdditionalInformationYesNoControllerSpec extends SpecBase with AppWi
       val view = injector.instanceOf[RemoveAdditionalInformationYesNoView]
 
       contentAsString(result) mustEqual
-        view(boundForm, lrn, additionalInformationIndex, Some(additionalInformationCode.toString), mode)(request, messages).toString
+        view(boundForm, lrn, additionalInformationIndex, Some(additionalInformationCode.toString), mode)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET" - {
@@ -179,4 +192,5 @@ class RemoveAdditionalInformationYesNoControllerSpec extends SpecBase with AppWi
       }
     }
   }
+
 }

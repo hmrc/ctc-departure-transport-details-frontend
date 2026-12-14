@@ -28,4 +28,5 @@ class AddAnotherAuthorisationPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherAuthorisationPage)
   }
+
 }

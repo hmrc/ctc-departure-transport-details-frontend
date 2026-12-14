@@ -60,4 +60,5 @@ class AddCountryOfDestinationPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

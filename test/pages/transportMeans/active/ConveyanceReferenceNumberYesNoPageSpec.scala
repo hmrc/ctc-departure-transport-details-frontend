@@ -31,19 +31,18 @@ class ConveyanceReferenceNumberYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must clean up ConveyanceReferenceNumberPage" in {
-          forAll(arbitrary[String]) {
-            crn =>
-              val userAnswers = emptyUserAnswers
-                .setValue(ConveyanceReferenceNumberYesNoPage(index), true)
-                .setValue(ConveyanceReferenceNumberPage(index), crn)
+        "must clean up ConveyanceReferenceNumberPage" in
+          forAll(arbitrary[String]) { crn =>
+            val userAnswers = emptyUserAnswers
+              .setValue(ConveyanceReferenceNumberYesNoPage(index), true)
+              .setValue(ConveyanceReferenceNumberPage(index), crn)
 
-              val result = userAnswers.setValue(ConveyanceReferenceNumberYesNoPage(index), false)
+            val result = userAnswers.setValue(ConveyanceReferenceNumberYesNoPage(index), false)
 
-              result.get(ConveyanceReferenceNumberPage(index)) must not be defined
+            result.get(ConveyanceReferenceNumberPage(index)) must not be defined
           }
-        }
       }
     }
   }
+
 }

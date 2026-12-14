@@ -36,11 +36,15 @@ import viewModels.transportMeans.active.AddAnotherBorderTransportViewModel
 import viewModels.transportMeans.active.AddAnotherBorderTransportViewModel.AddAnotherBorderTransportViewModelProvider
 import views.html.transportMeans.active.AddAnotherBorderTransportView
 
-class AddAnotherBorderTransportControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AddAnotherBorderTransportControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
-  implicit override def frontendAppConfig: FrontendAppConfig = injector.instanceOf[FrontendAppConfig]
+  override implicit def frontendAppConfig: FrontendAppConfig = injector.instanceOf[FrontendAppConfig]
 
   private def form(viewModel: AddAnotherBorderTransportViewModel) =
     formProvider(viewModel.prefix, viewModel.allowMore)
@@ -60,8 +64,11 @@ class AddAnotherBorderTransportControllerSpec extends SpecBase with AppWithDefau
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxActiveBorderTransports - 1).sample.value)(listItem)
+  private val listItem = arbitrary[ListItem].sample.value
+
+  private val listItems =
+    Seq.fill(Gen.choose(1, frontendAppConfig.maxActiveBorderTransports - 1).sample.value)(listItem)
+
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxActiveBorderTransports)(listItem)
 
   private val viewModel = arbitrary[AddAnotherBorderTransportViewModel].sample.value
@@ -282,4 +289,5 @@ class AddAnotherBorderTransportControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

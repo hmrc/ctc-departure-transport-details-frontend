@@ -39,7 +39,10 @@ class DepartureTransportAnswersControllerSpec extends SpecBase with AppWithDefau
     super
       .guiceApplicationBuilder()
       .overrides(bind[DepartureTransportAnswersViewModelProvider].toInstance(mockViewModelProvider))
-      .overrides(bind(classOf[TransportMeansDepartureListNavigatorProvider]).toInstance(fakeTransportMeansDepartureListNavigatorProvider))
+      .overrides(
+        bind(classOf[TransportMeansDepartureListNavigatorProvider])
+          .toInstance(fakeTransportMeansDepartureListNavigatorProvider)
+      )
 
   "Mini Transport Answers Controller" - {
     val mode = NormalMode
@@ -52,7 +55,10 @@ class DepartureTransportAnswersControllerSpec extends SpecBase with AppWithDefau
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      val request = FakeRequest(GET, controllers.transportMeans.departure.routes.DepartureTransportAnswersController.onPageLoad(lrn, mode, index).url)
+      val request = FakeRequest(
+        GET,
+        controllers.transportMeans.departure.routes.DepartureTransportAnswersController.onPageLoad(lrn, mode, index).url
+      )
 
       val result = route(app, request).value
 
@@ -67,7 +73,10 @@ class DepartureTransportAnswersControllerSpec extends SpecBase with AppWithDefau
     "must redirect to task list" in {
       setExistingUserAnswers(emptyUserAnswers)
 
-      val request = FakeRequest(POST, controllers.transportMeans.departure.routes.DepartureTransportAnswersController.onSubmit(lrn, mode, index).url)
+      val request = FakeRequest(
+        POST,
+        controllers.transportMeans.departure.routes.DepartureTransportAnswersController.onSubmit(lrn, mode, index).url
+      )
 
       val result = route(app, request).value
 
@@ -79,7 +88,10 @@ class DepartureTransportAnswersControllerSpec extends SpecBase with AppWithDefau
     "must redirect to Session Expired for a GET if no existing data is found" in {
       setNoExistingUserAnswers()
 
-      val request = FakeRequest(GET, controllers.transportMeans.departure.routes.DepartureTransportAnswersController.onPageLoad(lrn, mode, index).url)
+      val request = FakeRequest(
+        GET,
+        controllers.transportMeans.departure.routes.DepartureTransportAnswersController.onPageLoad(lrn, mode, index).url
+      )
 
       val result = route(app, request).value
 
@@ -91,7 +103,10 @@ class DepartureTransportAnswersControllerSpec extends SpecBase with AppWithDefau
     "must redirect to Session Expired for a POST if no existing data is found" in {
       setNoExistingUserAnswers()
 
-      val request = FakeRequest(POST, controllers.transportMeans.departure.routes.DepartureTransportAnswersController.onSubmit(lrn, mode, index).url)
+      val request = FakeRequest(
+        POST,
+        controllers.transportMeans.departure.routes.DepartureTransportAnswersController.onSubmit(lrn, mode, index).url
+      )
 
       val result = route(app, request).value
 
@@ -103,7 +118,10 @@ class DepartureTransportAnswersControllerSpec extends SpecBase with AppWithDefau
     "must redirect to next page" in {
       setExistingUserAnswers(emptyUserAnswers)
 
-      val request = FakeRequest(POST, controllers.transportMeans.departure.routes.DepartureTransportAnswersController.onSubmit(lrn, mode, index).url)
+      val request = FakeRequest(
+        POST,
+        controllers.transportMeans.departure.routes.DepartureTransportAnswersController.onSubmit(lrn, mode, index).url
+      )
 
       val result = route(app, request).value
 
@@ -112,4 +130,5 @@ class DepartureTransportAnswersControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual onwardRoute.url
     }
   }
+
 }

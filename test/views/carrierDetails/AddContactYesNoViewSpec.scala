@@ -29,19 +29,19 @@ class AddContactYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "carrierDetails.addContactYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Carrier")
+  behave.like(pageWithSectionCaption("Transport details - Carrier"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is additional contact information for if Customs have any queries.")
+  behave.like(pageWithContent("p", "This is additional contact information for if Customs have any queries."))
 
-  behave like pageWithHint("Adding a contact is optional.")
+  behave.like(pageWithHint("Adding a contact is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

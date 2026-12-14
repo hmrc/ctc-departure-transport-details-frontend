@@ -33,46 +33,50 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class NationalityController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportMeansActiveNavigatorProvider,
-  actions: Actions,
-  formProvider: CountryFormProvider,
-  service: NationalitiesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: NationalityView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportMeansActiveNavigatorProvider,
+    actions: Actions,
+    formProvider: CountryFormProvider,
+    service: NationalitiesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: NationalityView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getNationalities().map {
-        nationalityList =>
-          val form = formProvider("transportMeans.active.nationality", nationalityList)
-          val preparedForm = request.userAnswers.get(NationalityPage(index)) match {
-            case None        => form
-            case Some(value) => form.fill(value)
-          }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getNationalities().map { nationalityList =>
+        val form = formProvider("transportMeans.active.nationality", nationalityList)
+        val preparedForm = request.userAnswers.get(NationalityPage(index)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
+        }
 
-          Ok(view(preparedForm, lrn, nationalityList.values, mode, index))
+        Ok(view(preparedForm, lrn, nationalityList.values, mode, index))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getNationalities().flatMap {
-        nationalityList =>
-          val form = formProvider("transportMeans.active.nationality", nationalityList)
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, nationalityList.values, mode, index))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
-                NationalityPage(index).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getNationalities().flatMap { nationalityList =>
+        val form = formProvider("transportMeans.active.nationality", nationalityList)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(BadRequest(view(formWithErrors, lrn, nationalityList.values, mode, index))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
+              NationalityPage(index)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

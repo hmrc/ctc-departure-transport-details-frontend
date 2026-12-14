@@ -26,8 +26,8 @@ import pages.external.SecurityDetailsTypePage
 import pages.preRequisites.ContainerIndicatorPage
 
 case class EquipmentsAndChargesDomain(
-  equipments: Option[EquipmentsDomain],
-  paymentMethod: Option[PaymentMethod]
+    equipments: Option[EquipmentsDomain],
+    paymentMethod: Option[PaymentMethod]
 ) extends JourneyDomainModel
 
 object EquipmentsAndChargesDomain {
@@ -57,4 +57,5 @@ object EquipmentsAndChargesDomain {
       case _ =>
         AddPaymentMethodYesNoPage.filterOptionalDependent(identity)(PaymentMethodPage.reader)
     }
+
 }

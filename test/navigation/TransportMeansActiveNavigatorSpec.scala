@@ -23,7 +23,11 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.sections.external.OfficesOfTransitSection
 import play.api.libs.json.{JsArray, Json}
 
-class TransportMeansActiveNavigatorSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class TransportMeansActiveNavigatorSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "TransportMeansActiveNavigator" - {
 
@@ -37,25 +41,28 @@ class TransportMeansActiveNavigatorSpec extends SpecBase with AppWithDefaultMock
 
         "and customs office of transit is present" - {
           "must redirect to active transport check your answers" in {
-            val initialAnswers = emptyUserAnswers.setValue(OfficesOfTransitSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
-            forAll(arbitraryTransportMeansActiveAnswers(initialAnswers, activeIndex)) {
-              answers =>
-                navigator
-                  .nextPage(answers, None)
-                  .mustEqual(controllers.transportMeans.active.routes.CheckYourAnswersController.onPageLoad(lrn, mode, index))
+            val initialAnswers =
+              emptyUserAnswers.setValue(OfficesOfTransitSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
+            forAll(arbitraryTransportMeansActiveAnswers(initialAnswers, activeIndex)) { answers =>
+              navigator
+                .nextPage(answers, None)
+                .mustEqual(
+                  controllers.transportMeans.active.routes.CheckYourAnswersController.onPageLoad(lrn, mode, index)
+                )
             }
           }
         }
 
         "and customs office of transit is not present" - {
-          "must redirect to transport means check your answers" in {
-            forAll(arbitraryTransportMeansActiveAnswers(emptyUserAnswers, activeIndex)) {
-              answers =>
-                navigator
-                  .nextPage(answers, None)
-                  .mustEqual(controllers.transportMeans.routes.TransportMeansCheckYourAnswersController.onPageLoad(answers.lrn, mode))
+          "must redirect to transport means check your answers" in
+            forAll(arbitraryTransportMeansActiveAnswers(emptyUserAnswers, activeIndex)) { answers =>
+              navigator
+                .nextPage(answers, None)
+                .mustEqual(
+                  controllers.transportMeans.routes.TransportMeansCheckYourAnswersController
+                    .onPageLoad(answers.lrn, mode)
+                )
             }
-          }
         }
       }
 
@@ -66,16 +73,18 @@ class TransportMeansActiveNavigatorSpec extends SpecBase with AppWithDefaultMock
         val navigator         = navigatorProvider.apply(mode, activeIndex)
 
         "when answers complete" - {
-          "must redirect to transport means check your answers" in {
-            forAll(arbitraryTransportMeansAnswers(emptyUserAnswers)) {
-              answers =>
-                navigator
-                  .nextPage(answers, None)
-                  .mustEqual(controllers.transportMeans.routes.TransportMeansCheckYourAnswersController.onPageLoad(answers.lrn, mode))
+          "must redirect to transport means check your answers" in
+            forAll(arbitraryTransportMeansAnswers(emptyUserAnswers)) { answers =>
+              navigator
+                .nextPage(answers, None)
+                .mustEqual(
+                  controllers.transportMeans.routes.TransportMeansCheckYourAnswersController
+                    .onPageLoad(answers.lrn, mode)
+                )
             }
-          }
         }
       }
     }
   }
+
 }

@@ -32,6 +32,7 @@ case object ItemsDestinationCountryPage extends QuestionPage[Country] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.ItemsDestinationCountryController.onPageLoad(userAnswers.lrn, mode))
+
 }
 
 case object ItemsDestinationCountryInCL009Page extends QuestionPage[Boolean] {

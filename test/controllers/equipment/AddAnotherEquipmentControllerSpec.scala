@@ -38,7 +38,11 @@ import viewModels.equipment.AddAnotherEquipmentViewModel
 import viewModels.equipment.AddAnotherEquipmentViewModel.AddAnotherEquipmentViewModelProvider
 import views.html.equipment.AddAnotherEquipmentView
 
-class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherEquipmentControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -62,8 +66,8 @@ class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMock
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxEquipmentNumbers - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxEquipmentNumbers - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxEquipmentNumbers)(listItem)
 
   private val viewModel = arbitrary[AddAnotherEquipmentViewModel].sample.value
@@ -283,4 +287,5 @@ class AddAnotherEquipmentControllerSpec extends SpecBase with AppWithDefaultMock
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

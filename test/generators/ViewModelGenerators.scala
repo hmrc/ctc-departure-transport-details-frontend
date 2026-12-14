@@ -29,7 +29,10 @@ import viewModels.authorisations.AddAnotherAuthorisationViewModel
 import viewModels.equipment.{AddAnotherEquipmentViewModel, AddAnotherSealViewModel}
 import viewModels.supplyChainActors.AddAnotherSupplyChainActorViewModel
 import viewModels.transportMeans.active.AddAnotherBorderTransportViewModel
-import viewModels.transportMeans.departure.{AddAnotherDepartureTransportMeansViewModel, MeansIdentificationNumberViewModel}
+import viewModels.transportMeans.departure.{
+  AddAnotherDepartureTransportMeansViewModel,
+  MeansIdentificationNumberViewModel
+}
 import viewModels.{Link, ListItem, Section}
 
 trait ViewModelGenerators {
@@ -97,10 +100,9 @@ trait ViewModelGenerators {
   }
 
   implicit lazy val arbitrarySections: Arbitrary[List[Section]] = Arbitrary {
-    listWithMaxLength[Section]().retryUntil {
-      sections =>
-        val sectionTitles = sections.map(_.sectionTitle)
-        sectionTitles.distinct.size == sectionTitles.size
+    listWithMaxLength[Section]().retryUntil { sections =>
+      val sectionTitles = sections.map(_.sectionTitle)
+      sectionTitles.distinct.size == sectionTitles.size
     }
   }
 
@@ -163,9 +165,7 @@ trait ViewModelGenerators {
     for {
       radioItems   <- listWithMaxLength[RadioItem]()
       checkedIndex <- Gen.choose(0, radioItems.length - 1)
-    } yield radioItems.zipWithIndex.map {
-      case (radioItem, index) => radioItem.copy(checked = index == checkedIndex)
-    }
+    } yield radioItems.zipWithIndex.map { case (radioItem, index) => radioItem.copy(checked = index == checkedIndex) }
   }
 
   implicit lazy val arbitraryListItem: Arbitrary[ListItem] = Arbitrary {
@@ -198,21 +198,24 @@ trait ViewModelGenerators {
     } yield AddAnotherEquipmentViewModel(listItems, onSubmitCall)
   }
 
-  implicit lazy val arbitraryAddAnotherSupplyChainActorViewModel: Arbitrary[AddAnotherSupplyChainActorViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-    } yield AddAnotherSupplyChainActorViewModel(listItems, onSubmitCall)
-  }
+  implicit lazy val arbitraryAddAnotherSupplyChainActorViewModel: Arbitrary[AddAnotherSupplyChainActorViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+      } yield AddAnotherSupplyChainActorViewModel(listItems, onSubmitCall)
+    }
 
-  implicit lazy val arbitraryAddAnotherBorderTransportViewModel: Arbitrary[AddAnotherBorderTransportViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-    } yield AddAnotherBorderTransportViewModel(listItems, onSubmitCall)
-  }
+  implicit lazy val arbitraryAddAnotherBorderTransportViewModel: Arbitrary[AddAnotherBorderTransportViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+      } yield AddAnotherBorderTransportViewModel(listItems, onSubmitCall)
+    }
 
-  implicit lazy val arbitraryAddAnotherDepartureTransportMeansViewModel: Arbitrary[AddAnotherDepartureTransportMeansViewModel] = Arbitrary {
+  implicit lazy val arbitraryAddAnotherDepartureTransportMeansViewModel
+      : Arbitrary[AddAnotherDepartureTransportMeansViewModel] = Arbitrary {
     for {
       listItems        <- arbitrary[Seq[ListItem]]
       isRoadInlandMode <- arbitrary[Boolean]
@@ -220,27 +223,31 @@ trait ViewModelGenerators {
     } yield AddAnotherDepartureTransportMeansViewModel(listItems, isRoadInlandMode, onSubmitCall)
   }
 
-  lazy val arbitraryAddAnotherDepartureTransportMeansViewModelNonRoadInlandMode: Arbitrary[AddAnotherDepartureTransportMeansViewModel] = Arbitrary {
+  lazy val arbitraryAddAnotherDepartureTransportMeansViewModelNonRoadInlandMode
+      : Arbitrary[AddAnotherDepartureTransportMeansViewModel] = Arbitrary {
     for {
       listItems    <- arbitrary[Seq[ListItem]]
       onSubmitCall <- arbitrary[Call]
     } yield AddAnotherDepartureTransportMeansViewModel(listItems, isRoadInlandMode = false, onSubmitCall)
   }
 
-  implicit lazy val arbitraryMeansIdentificationNumberViewModel: Arbitrary[MeansIdentificationNumberViewModel] = Arbitrary {
-    for {
-      identification <- Gen.option(arbitrary[models.reference.transportMeans.departure.Identification])
-    } yield MeansIdentificationNumberViewModel(identification)
-  }
+  implicit lazy val arbitraryMeansIdentificationNumberViewModel: Arbitrary[MeansIdentificationNumberViewModel] =
+    Arbitrary {
+      for {
+        identification <- Gen.option(arbitrary[models.reference.transportMeans.departure.Identification])
+      } yield MeansIdentificationNumberViewModel(identification)
+    }
 
-  implicit lazy val arbitraryAddAnotherAdditionalReferenceViewModel: Arbitrary[AddAnotherAdditionalReferenceViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-    } yield AddAnotherAdditionalReferenceViewModel(listItems, onSubmitCall)
-  }
+  implicit lazy val arbitraryAddAnotherAdditionalReferenceViewModel: Arbitrary[AddAnotherAdditionalReferenceViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+      } yield AddAnotherAdditionalReferenceViewModel(listItems, onSubmitCall)
+    }
 
-  implicit lazy val arbitraryAddAnotherAdditionalInformationViewModel: Arbitrary[AddAnotherAdditionalInformationViewModel] = Arbitrary {
+  implicit lazy val arbitraryAddAnotherAdditionalInformationViewModel
+      : Arbitrary[AddAnotherAdditionalInformationViewModel] = Arbitrary {
     for {
       listItems    <- arbitrary[Seq[ListItem]]
       onSubmitCall <- arbitrary[Call]
@@ -253,4 +260,5 @@ trait ViewModelGenerators {
         listItems <- nonEmptyListOf[ListItem](10)
       } yield listItems.toList
     }
+
 }

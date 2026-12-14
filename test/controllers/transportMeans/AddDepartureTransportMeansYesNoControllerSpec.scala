@@ -36,10 +36,12 @@ import scala.concurrent.Future
 
 class AddDepartureTransportMeansYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                            = new YesNoFormProvider()
-  private val form                                    = formProvider("transportMeans.addDepartureTransportMeansYesNo")
-  private val mode                                    = NormalMode
-  private lazy val addVehicleIdentificationYesNoRoute = routes.AddDepartureTransportMeansYesNoController.onPageLoad(lrn, mode).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("transportMeans.addDepartureTransportMeansYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addVehicleIdentificationYesNoRoute =
+    routes.AddDepartureTransportMeansYesNoController.onPageLoad(lrn, mode).url
 
   private val addInlandModeYesNo = arbitrary[Boolean].sample.value
   private val viewModel          = AddDepartureTransportMeansYesNoViewModel(addInlandModeYesNo)
@@ -157,4 +159,5 @@ class AddDepartureTransportMeansYesNoControllerSpec extends SpecBase with AppWit
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

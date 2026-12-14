@@ -38,15 +38,15 @@ import pages.supplyChainActors.SupplyChainActorYesNoPage
 import pages.transportMeans.{AddInlandModeYesNoPage, InlandModePage}
 
 case class TransportDomain(
-  preRequisites: PreRequisitesDomain,
-  inlandMode: Option[InlandMode],
-  transportMeans: Option[TransportMeansDomain],
-  supplyChainActors: Option[SupplyChainActorsDomain],
-  authorisationsAndLimit: Option[AuthorisationsAndLimitDomain],
-  carrierDetails: Option[CarrierDetailsDomain],
-  equipmentsAndCharges: EquipmentsAndChargesDomain,
-  additionalReferences: Option[AdditionalReferencesDomain],
-  additionalInformations: Option[AdditionalInformationsDomain]
+    preRequisites: PreRequisitesDomain,
+    inlandMode: Option[InlandMode],
+    transportMeans: Option[TransportMeansDomain],
+    supplyChainActors: Option[SupplyChainActorsDomain],
+    authorisationsAndLimit: Option[AuthorisationsAndLimitDomain],
+    carrierDetails: Option[CarrierDetailsDomain],
+    equipmentsAndCharges: EquipmentsAndChargesDomain,
+    additionalReferences: Option[AdditionalReferencesDomain],
+    additionalInformations: Option[AdditionalInformationsDomain]
 ) extends JourneyDomainModel {
 
   override def page(userAnswers: UserAnswers): Option[Section[?]] = Some(TransportSection)
@@ -66,7 +66,9 @@ object TransportDomain {
       AddAdditionalReferenceYesNoPage.filterOptionalDependent(identity)(AdditionalReferencesDomain.userAnswersReader)
 
     implicit lazy val additionalInformationsReads: Read[Option[AdditionalInformationsDomain]] =
-      AddAdditionalInformationYesNoPage.filterOptionalDependent(identity)(AdditionalInformationsDomain.userAnswersReader)
+      AddAdditionalInformationYesNoPage.filterOptionalDependent(identity)(
+        AdditionalInformationsDomain.userAnswersReader
+      )
 
     (
       PreRequisitesDomain.userAnswersReader,
@@ -89,8 +91,7 @@ object TransportDomain {
       case (false, Normal) =>
         AddAuthorisationsYesNoPage.filterOptionalDependent(identity)(AuthorisationsAndLimitDomain.userAnswersReader)
       case _ =>
-        AuthorisationsInferredPage.reader.to {
-          _ => AuthorisationsAndLimitDomain.userAnswersReader.toOption
-        }
+        AuthorisationsInferredPage.reader.to(_ => AuthorisationsAndLimitDomain.userAnswersReader.toOption)
     }
+
 }

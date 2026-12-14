@@ -53,4 +53,5 @@ class AdditionalReferencesDomainSpec extends SpecBase with AppWithDefaultMockFix
       }
     }
   }
+
 }

@@ -43,4 +43,5 @@ class AddDepartureTransportMeansYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

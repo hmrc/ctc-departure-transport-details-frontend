@@ -23,36 +23,36 @@ sealed trait InputTextViewModel
 object InputTextViewModel {
 
   def apply(
-    heading: String,
-    caption: Option[String] = None,
-    additionalHtml: Option[Html]
+      heading: String,
+      caption: Option[String] = None,
+      additionalHtml: Option[Html]
   ): InputTextViewModel = additionalHtml match {
     case Some(value) => TextInputWithHiddenLabel(heading, caption, value)
     case None        => OrdinaryTextInput(heading, caption)
   }
 
   case class OrdinaryTextInput(
-    heading: String,
-    caption: Option[String] = None
+      heading: String,
+      caption: Option[String] = None
   ) extends InputTextViewModel
 
   case class TextInputWithHiddenLabel(
-    heading: String,
-    caption: Option[String] = None,
-    additionalHtml: Html
+      heading: String,
+      caption: Option[String] = None,
+      additionalHtml: Html
   ) extends InputTextViewModel
       with AdditionalHtmlViewModel
 
   case class TextInputWithStatementHeading(
-    heading: String,
-    caption: Option[String] = None,
-    label: String,
-    additionalHtml: Html
+      heading: String,
+      caption: Option[String] = None,
+      label: String,
+      additionalHtml: Html
   ) extends InputTextViewModel
       with AdditionalHtmlViewModel
 
   case class MultiTextInput(
-    label: String
+      label: String
   ) extends InputTextViewModel
 
 }

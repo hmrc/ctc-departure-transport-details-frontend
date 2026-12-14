@@ -61,4 +61,5 @@ class LimitDomainSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

@@ -44,4 +44,5 @@ case object SameCountryOfDispatchYesNoPage extends QuestionPage[Boolean] {
       case _           => super.cleanup(value, userAnswers)
     }
   }
+
 }

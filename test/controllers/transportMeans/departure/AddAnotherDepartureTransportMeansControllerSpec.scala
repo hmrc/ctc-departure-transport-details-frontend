@@ -37,17 +37,23 @@ import viewModels.transportMeans.departure.AddAnotherDepartureTransportMeansView
 import viewModels.transportMeans.departure.AddAnotherDepartureTransportMeansViewModel.AddAnotherDepartureTransportMeansViewModelProvider
 import views.html.transportMeans.departure.AddAnotherDepartureTransportMeansView
 
-class AddAnotherDepartureTransportMeansControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AddAnotherDepartureTransportMeansControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
-  implicit override def frontendAppConfig: FrontendAppConfig = injector.instanceOf[FrontendAppConfig]
+  override implicit def frontendAppConfig: FrontendAppConfig = injector.instanceOf[FrontendAppConfig]
 
   private def form(viewModel: AddAnotherDepartureTransportMeansViewModel) =
     formProvider(viewModel.prefix, viewModel.allowMore)
 
-  private val mode                                        = NormalMode
-  private lazy val addAnotherDepartureTransportMeansRoute = routes.AddAnotherDepartureTransportMeansController.onPageLoad(lrn, mode).url
+  private val mode = NormalMode
+
+  private lazy val addAnotherDepartureTransportMeansRoute =
+    routes.AddAnotherDepartureTransportMeansController.onPageLoad(lrn, mode).url
 
   private val mockViewModelProvider = mock[AddAnotherDepartureTransportMeansViewModelProvider]
 
@@ -62,15 +68,21 @@ class AddAnotherDepartureTransportMeansControllerSpec extends SpecBase with AppW
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxDepartureTransportMeans - 1).sample.value)(listItem)
+  private val listItem = arbitrary[ListItem].sample.value
+
+  private val listItems =
+    Seq.fill(Gen.choose(1, frontendAppConfig.maxDepartureTransportMeans - 1).sample.value)(listItem)
+
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxDepartureTransportMeans)(listItem)
 
   private val viewModel = arbitrary[AddAnotherDepartureTransportMeansViewModel].sample.value
 
-  private val viewModelWithNoItems                                             = viewModel.copy(listItems = Nil)
-  private val notMaxedOutViewModel: AddAnotherDepartureTransportMeansViewModel = viewModel.copy(listItems = listItems, isRoadInlandMode = false)
-  private val maxedOutViewModel                                                = viewModel.copy(listItems = maxedOutListItems)
+  private val viewModelWithNoItems = viewModel.copy(listItems = Nil)
+
+  private val notMaxedOutViewModel: AddAnotherDepartureTransportMeansViewModel =
+    viewModel.copy(listItems = listItems, isRoadInlandMode = false)
+
+  private val maxedOutViewModel = viewModel.copy(listItems = maxedOutListItems)
 
   "AddAnotherDepartureTransportMeans Controller" - {
 
@@ -282,4 +294,5 @@ class AddAnotherDepartureTransportMeansControllerSpec extends SpecBase with AppW
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

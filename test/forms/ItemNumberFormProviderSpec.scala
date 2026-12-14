@@ -39,39 +39,49 @@ class ItemNumberFormProviderSpec extends StringFieldBehaviours {
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(maxLength, Gen.numChar)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(maxLength, Gen.numChar)
+      )
     )
 
-    behave like fieldWithMaxLength(
-      form,
-      fieldName,
-      maxLength = maxLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(maxLength)),
-      gen = stringsLongerThan(maxLength, Gen.numChar)
+    behave.like(
+      fieldWithMaxLength(
+        form,
+        fieldName,
+        maxLength = maxLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(maxLength)),
+        gen = stringsLongerThan(maxLength, Gen.numChar)
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like stringFieldWithMaximumIntValue(
-      form,
-      fieldName,
-      maxValue,
-      maxLengthValue,
-      FormError(fieldName, rangeKey, ArraySeq(maxValue))
+    behave.like(
+      stringFieldWithMaximumIntValue(
+        form,
+        fieldName,
+        maxValue,
+        maxLengthValue,
+        FormError(fieldName, rangeKey, ArraySeq(maxValue))
+      )
     )
 
-    behave like stringFieldWithMinimumIntValue(
-      form,
-      fieldName,
-      minValue,
-      FormError(fieldName, rangeKey, ArraySeq(minValue - 1))
+    behave.like(
+      stringFieldWithMinimumIntValue(
+        form,
+        fieldName,
+        minValue,
+        FormError(fieldName, rangeKey, ArraySeq(minValue - 1))
+      )
     )
 
     "when value breaks multiple validation rules" - {
@@ -81,4 +91,5 @@ class ItemNumberFormProviderSpec extends StringFieldBehaviours {
       }
     }
   }
+
 }

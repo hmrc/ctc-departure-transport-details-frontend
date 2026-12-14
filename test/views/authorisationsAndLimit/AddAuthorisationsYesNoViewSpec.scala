@@ -29,19 +29,21 @@ class AddAuthorisationsYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "authorisations.addAuthorisationsYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Authorisations")
+  behave.like(pageWithSectionCaption("Transport details - Authorisations"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This authorises the holder to perform specific functions during the transit movement.")
+  behave.like(
+    pageWithContent("p", "This authorises the holder to perform specific functions during the transit movement.")
+  )
 
-  behave like pageWithHint("Adding an authorisation is optional.")
+  behave.like(pageWithHint("Adding an authorisation is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

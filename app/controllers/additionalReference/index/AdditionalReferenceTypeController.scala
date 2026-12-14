@@ -33,50 +33,52 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalReferenceTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: AdditionalReferenceNavigatorProvider,
-  actions: Actions,
-  formProvider: AdditionalReferenceTypeFormProvider,
-  service: AdditionalReferencesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: AdditionalReferenceTypeView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: AdditionalReferenceNavigatorProvider,
+    actions: Actions,
+    formProvider: AdditionalReferenceTypeFormProvider,
+    service: AdditionalReferencesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: AdditionalReferenceTypeView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, additionalReferenceIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getAdditionalReferences().map {
-        additionalReferenceList =>
-          val form = formProvider("additionalReference.index.additionalReferenceType", additionalReferenceList)
-          val preparedForm = request.userAnswers.get(AdditionalReferenceTypePage(additionalReferenceIndex)) match {
-            case None        => form
-            case Some(value) => form.fill(value)
-          }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, additionalReferenceIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getAdditionalReferences().map { additionalReferenceList =>
+        val form = formProvider("additionalReference.index.additionalReferenceType", additionalReferenceList)
+        val preparedForm = request.userAnswers.get(AdditionalReferenceTypePage(additionalReferenceIndex)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
+        }
 
-          Ok(view(preparedForm, lrn, additionalReferenceList.values, mode, additionalReferenceIndex))
+        Ok(view(preparedForm, lrn, additionalReferenceList.values, mode, additionalReferenceIndex))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, additionalReferenceIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getAdditionalReferences().flatMap {
-        additionalReferenceList =>
-          val form = formProvider("additionalReference.index.additionalReferenceType", additionalReferenceList)
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, additionalReferenceList.values, mode, additionalReferenceIndex))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, additionalReferenceIndex)
-                AdditionalReferenceTypePage(additionalReferenceIndex)
-                  .writeToUserAnswers(value)
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateWith(navigator)
-              }
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, additionalReferenceIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getAdditionalReferences().flatMap { additionalReferenceList =>
+        val form = formProvider("additionalReference.index.additionalReferenceType", additionalReferenceList)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(view(formWithErrors, lrn, additionalReferenceList.values, mode, additionalReferenceIndex))
+              ),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, additionalReferenceIndex)
+              AdditionalReferenceTypePage(additionalReferenceIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

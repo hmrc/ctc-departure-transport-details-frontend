@@ -34,112 +34,109 @@ import views.html.equipment.index.RemoveTransportEquipmentView
 
 import scala.concurrent.Future
 
-class RemoveTransportEquipmentControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class RemoveTransportEquipmentControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
-  private val formProvider                       = new YesNoFormProvider()
-  private val form                               = formProvider("equipment.index.removeTransportEquipment", equipmentIndex.display)
-  private val mode                               = NormalMode
-  private lazy val removeTransportEquipmentRoute = routes.RemoveTransportEquipmentController.onPageLoad(lrn, mode, equipmentIndex).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("equipment.index.removeTransportEquipment", equipmentIndex.display)
+  private val mode         = NormalMode
+
+  private lazy val removeTransportEquipmentRoute =
+    routes.RemoveTransportEquipmentController.onPageLoad(lrn, mode, equipmentIndex).url
 
   "RemoveTransportEquipment Controller" - {
 
-    "must return OK and the correct view for a GET" in {
+    "must return OK and the correct view for a GET" in
+      forAll(Gen.alphaNumStr) { containerId =>
+        val userAnswers = emptyUserAnswers
+          .setValue(IdentificationNumberPage(equipmentIndex, sealIndex), "Seal-1")
+          .setValue(AddContainerIdentificationNumberYesNoPage(equipmentIndex), true)
+          .setValue(ContainerIdentificationNumberPage(equipmentIndex), containerId)
 
-      forAll(Gen.alphaNumStr) {
-        containerId =>
-          val userAnswers = emptyUserAnswers
-            .setValue(IdentificationNumberPage(equipmentIndex, sealIndex), "Seal-1")
-            .setValue(AddContainerIdentificationNumberYesNoPage(equipmentIndex), true)
-            .setValue(ContainerIdentificationNumberPage(equipmentIndex), containerId)
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val request = FakeRequest(GET, removeTransportEquipmentRoute)
+        val result  = route(app, request).value
 
-          val request = FakeRequest(GET, removeTransportEquipmentRoute)
-          val result  = route(app, request).value
+        val view      = injector.instanceOf[RemoveTransportEquipmentView]
+        val insetText = Some(s"Container $containerId")
 
-          val view      = injector.instanceOf[RemoveTransportEquipmentView]
-          val insetText = Some(s"Container $containerId")
+        status(result) mustEqual OK
 
-          status(result) mustEqual OK
-
-          contentAsString(result) mustEqual
-            view(form, lrn, mode, equipmentIndex, insetText)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, lrn, mode, equipmentIndex, insetText)(request, messages).toString
       }
-    }
 
     "must redirect to the next page" - {
-      "when yes is submitted" in {
-        forAll(arbitraryEquipmentAnswers(emptyUserAnswers, equipmentIndex)) {
-          userAnswers =>
-            reset(mockSessionRepository)
-            when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
-
-            setExistingUserAnswers(userAnswers)
-
-            val request = FakeRequest(POST, removeTransportEquipmentRoute)
-              .withFormUrlEncodedBody(("value", "true"))
-
-            val result = route(app, request).value
-
-            status(result) mustEqual SEE_OTHER
-
-            redirectLocation(result).value mustEqual
-              s"http://localhost:10127/manage-transit-movements/departures/items/$lrn/update-task?" +
-              s"continue=http://localhost:10131${controllers.equipment.routes.AddAnotherEquipmentController.onPageLoad(lrn, mode).url}"
-
-            val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-            verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-            userAnswersCaptor.getValue.get(EquipmentSection(equipmentIndex)) mustNot be(defined)
-        }
-      }
-
-      "when no is submitted" in {
-        forAll(arbitraryEquipmentAnswers(emptyUserAnswers, equipmentIndex)) {
-          userAnswers =>
-            reset(mockSessionRepository)
-            when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
-
-            setExistingUserAnswers(userAnswers)
-
-            val request = FakeRequest(POST, removeTransportEquipmentRoute)
-              .withFormUrlEncodedBody(("value", "false"))
-
-            val result = route(app, request).value
-
-            status(result) mustEqual SEE_OTHER
-
-            redirectLocation(result).value mustEqual
-              controllers.equipment.routes.AddAnotherEquipmentController.onPageLoad(lrn, mode).url
-
-            verify(mockSessionRepository, never()).set(any())(any())
-        }
-      }
-    }
-
-    "must return a Bad Request and errors when invalid data is submitted" in {
-      forAll(Gen.alphaNumStr) {
-        containerId =>
-          val userAnswers = emptyUserAnswers
-            .setValue(IdentificationNumberPage(equipmentIndex, sealIndex), "Seal-1")
-            .setValue(AddContainerIdentificationNumberYesNoPage(equipmentIndex), true)
-            .setValue(ContainerIdentificationNumberPage(equipmentIndex), containerId)
+      "when yes is submitted" in
+        forAll(arbitraryEquipmentAnswers(emptyUserAnswers, equipmentIndex)) { userAnswers =>
+          reset(mockSessionRepository)
+          when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
           setExistingUserAnswers(userAnswers)
 
-          val request   = FakeRequest(POST, removeTransportEquipmentRoute).withFormUrlEncodedBody(("value", ""))
-          val boundForm = form.bind(Map("value" -> ""))
+          val request = FakeRequest(POST, removeTransportEquipmentRoute)
+            .withFormUrlEncodedBody(("value", "true"))
 
-          val result    = route(app, request).value
-          val insetText = Some(s"Container $containerId")
+          val result = route(app, request).value
 
-          status(result) mustEqual BAD_REQUEST
+          status(result) mustEqual SEE_OTHER
 
-          val view = injector.instanceOf[RemoveTransportEquipmentView]
+          redirectLocation(result).value mustEqual
+            s"http://localhost:10127/manage-transit-movements/departures/items/$lrn/update-task?" +
+            s"continue=http://localhost:10131${controllers.equipment.routes.AddAnotherEquipmentController.onPageLoad(lrn, mode).url}"
 
-          contentAsString(result) mustEqual
-            view(boundForm, lrn, mode, equipmentIndex, insetText)(request, messages).toString
-      }
+          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+          verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
+          userAnswersCaptor.getValue.get(EquipmentSection(equipmentIndex)) mustNot be(defined)
+        }
+
+      "when no is submitted" in
+        forAll(arbitraryEquipmentAnswers(emptyUserAnswers, equipmentIndex)) { userAnswers =>
+          reset(mockSessionRepository)
+          when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
+
+          setExistingUserAnswers(userAnswers)
+
+          val request = FakeRequest(POST, removeTransportEquipmentRoute)
+            .withFormUrlEncodedBody(("value", "false"))
+
+          val result = route(app, request).value
+
+          status(result) mustEqual SEE_OTHER
+
+          redirectLocation(result).value mustEqual
+            controllers.equipment.routes.AddAnotherEquipmentController.onPageLoad(lrn, mode).url
+
+          verify(mockSessionRepository, never()).set(any())(any())
+        }
     }
+
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(Gen.alphaNumStr) { containerId =>
+        val userAnswers = emptyUserAnswers
+          .setValue(IdentificationNumberPage(equipmentIndex, sealIndex), "Seal-1")
+          .setValue(AddContainerIdentificationNumberYesNoPage(equipmentIndex), true)
+          .setValue(ContainerIdentificationNumberPage(equipmentIndex), containerId)
+
+        setExistingUserAnswers(userAnswers)
+
+        val request   = FakeRequest(POST, removeTransportEquipmentRoute).withFormUrlEncodedBody(("value", ""))
+        val boundForm = form.bind(Map("value" -> ""))
+
+        val result    = route(app, request).value
+        val insetText = Some(s"Container $containerId")
+
+        status(result) mustEqual BAD_REQUEST
+
+        val view = injector.instanceOf[RemoveTransportEquipmentView]
+
+        contentAsString(result) mustEqual
+          view(boundForm, lrn, mode, equipmentIndex, insetText)(request, messages).toString
+      }
 
     "must redirect to Session Expired for a GET" - {
       "when no existing data is found" in {
@@ -197,4 +194,5 @@ class RemoveTransportEquipmentControllerSpec extends SpecBase with AppWithDefaul
       }
     }
   }
+
 }

@@ -32,7 +32,10 @@ import views.html.additionalReference.index.AddAdditionalReferenceNumberYesNoVie
 
 import scala.concurrent.Future
 
-class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
+class AddAdditionalReferenceNumberYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar {
 
   private val formProvider = new YesNoFormProvider()
   private val form         = formProvider("additionalReference.index.addAdditionalReferenceNumberYesNo")
@@ -44,7 +47,9 @@ class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppW
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[AdditionalReferenceNavigatorProvider]).toInstance(fakeAdditionalReferenceNavigatorProvider))
+      .overrides(
+        bind(classOf[AdditionalReferenceNavigatorProvider]).toInstance(fakeAdditionalReferenceNavigatorProvider)
+      )
 
   "AddAdditionalReferenceNumberYesNo Controller" - {
 
@@ -142,4 +147,5 @@ class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppW
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

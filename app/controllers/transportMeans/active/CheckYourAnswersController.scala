@@ -29,23 +29,24 @@ import views.html.transportMeans.active.CheckYourAnswersView
 import javax.inject.Inject
 
 class CheckYourAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  navigatorProvider: TransportMeansActiveListNavigatorProvider,
-  view: CheckYourAnswersView,
-  viewModelProvider: ActiveBorderAnswersViewModelProvider
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    navigatorProvider: TransportMeansActiveListNavigatorProvider,
+    view: CheckYourAnswersView,
+    viewModelProvider: ActiveBorderAnswersViewModelProvider
 ) extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val section = viewModelProvider(request.userAnswers, mode, activeIndex).sections
       Ok(view(lrn, mode, activeIndex, section))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       Redirect(navigatorProvider(mode).nextPage(request.userAnswers, Some(ActiveSection(activeIndex))))
-  }
+    }
+
 }

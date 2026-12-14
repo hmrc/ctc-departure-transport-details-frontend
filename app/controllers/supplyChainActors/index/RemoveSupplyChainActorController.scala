@@ -33,12 +33,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveSupplyChainActorController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveSupplyChainActorView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveSupplyChainActorView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -52,29 +52,30 @@ class RemoveSupplyChainActorController @Inject() (
     routes.AddAnotherSupplyChainActorController.onPageLoad(lrn, mode)
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, SupplyChainActorSection(index), addAnother(lrn, mode)) {
-      implicit request =>
-        Ok(view(form, lrn, mode, index, insetText(request.userAnswers, index)))
+    .requireIndex(lrn, SupplyChainActorSection(index), addAnother(lrn, mode)) { implicit request =>
+      Ok(view(form, lrn, mode, index, insetText(request.userAnswers, index)))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireIndex(lrn, SupplyChainActorSection(index), addAnother(lrn, mode))
-    .async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, index, insetText(request.userAnswers, index)))),
-            {
-              case true =>
-                SupplyChainActorSection(index)
-                  .removeFromUserAnswers()
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateTo(addAnother(lrn, mode))
-              case false =>
-                Future.successful(Redirect(addAnother(lrn, mode)))
-            }
-          )
+    .async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future
+              .successful(BadRequest(view(formWithErrors, lrn, mode, index, insetText(request.userAnswers, index)))),
+          {
+            case true =>
+              SupplyChainActorSection(index)
+                .removeFromUserAnswers()
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateTo(addAnother(lrn, mode))
+            case false =>
+              Future.successful(Redirect(addAnother(lrn, mode)))
+          }
+        )
     }
+
 }

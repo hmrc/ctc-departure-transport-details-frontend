@@ -29,12 +29,12 @@ import views.html.transportMeans.DepartureTransportAnswersView
 import javax.inject.Inject
 
 class DepartureTransportAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: DepartureTransportAnswersView,
-  navigatorProvider: TransportMeansDepartureListNavigatorProvider,
-  viewModelProvider: DepartureTransportAnswersViewModelProvider
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: DepartureTransportAnswersView,
+    navigatorProvider: TransportMeansDepartureListNavigatorProvider,
+    viewModelProvider: DepartureTransportAnswersViewModelProvider
 ) extends FrontendBaseController
     with I18nSupport {
 
@@ -45,8 +45,7 @@ class DepartureTransportAnswersController @Inject() (
   }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      Redirect(navigatorProvider(mode).nextPage(request.userAnswers, Some(DepartureSection(index))))
+    implicit request => Redirect(navigatorProvider(mode).nextPage(request.userAnswers, Some(DepartureSection(index))))
   }
 
 }

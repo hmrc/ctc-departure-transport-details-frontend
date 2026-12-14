@@ -30,4 +30,5 @@ class PaymentMethodsService @Inject() (referenceDataConnector: ReferenceDataConn
       .getPaymentMethods()
       .map(_.resolve())
       .map(_.toSeq)
+
 }

@@ -31,24 +31,28 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class AuthorisationInferenceController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportNavigatorProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  authorisationInferenceService: AuthorisationInferenceService,
-  authorisationTypesService: AuthorisationTypesService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportNavigatorProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    authorisationInferenceService: AuthorisationInferenceService,
+    authorisationTypesService: AuthorisationTypesService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def infer(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      authorisationTypesService.getAuthorisationTypes().flatMap {
-        authorisationTypes =>
-          val userAnswers                     = authorisationInferenceService.inferAuthorisations(request.userAnswers, authorisationTypes)
-          val navigator: UserAnswersNavigator = navigatorProvider(mode)
-          AuthorisationsInferredPage.writeToUserAnswers(true).updateTask().writeToSession(userAnswers, sessionRepository).navigateWith(navigator)
+  def infer(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      authorisationTypesService.getAuthorisationTypes().flatMap { authorisationTypes =>
+        val userAnswers = authorisationInferenceService.inferAuthorisations(request.userAnswers, authorisationTypes)
+        val navigator: UserAnswersNavigator = navigatorProvider(mode)
+        AuthorisationsInferredPage
+          .writeToUserAnswers(true)
+          .updateTask()
+          .writeToSession(userAnswers, sessionRepository)
+          .navigateWith(navigator)
       }
-  }
+    }
+
 }

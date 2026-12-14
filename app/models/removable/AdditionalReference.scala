@@ -34,12 +34,13 @@ case class AdditionalReference(`type`: AdditionalReferenceType, referenceNumber:
 object AdditionalReference {
 
   def apply(userAnswers: UserAnswers, additionalReferenceIndex: Index): Option[AdditionalReference] = {
-    implicit val reads: Reads[AdditionalReference] = (
-      AdditionalReferenceTypePage(additionalReferenceIndex).path.read[AdditionalReferenceType] and
-        AdditionalReferenceNumberPage(additionalReferenceIndex).path.readNullable[String]
-    ).apply {
-      (additionalReferenceType, referenceNumber) => AdditionalReference(additionalReferenceType, referenceNumber)
-    }
+    implicit val reads: Reads[AdditionalReference] =
+      AdditionalReferenceTypePage(additionalReferenceIndex).path
+        .read[AdditionalReferenceType]
+        .and(AdditionalReferenceNumberPage(additionalReferenceIndex).path.readNullable[String])
+        .apply { (additionalReferenceType, referenceNumber) =>
+          AdditionalReference(additionalReferenceType, referenceNumber)
+        }
     userAnswers.data.asOpt[AdditionalReference]
   }
 

@@ -29,8 +29,9 @@ import javax.inject.Inject
 class CustomsOfficesService @Inject() () {
 
   def getCustomsOffices(userAnswers: UserAnswers): SelectableList[CustomsOffice] = {
-    val officesOfExit       = userAnswers.get(OfficesOfExitSection).validate(officesOfExitReads).map(_.values).getOrElse(Nil)
-    val officesOfTransit    = userAnswers.get(OfficesOfTransitSection).validate(officesOfTransitReads).map(_.values).getOrElse(Nil)
+    val officesOfExit = userAnswers.get(OfficesOfExitSection).validate(officesOfExitReads).map(_.values).getOrElse(Nil)
+    val officesOfTransit =
+      userAnswers.get(OfficesOfTransitSection).validate(officesOfTransitReads).map(_.values).getOrElse(Nil)
     val officeOfDestination = userAnswers.get(OfficeOfDestinationPage).toSeq
 
     val offices = officesOfExit ++ officesOfTransit ++ officeOfDestination

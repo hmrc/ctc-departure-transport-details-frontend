@@ -24,28 +24,34 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.additionalReference.AddAdditionalReferenceYesNoPage
-import pages.additionalReference.index.{AddAdditionalReferenceNumberYesNoPage, AdditionalReferenceNumberPage, AdditionalReferenceTypePage}
+import pages.additionalReference.index.{
+  AddAdditionalReferenceNumberYesNoPage,
+  AdditionalReferenceNumberPage,
+  AdditionalReferenceTypePage
+}
 import viewModels.ListItem
 
-class AdditionalReferenceAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AdditionalReferenceAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "AdditionalReferenceAnswersHelper" - {
 
     "listItems" - {
 
       "when empty user answers" - {
-        "must return empty list of list items" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val userAnswers = emptyUserAnswers
+        "must return empty list of list items" in
+          forAll(arbitrary[Mode]) { mode =>
+            val userAnswers = emptyUserAnswers
 
-              val helper = new AdditionalReferenceAnswersHelper(userAnswers, mode)
-              helper.listItems mustEqual Nil
+            val helper = new AdditionalReferenceAnswersHelper(userAnswers, mode)
+            helper.listItems mustEqual Nil
           }
-        }
       }
 
-      "when user answers populated with complete additional references" in {
+      "when user answers populated with complete additional references" in
         forAll(arbitrary[Mode], arbitrary[AdditionalReferenceType], Gen.alphaNumStr) {
           (mode, refType, additionalReferenceNumber) =>
             val userAnswers = emptyUserAnswers
@@ -61,22 +67,32 @@ class AdditionalReferenceAnswersHelperSpec extends SpecBase with AppWithDefaultM
               Right(
                 ListItem(
                   name = s"${refType.toString} - $additionalReferenceNumber",
-                  changeUrl = controllers.additionalReference.index.routes.AdditionalReferenceTypeController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
-                  removeUrl =
-                    Some(controllers.additionalReference.index.routes.RemoveAdditionalReferenceYesNoController.onPageLoad(userAnswers.lrn, mode, Index(0)).url)
+                  changeUrl = controllers.additionalReference.index.routes.AdditionalReferenceTypeController
+                    .onPageLoad(userAnswers.lrn, mode, Index(0))
+                    .url,
+                  removeUrl = Some(
+                    controllers.additionalReference.index.routes.RemoveAdditionalReferenceYesNoController
+                      .onPageLoad(userAnswers.lrn, mode, Index(0))
+                      .url
+                  )
                 )
               ),
               Right(
                 ListItem(
                   name = refType.toString,
-                  changeUrl = controllers.additionalReference.index.routes.AdditionalReferenceTypeController.onPageLoad(userAnswers.lrn, mode, Index(1)).url,
-                  removeUrl =
-                    Some(controllers.additionalReference.index.routes.RemoveAdditionalReferenceYesNoController.onPageLoad(userAnswers.lrn, mode, Index(1)).url)
+                  changeUrl = controllers.additionalReference.index.routes.AdditionalReferenceTypeController
+                    .onPageLoad(userAnswers.lrn, mode, Index(1))
+                    .url,
+                  removeUrl = Some(
+                    controllers.additionalReference.index.routes.RemoveAdditionalReferenceYesNoController
+                      .onPageLoad(userAnswers.lrn, mode, Index(1))
+                      .url
+                  )
                 )
               )
             )
         }
-      }
     }
   }
+
 }

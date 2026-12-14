@@ -28,25 +28,25 @@ import viewModels.equipment.EquipmentViewModel.EquipmentViewModelProvider
 import views.html.equipment.index.EquipmentAnswersView
 
 class EquipmentAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: EquipmentAnswersView,
-  viewModelProvider: EquipmentViewModelProvider,
-  navigatorProvider: EquipmentsNavigatorProvider
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: EquipmentAnswersView,
+    viewModelProvider: EquipmentViewModelProvider,
+    navigatorProvider: EquipmentsNavigatorProvider
 ) extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val sections = viewModelProvider(request.userAnswers, mode, equipmentIndex).sections
       Ok(view(lrn, mode, equipmentIndex, sections))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val navigator: UserAnswersNavigator = navigatorProvider(mode)
       Redirect(navigator.nextPage(request.userAnswers, Some(EquipmentSection(equipmentIndex))))
-  }
+    }
 
 }

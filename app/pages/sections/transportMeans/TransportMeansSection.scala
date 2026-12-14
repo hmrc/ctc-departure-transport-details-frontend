@@ -30,4 +30,5 @@ case object TransportMeansSection extends Section[JsObject] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.TransportMeansCheckYourAnswersController.onPageLoad(userAnswers.lrn, mode))
+
 }

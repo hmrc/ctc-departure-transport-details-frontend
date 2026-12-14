@@ -36,7 +36,11 @@ import views.html.transportMeans.active.IdentificationNumberView
 
 import scala.concurrent.Future
 
-class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class IdentificationNumberControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val prefix = "transportMeans.active.identificationNumber"
 
@@ -50,97 +54,91 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[TransportMeansActiveNavigatorProvider]).toInstance(fakeTransportMeansActiveNavigatorProvider))
+      .overrides(
+        bind(classOf[TransportMeansActiveNavigatorProvider]).toInstance(fakeTransportMeansActiveNavigatorProvider)
+      )
 
   private val identifierPageGen = Gen.oneOf(IdentificationPage(activeIndex), InferredIdentificationPage(activeIndex))
 
   "IdentificationNumber Controller" - {
 
-    "must return Ok and the correct view for a get" in {
-      forAll(arbitrary[Identification], identifierPageGen) {
-        (identifier, page) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(page, identifier)
+    "must return Ok and the correct view for a get" in
+      forAll(arbitrary[Identification], identifierPageGen) { (identifier, page) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(page, identifier)
 
-          setExistingUserAnswers(userAnswers)
-          val request = FakeRequest(GET, identificationNumberRoute)
+        setExistingUserAnswers(userAnswers)
+        val request = FakeRequest(GET, identificationNumberRoute)
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          val view = injector.instanceOf[IdentificationNumberView]
+        val view = injector.instanceOf[IdentificationNumberView]
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
 
-          contentAsString(result) mustEqual
-            view(form, lrn, mode, activeIndex, identifier.asString)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, lrn, mode, activeIndex, identifier.asString)(request, messages).toString
       }
-    }
 
-    "must populate the view correctly on a GET when the question has previously been answered" in {
-      forAll(arbitrary[Identification], identifierPageGen) {
-        (identifier, page) =>
+    "must populate the view correctly on a GET when the question has previously been answered" in
+      forAll(arbitrary[Identification], identifierPageGen) { (identifier, page) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(page, identifier)
+          .setValue(IdentificationNumberPage(index), "testString")
+
+        setExistingUserAnswers(userAnswers)
+
+        val request    = FakeRequest(GET, identificationNumberRoute)
+        val filledForm = form.bind(Map("value" -> "testString"))
+
+        val result = route(app, request).value
+
+        val view = injector.instanceOf[IdentificationNumberView]
+
+        status(result) mustEqual OK
+
+        contentAsString(result) mustEqual
+          view(filledForm, lrn, mode, activeIndex, identifier.asString)(request, messages).toString
+      }
+
+    "must redirect to the next page when valid data is submitted" in
+      forAll(arbitrary[Identification], identifierPageGen) { (identifier, page) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(page, identifier)
+
+        setExistingUserAnswers(userAnswers)
+
+        when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
+
+        val request = FakeRequest(POST, identificationNumberRoute)
+          .withFormUrlEncodedBody(("value", validAnswer))
+
+        val result = route(app, request).value
+
+        status(result) mustEqual SEE_OTHER
+
+        redirectLocation(result).value mustEqual onwardRoute.url
+      }
+
+    "must return a Bad Request and errors when invalid data is submitted" - {
+      "when identification type page has been answered" in
+        forAll(arbitrary[Identification], identifierPageGen) { (identifier, page) =>
           val userAnswers = emptyUserAnswers
             .setValue(page, identifier)
-            .setValue(IdentificationNumberPage(index), "testString")
-
           setExistingUserAnswers(userAnswers)
 
-          val request    = FakeRequest(GET, identificationNumberRoute)
-          val filledForm = form.bind(Map("value" -> "testString"))
+          val request    = FakeRequest(POST, identificationNumberRoute).withFormUrlEncodedBody(("value", ""))
+          val filledForm = form.bind(Map("value" -> ""))
 
           val result = route(app, request).value
 
-          val view = injector.instanceOf[IdentificationNumberView]
+          status(result) mustEqual BAD_REQUEST
 
-          status(result) mustEqual OK
+          val view = injector.instanceOf[IdentificationNumberView]
 
           contentAsString(result) mustEqual
             view(filledForm, lrn, mode, activeIndex, identifier.asString)(request, messages).toString
-      }
-    }
-
-    "must redirect to the next page when valid data is submitted" in {
-      forAll(arbitrary[Identification], identifierPageGen) {
-        (identifier, page) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(page, identifier)
-
-          setExistingUserAnswers(userAnswers)
-
-          when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
-
-          val request = FakeRequest(POST, identificationNumberRoute)
-            .withFormUrlEncodedBody(("value", validAnswer))
-
-          val result = route(app, request).value
-
-          status(result) mustEqual SEE_OTHER
-
-          redirectLocation(result).value mustEqual onwardRoute.url
-      }
-    }
-
-    "must return a Bad Request and errors when invalid data is submitted" - {
-      "when identification type page has been answered" in {
-        forAll(arbitrary[Identification], identifierPageGen) {
-          (identifier, page) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(page, identifier)
-            setExistingUserAnswers(userAnswers)
-
-            val request    = FakeRequest(POST, identificationNumberRoute).withFormUrlEncodedBody(("value", ""))
-            val filledForm = form.bind(Map("value" -> ""))
-
-            val result = route(app, request).value
-
-            status(result) mustEqual BAD_REQUEST
-
-            val view = injector.instanceOf[IdentificationNumberView]
-
-            contentAsString(result) mustEqual
-              view(filledForm, lrn, mode, activeIndex, identifier.asString)(request, messages).toString
         }
-      }
 
     }
 
@@ -171,4 +169,5 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -27,127 +27,143 @@ import pages.equipment.index.AddSealYesNoPage
 import pages.equipment.index.seals.IdentificationNumberPage
 import viewModels.ListItem
 
-class SealsAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class SealsAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "SealsAnswersHelper" - {
 
     "listItems" - {
 
       "when empty user answers" - {
-        "must return empty list of list items" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val userAnswers = emptyUserAnswers
+        "must return empty list of list items" in
+          forAll(arbitrary[Mode]) { mode =>
+            val userAnswers = emptyUserAnswers
 
-              val helper = new SealsAnswersHelper(userAnswers, mode, equipmentIndex)
-              helper.listItems mustEqual Nil
+            val helper = new SealsAnswersHelper(userAnswers, mode, equipmentIndex)
+            helper.listItems mustEqual Nil
           }
-        }
       }
 
       "when multiple seals" - {
         "and add seal yes/no page is defined (i.e. section is optional)" - {
-          "must return list items with remove links" in {
-            forAll(arbitrary[Mode], Gen.alphaNumStr) {
-              (mode, sealId) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AddSealYesNoPage(equipmentIndex), true)
-                  .setValue(IdentificationNumberPage(equipmentIndex, Index(0)), sealId)
-                  .setValue(IdentificationNumberPage(equipmentIndex, Index(1)), sealId)
+          "must return list items with remove links" in
+            forAll(arbitrary[Mode], Gen.alphaNumStr) { (mode, sealId) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(AddSealYesNoPage(equipmentIndex), true)
+                .setValue(IdentificationNumberPage(equipmentIndex, Index(0)), sealId)
+                .setValue(IdentificationNumberPage(equipmentIndex, Index(1)), sealId)
 
-                val helper = new SealsAnswersHelper(userAnswers, mode, equipmentIndex)
-                helper.listItems mustEqual Seq(
-                  Right(
-                    ListItem(
-                      name = sealId,
-                      changeUrl = routes.IdentificationNumberController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0)).url,
-                      removeUrl = Some(routes.RemoveSealYesNoController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0)).url)
+              val helper = new SealsAnswersHelper(userAnswers, mode, equipmentIndex)
+              helper.listItems mustEqual Seq(
+                Right(
+                  ListItem(
+                    name = sealId,
+                    changeUrl = routes.IdentificationNumberController
+                      .onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0))
+                      .url,
+                    removeUrl = Some(
+                      routes.RemoveSealYesNoController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0)).url
                     )
-                  ),
-                  Right(
-                    ListItem(
-                      name = sealId,
-                      changeUrl = routes.IdentificationNumberController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(1)).url,
-                      removeUrl = Some(routes.RemoveSealYesNoController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(1)).url)
+                  )
+                ),
+                Right(
+                  ListItem(
+                    name = sealId,
+                    changeUrl = routes.IdentificationNumberController
+                      .onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(1))
+                      .url,
+                    removeUrl = Some(
+                      routes.RemoveSealYesNoController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(1)).url
                     )
                   )
                 )
+              )
             }
-          }
         }
 
         "and add seal yes/no page is undefined (i.e. section is mandatory)" - {
-          "must return list items with remove links" in {
-            forAll(arbitrary[Mode], Gen.alphaNumStr) {
-              (mode, sealId) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(IdentificationNumberPage(equipmentIndex, Index(0)), sealId)
-                  .setValue(IdentificationNumberPage(equipmentIndex, Index(1)), sealId)
+          "must return list items with remove links" in
+            forAll(arbitrary[Mode], Gen.alphaNumStr) { (mode, sealId) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(IdentificationNumberPage(equipmentIndex, Index(0)), sealId)
+                .setValue(IdentificationNumberPage(equipmentIndex, Index(1)), sealId)
 
-                val helper = new SealsAnswersHelper(userAnswers, mode, equipmentIndex)
-                helper.listItems mustEqual Seq(
-                  Right(
-                    ListItem(
-                      name = sealId,
-                      changeUrl = routes.IdentificationNumberController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0)).url,
-                      removeUrl = Some(routes.RemoveSealYesNoController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0)).url)
+              val helper = new SealsAnswersHelper(userAnswers, mode, equipmentIndex)
+              helper.listItems mustEqual Seq(
+                Right(
+                  ListItem(
+                    name = sealId,
+                    changeUrl = routes.IdentificationNumberController
+                      .onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0))
+                      .url,
+                    removeUrl = Some(
+                      routes.RemoveSealYesNoController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0)).url
                     )
-                  ),
-                  Right(
-                    ListItem(
-                      name = sealId,
-                      changeUrl = routes.IdentificationNumberController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(1)).url,
-                      removeUrl = Some(routes.RemoveSealYesNoController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(1)).url)
+                  )
+                ),
+                Right(
+                  ListItem(
+                    name = sealId,
+                    changeUrl = routes.IdentificationNumberController
+                      .onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(1))
+                      .url,
+                    removeUrl = Some(
+                      routes.RemoveSealYesNoController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(1)).url
                     )
                   )
                 )
+              )
             }
-          }
         }
       }
 
       "when one seal" - {
         "and add seal yes/no page is defined (i.e. section is optional)" - {
-          "must return list item with remove link" in {
-            forAll(arbitrary[Mode], Gen.alphaNumStr) {
-              (mode, sealId) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AddSealYesNoPage(equipmentIndex), true)
-                  .setValue(IdentificationNumberPage(equipmentIndex, Index(0)), sealId)
+          "must return list item with remove link" in
+            forAll(arbitrary[Mode], Gen.alphaNumStr) { (mode, sealId) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(AddSealYesNoPage(equipmentIndex), true)
+                .setValue(IdentificationNumberPage(equipmentIndex, Index(0)), sealId)
 
-                val helper = new SealsAnswersHelper(userAnswers, mode, equipmentIndex)
-                helper.listItems mustEqual Seq(
-                  Right(
-                    ListItem(
-                      name = sealId,
-                      changeUrl = routes.IdentificationNumberController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0)).url,
-                      removeUrl = Some(routes.RemoveSealYesNoController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0)).url)
+              val helper = new SealsAnswersHelper(userAnswers, mode, equipmentIndex)
+              helper.listItems mustEqual Seq(
+                Right(
+                  ListItem(
+                    name = sealId,
+                    changeUrl = routes.IdentificationNumberController
+                      .onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0))
+                      .url,
+                    removeUrl = Some(
+                      routes.RemoveSealYesNoController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0)).url
                     )
                   )
                 )
+              )
             }
-          }
         }
 
         "and add seal yes/no page is undefined (i.e. section is mandatory)" - {
-          "must return list item without remove link" in {
-            forAll(arbitrary[Mode], Gen.alphaNumStr) {
-              (mode, sealId) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(IdentificationNumberPage(equipmentIndex, Index(0)), sealId)
+          "must return list item without remove link" in
+            forAll(arbitrary[Mode], Gen.alphaNumStr) { (mode, sealId) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(IdentificationNumberPage(equipmentIndex, Index(0)), sealId)
 
-                val helper = new SealsAnswersHelper(userAnswers, mode, equipmentIndex)
-                helper.listItems mustEqual Seq(
-                  Right(
-                    ListItem(
-                      name = sealId,
-                      changeUrl = routes.IdentificationNumberController.onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0)).url,
-                      removeUrl = None
-                    )
+              val helper = new SealsAnswersHelper(userAnswers, mode, equipmentIndex)
+              helper.listItems mustEqual Seq(
+                Right(
+                  ListItem(
+                    name = sealId,
+                    changeUrl = routes.IdentificationNumberController
+                      .onPageLoad(userAnswers.lrn, mode, equipmentIndex, Index(0))
+                      .url,
+                    removeUrl = None
                   )
                 )
+              )
             }
-          }
         }
       }
     }

@@ -30,9 +30,13 @@ object ActiveBorderAnswersViewModel {
 
   class ActiveBorderAnswersViewModelProvider @Inject() (implicit appConfig: FrontendAppConfig) {
 
-    def apply(userAnswers: UserAnswers, mode: Mode, index: Index)(implicit messages: Messages): ActiveBorderAnswersViewModel = {
+    def apply(userAnswers: UserAnswers, mode: Mode, index: Index)(
+        implicit messages: Messages
+    ): ActiveBorderAnswersViewModel = {
       val rows = ActiveBorderTransportAnswersHelper(userAnswers, mode, index)
       new ActiveBorderAnswersViewModel(Seq(Section(rows)))
     }
+
   }
+
 }

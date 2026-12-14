@@ -28,9 +28,9 @@ import utils.cyaHelpers.AnswersHelper
 import viewModels.Link
 
 class EquipmentAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode,
-  equipmentIndex: Index
+    userAnswers: UserAnswers,
+    mode: Mode,
+    equipmentIndex: Index
 )(implicit messages: Messages, appConfig: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
@@ -72,4 +72,5 @@ class EquipmentAnswersHelper(
       href = routes.AddAnotherSealController.onPageLoad(userAnswers.lrn, mode, equipmentIndex).url
     )
   }
+
 }

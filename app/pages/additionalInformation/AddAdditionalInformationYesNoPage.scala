@@ -40,4 +40,5 @@ case object AddAdditionalInformationYesNoPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(AdditionalInformationListSection)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

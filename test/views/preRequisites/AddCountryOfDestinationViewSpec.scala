@@ -29,17 +29,22 @@ class AddCountryOfDestinationViewSpec extends OptionalYesNoViewBehaviours {
 
   override val prefix: String = "preRequisites.addCountryOfDestination"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details")
+  behave.like(pageWithSectionCaption("Transport details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This means after the goods have arrived at the office of destination and have been processed by Customs.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This means after the goods have arrived at the office of destination and have been processed by Customs."
+    )
+  )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

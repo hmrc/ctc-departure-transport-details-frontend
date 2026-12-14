@@ -32,34 +32,31 @@ class AddBorderModeOfTransportYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when no selected" - {
-        "must remove border mode of transport" in {
-          forAll(arbitrary[BorderMode]) {
-            borderModeOfTransport =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddBorderModeOfTransportYesNoPage, true)
-                .setValue(BorderModeOfTransportPage, borderModeOfTransport)
+        "must remove border mode of transport" in
+          forAll(arbitrary[BorderMode]) { borderModeOfTransport =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddBorderModeOfTransportYesNoPage, true)
+              .setValue(BorderModeOfTransportPage, borderModeOfTransport)
 
-              val result = userAnswers.setValue(AddBorderModeOfTransportYesNoPage, false)
+            val result = userAnswers.setValue(AddBorderModeOfTransportYesNoPage, false)
 
-              result.get(BorderModeOfTransportPage) must not be defined
+            result.get(BorderModeOfTransportPage) must not be defined
           }
-        }
       }
 
       "when yes selected" - {
-        "must not remove border mode of transport" in {
-          forAll(arbitrary[BorderMode]) {
-            borderModeOfTransport =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddBorderModeOfTransportYesNoPage, true)
-                .setValue(BorderModeOfTransportPage, borderModeOfTransport)
+        "must not remove border mode of transport" in
+          forAll(arbitrary[BorderMode]) { borderModeOfTransport =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddBorderModeOfTransportYesNoPage, true)
+              .setValue(BorderModeOfTransportPage, borderModeOfTransport)
 
-              val result = userAnswers.setValue(AddBorderModeOfTransportYesNoPage, true)
+            val result = userAnswers.setValue(AddBorderModeOfTransportYesNoPage, true)
 
-              result.get(BorderModeOfTransportPage) must be(defined)
+            result.get(BorderModeOfTransportPage) must be(defined)
           }
-        }
       }
     }
   }
+
 }

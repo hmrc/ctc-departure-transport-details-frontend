@@ -49,4 +49,5 @@ class TransportedToSameCountryYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

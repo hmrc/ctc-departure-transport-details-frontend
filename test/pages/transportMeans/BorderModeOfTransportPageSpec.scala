@@ -36,21 +36,19 @@ class BorderModeOfTransportPageSpec extends PageBehaviours {
 
   "cleanup" - {
     "when answer changes" - {
-      "must remove identification" in {
-        forAll(arbitrary[BorderMode]) {
-          borderMode =>
-            val userAnswers = emptyUserAnswers
-              .setValue(BorderModeOfTransportPage, borderMode)
-              .setValue(ActiveSection(Index(0)), Json.obj("foo" -> "bar"))
+      "must remove identification" in
+        forAll(arbitrary[BorderMode]) { borderMode =>
+          val userAnswers = emptyUserAnswers
+            .setValue(BorderModeOfTransportPage, borderMode)
+            .setValue(ActiveSection(Index(0)), Json.obj("foo" -> "bar"))
 
-            forAll(arbitrary[BorderMode].retryUntil(_ != borderMode)) {
-              differentBorderMode =>
-                val result = userAnswers.setValue(BorderModeOfTransportPage, differentBorderMode)
+          forAll(arbitrary[BorderMode].retryUntil(_ != borderMode)) { differentBorderMode =>
+            val result = userAnswers.setValue(BorderModeOfTransportPage, differentBorderMode)
 
-                result.get(ActiveSection(Index(0))) must not be defined
-            }
+            result.get(ActiveSection(Index(0))) must not be defined
+          }
         }
-      }
     }
   }
+
 }

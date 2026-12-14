@@ -32,12 +32,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveDepartureMeansOfTransportYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveDepartureMeansOfTransportYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveDepartureMeansOfTransportYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -49,10 +49,9 @@ class RemoveDepartureMeansOfTransportYesNoController @Inject() (
     controllers.transportMeans.departure.routes.AddAnotherDepartureTransportMeansController.onPageLoad(lrn, mode)
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, TransportMeansSection, addAnother(lrn, mode)) {
-      implicit request =>
-        val insetText: Option[String] = formatInsetText(request.userAnswers, departureIndex)
-        Ok(view(form(departureIndex), lrn, mode, departureIndex, insetText))
+    .requireIndex(lrn, TransportMeansSection, addAnother(lrn, mode)) { implicit request =>
+      val insetText: Option[String] = formatInsetText(request.userAnswers, departureIndex)
+      Ok(view(form(departureIndex), lrn, mode, departureIndex, insetText))
     }
 
   private def formatInsetText(userAnswers: UserAnswers, departureIndex: Index): Option[String] =
@@ -60,23 +59,23 @@ class RemoveDepartureMeansOfTransportYesNoController @Inject() (
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] = actions
     .requireIndex(lrn, TransportMeansSection, addAnother(lrn, mode))
-    .async {
-      implicit request =>
-        val insetText = formatInsetText(request.userAnswers, departureIndex)
-        form(departureIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, departureIndex, insetText))),
-            {
-              case true =>
-                DepartureSection(departureIndex)
-                  .removeFromUserAnswers()
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateTo(addAnother(lrn, mode))
-              case false =>
-                Future.successful(Redirect(addAnother(lrn, mode)))
-            }
-          )
+    .async { implicit request =>
+      val insetText = formatInsetText(request.userAnswers, departureIndex)
+      form(departureIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, departureIndex, insetText))),
+          {
+            case true =>
+              DepartureSection(departureIndex)
+                .removeFromUserAnswers()
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateTo(addAnother(lrn, mode))
+            case false =>
+              Future.successful(Redirect(addAnother(lrn, mode)))
+          }
+        )
     }
+
 }

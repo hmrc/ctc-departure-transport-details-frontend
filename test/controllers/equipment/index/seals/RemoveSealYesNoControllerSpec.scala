@@ -31,11 +31,13 @@ import views.html.equipment.index.seals.RemoveSealYesNoView
 
 class RemoveSealYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private val sealIdNumber              = nonEmptyString.sample.value
-  private val formProvider              = new YesNoFormProvider()
-  private val form                      = formProvider("equipment.index.seals.removeSealYesNo", sealIdNumber)
-  private val mode                      = NormalMode
-  private lazy val removeSealYesNoRoute = routes.RemoveSealYesNoController.onPageLoad(lrn, mode, equipmentIndex, sealIndex).url
+  private val sealIdNumber = nonEmptyString.sample.value
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("equipment.index.seals.removeSealYesNo", sealIdNumber)
+  private val mode         = NormalMode
+
+  private lazy val removeSealYesNoRoute =
+    routes.RemoveSealYesNoController.onPageLoad(lrn, mode, equipmentIndex, sealIndex).url
 
   "RemoveSealYesNo Controller" - {
 
@@ -173,4 +175,5 @@ class RemoveSealYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixt
       }
     }
   }
+
 }

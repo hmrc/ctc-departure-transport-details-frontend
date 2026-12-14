@@ -29,30 +29,32 @@ import utils.cyaHelpers.AnswersHelper
 import viewModels.Link
 
 class TransportMeansCheckYourAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode
+    userAnswers: UserAnswers,
+    mode: Mode
 )(implicit messages: Messages, appConfig: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
   def activeBorderTransportsMeans: Seq[SummaryListRow] =
     getAnswersAndBuildSectionRows(ActivesSection)(activeBorderTransportMeans)
 
-  def activeBorderTransportMeans(index: Index): Option[SummaryListRow] = getAnswerAndBuildSectionRow[TransportMeansActiveDomain](
-    formatAnswer = _.asString.toText,
-    prefix = "transportMeans.active",
-    id = Some(s"change-active-border-transport-means-${index.display}"),
-    args = index.display
-  )(TransportMeansActiveDomain.userAnswersReader(index).apply(Nil))
+  def activeBorderTransportMeans(index: Index): Option[SummaryListRow] =
+    getAnswerAndBuildSectionRow[TransportMeansActiveDomain](
+      formatAnswer = _.asString.toText,
+      prefix = "transportMeans.active",
+      id = Some(s"change-active-border-transport-means-${index.display}"),
+      args = index.display
+    )(TransportMeansActiveDomain.userAnswersReader(index).apply(Nil))
 
   def departureTransportsMeans: Seq[SummaryListRow] =
     getAnswersAndBuildSectionRows(DeparturesSection)(departureTransportMeans)
 
-  def departureTransportMeans(index: Index): Option[SummaryListRow] = getAnswerAndBuildSectionRow[TransportMeansDepartureDomain](
-    formatAnswer = _.asString.toText,
-    prefix = "transportMeans.departure",
-    id = Some(s"change-departure-means-of-transport-${index.display}"),
-    args = index.display
-  )(TransportMeansDepartureDomain.userAnswersReader(index).apply(Nil))
+  def departureTransportMeans(index: Index): Option[SummaryListRow] =
+    getAnswerAndBuildSectionRow[TransportMeansDepartureDomain](
+      formatAnswer = _.asString.toText,
+      prefix = "transportMeans.departure",
+      id = Some(s"change-departure-means-of-transport-${index.display}"),
+      args = index.display
+    )(TransportMeansDepartureDomain.userAnswersReader(index).apply(Nil))
 
   def addOrRemoveActiveBorderTransportsMeans(): Option[Link] = {
     import controllers.transportMeans.active.routes

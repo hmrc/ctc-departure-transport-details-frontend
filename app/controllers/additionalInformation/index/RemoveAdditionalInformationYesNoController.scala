@@ -33,12 +33,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveAdditionalInformationYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveAdditionalInformationYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveAdditionalInformationYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -54,38 +54,49 @@ class RemoveAdditionalInformationYesNoController @Inject() (
     userAnswers.get(AdditionalInformationTypePage(additionalInformationIndex)).map(_.toString)
 
   def onPageLoad(lrn: LocalReferenceNumber, additionalInformationIndex: Index, mode: Mode): Action[AnyContent] =
-    actions.requireData(lrn) {
-      implicit request =>
-        Ok(
-          view(form(), lrn, additionalInformationIndex, additionalInformation(request.userAnswers, additionalInformationIndex), mode)
+    actions.requireData(lrn) { implicit request =>
+      Ok(
+        view(
+          form(),
+          lrn,
+          additionalInformationIndex,
+          additionalInformation(request.userAnswers, additionalInformationIndex),
+          mode
         )
+      )
     }
 
   def onSubmit(lrn: LocalReferenceNumber, additionalInformationIndex: Index, mode: Mode): Action[AnyContent] = actions
     .requireIndex(lrn, AdditionalInformationSection(additionalInformationIndex), addAnother(lrn, mode))
-    .async {
-      implicit request =>
-        form()
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future
-                .successful(
-                  BadRequest(
-                    view(formWithErrors, lrn, additionalInformationIndex, additionalInformation(request.userAnswers, additionalInformationIndex), mode)
+    .async { implicit request =>
+      form()
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future
+              .successful(
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    lrn,
+                    additionalInformationIndex,
+                    additionalInformation(request.userAnswers, additionalInformationIndex),
+                    mode
                   )
-                ),
-            {
-              case true =>
-                AdditionalInformationSection(additionalInformationIndex)
-                  .removeFromUserAnswers()
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateTo(addAnother(lrn, mode))
-              case false =>
-                Future.successful(Redirect(addAnother(lrn, mode)))
-            }
-          )
+                )
+              ),
+          {
+            case true =>
+              AdditionalInformationSection(additionalInformationIndex)
+                .removeFromUserAnswers()
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateTo(addAnother(lrn, mode))
+            case false =>
+              Future.successful(Redirect(addAnother(lrn, mode)))
+          }
+        )
 
     }
+
 }

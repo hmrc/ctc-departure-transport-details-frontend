@@ -24,25 +24,28 @@ import models.{CheckMode, Index, Mode, NormalMode}
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class SupplyChainActorNavigatorProviderImpl @Inject() (implicit appConfig: FrontendAppConfig) extends SupplyChainActorNavigatorProvider {
+class SupplyChainActorNavigatorProviderImpl @Inject() (implicit appConfig: FrontendAppConfig)
+    extends SupplyChainActorNavigatorProvider {
 
   override def apply(mode: Mode, index: Index): UserAnswersNavigator =
     mode match {
       case NormalMode => new SupplyChainActorNavigator(mode, index)
       case CheckMode  => new TransportNavigator(mode)
     }
+
 }
 
 trait SupplyChainActorNavigatorProvider {
   def apply(mode: Mode, index: Index): UserAnswersNavigator
 }
 
-class SupplyChainActorNavigator(override val mode: Mode, index: Index)(implicit
-  override val appConfig: FrontendAppConfig
+class SupplyChainActorNavigator(override val mode: Mode, index: Index)(
+    implicit override val appConfig: FrontendAppConfig
 ) extends UserAnswersNavigator {
 
   override type T = SupplyChainActorDomain
 
-  implicit override val reader: UserAnswersReader[SupplyChainActorDomain] =
+  override implicit val reader: UserAnswersReader[SupplyChainActorDomain] =
     SupplyChainActorDomain.userAnswersReader(index).apply(Nil)
+
 }

@@ -27,7 +27,11 @@ import org.mockito.Mockito.{never, reset, verify, when}
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import org.scalatestplus.mockito.MockitoSugar
-import pages.authorisationsAndLimit.authorisations.index.{AuthorisationReferenceNumberPage, AuthorisationTypePage, InferredAuthorisationTypePage}
+import pages.authorisationsAndLimit.authorisations.index.{
+  AuthorisationReferenceNumberPage,
+  AuthorisationTypePage,
+  InferredAuthorisationTypePage
+}
 import pages.sections.authorisationsAndLimit.AuthorisationSection
 import play.api.data.Form
 import play.api.test.FakeRequest
@@ -36,15 +40,21 @@ import views.html.authorisationsAndLimit.authorisations.index.RemoveAuthorisatio
 
 import scala.concurrent.Future
 
-class RemoveAuthorisationYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class RemoveAuthorisationYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new YesNoFormProvider()
 
   private def form(authType: AuthorisationType): Form[Boolean] =
     formProvider("authorisations.index.removeAuthorisationYesNo", authType)
 
-  private val mode                               = NormalMode
-  private lazy val removeAuthorisationYesNoRoute = routes.RemoveAuthorisationYesNoController.onPageLoad(lrn, mode, authorisationIndex).url
+  private val mode = NormalMode
+
+  private lazy val removeAuthorisationYesNoRoute =
+    routes.RemoveAuthorisationYesNoController.onPageLoad(lrn, mode, authorisationIndex).url
 
   val authTypeACR: AuthorisationType = AuthorisationType(
     "C521",
@@ -122,7 +132,9 @@ class RemoveAuthorisationYesNoControllerSpec extends SpecBase with AppWithDefaul
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.authorisationsAndLimit.authorisations.routes.AddAnotherAuthorisationController.onPageLoad(lrn, mode).url
+            controllers.authorisationsAndLimit.authorisations.routes.AddAnotherAuthorisationController
+              .onPageLoad(lrn, mode)
+              .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
@@ -147,7 +159,9 @@ class RemoveAuthorisationYesNoControllerSpec extends SpecBase with AppWithDefaul
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.authorisationsAndLimit.authorisations.routes.AddAnotherAuthorisationController.onPageLoad(lrn, mode).url
+            controllers.authorisationsAndLimit.authorisations.routes.AddAnotherAuthorisationController
+              .onPageLoad(lrn, mode)
+              .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
@@ -175,7 +189,9 @@ class RemoveAuthorisationYesNoControllerSpec extends SpecBase with AppWithDefaul
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          controllers.authorisationsAndLimit.authorisations.routes.AddAnotherAuthorisationController.onPageLoad(lrn, mode).url
+          controllers.authorisationsAndLimit.authorisations.routes.AddAnotherAuthorisationController
+            .onPageLoad(lrn, mode)
+            .url
 
         verify(mockSessionRepository, never()).set(any())(any())
       }
@@ -189,7 +205,7 @@ class RemoveAuthorisationYesNoControllerSpec extends SpecBase with AppWithDefaul
 
       setExistingUserAnswers(userAnswers)
 
-      val request   = FakeRequest(POST, removeAuthorisationYesNoRoute).withFormUrlEncodedBody(("value", "invalid value"))
+      val request = FakeRequest(POST, removeAuthorisationYesNoRoute).withFormUrlEncodedBody(("value", "invalid value"))
       val boundForm = form(authType).bind(Map("value" -> "invalid value"))
 
       val result = route(app, request).value
@@ -225,7 +241,9 @@ class RemoveAuthorisationYesNoControllerSpec extends SpecBase with AppWithDefaul
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          controllers.authorisationsAndLimit.authorisations.routes.AddAnotherAuthorisationController.onPageLoad(lrn, mode).url
+          controllers.authorisationsAndLimit.authorisations.routes.AddAnotherAuthorisationController
+            .onPageLoad(lrn, mode)
+            .url
       }
     }
 
@@ -256,8 +274,11 @@ class RemoveAuthorisationYesNoControllerSpec extends SpecBase with AppWithDefaul
         status(result) mustEqual SEE_OTHER
 
         redirectLocation(result).value mustEqual
-          controllers.authorisationsAndLimit.authorisations.routes.AddAnotherAuthorisationController.onPageLoad(lrn, mode).url
+          controllers.authorisationsAndLimit.authorisations.routes.AddAnotherAuthorisationController
+            .onPageLoad(lrn, mode)
+            .url
       }
     }
   }
+
 }

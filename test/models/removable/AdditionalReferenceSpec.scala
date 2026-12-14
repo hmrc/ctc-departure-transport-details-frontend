@@ -28,7 +28,7 @@ class AdditionalReferenceSpec extends SpecBase with ScalaCheckPropertyChecks wit
   "apply" - {
 
     "must return an additional reference" - {
-      "when type and number defined" in {
+      "when type and number defined" in
         forAll(arbitrary[AdditionalReferenceType], nonEmptyString) {
           (additionalReferenceType, additionalReferenceNumber) =>
             val userAnswers = emptyUserAnswers
@@ -38,31 +38,26 @@ class AdditionalReferenceSpec extends SpecBase with ScalaCheckPropertyChecks wit
             val result = AdditionalReference(userAnswers, index)
             result.value mustEqual AdditionalReference(additionalReferenceType, Some(additionalReferenceNumber))
         }
-      }
 
-      "when only type defined" in {
-        forAll(arbitrary[AdditionalReferenceType]) {
-          additionalReferenceType =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AdditionalReferenceTypePage(index), additionalReferenceType)
+      "when only type defined" in
+        forAll(arbitrary[AdditionalReferenceType]) { additionalReferenceType =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AdditionalReferenceTypePage(index), additionalReferenceType)
 
-            val result = AdditionalReference(userAnswers, index)
-            result.value mustEqual AdditionalReference(additionalReferenceType, None)
+          val result = AdditionalReference(userAnswers, index)
+          result.value mustEqual AdditionalReference(additionalReferenceType, None)
         }
-      }
     }
 
     "must not return an additional reference" - {
-      "when only number defined" in {
-        forAll(nonEmptyString) {
-          additionalReferenceNumber =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AdditionalReferenceNumberPage(index), additionalReferenceNumber)
+      "when only number defined" in
+        forAll(nonEmptyString) { additionalReferenceNumber =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AdditionalReferenceNumberPage(index), additionalReferenceNumber)
 
-            val result = AdditionalReference(userAnswers, index)
-            result must not be defined
+          val result = AdditionalReference(userAnswers, index)
+          result must not be defined
         }
-      }
 
       "when neither type nor number defined" in {
         val result = AdditionalReference(emptyUserAnswers, index)
@@ -73,23 +68,21 @@ class AdditionalReferenceSpec extends SpecBase with ScalaCheckPropertyChecks wit
 
   "forRemoveDisplay" - {
     "must cast additional reference to string" - {
-      "when only type defined" in {
-        forAll(arbitrary[AdditionalReferenceType]) {
-          additionalReferenceType =>
-            val additionalReference = AdditionalReference(additionalReferenceType, None)
-            val result              = additionalReference.forRemoveDisplay
-            result mustEqual s"${additionalReferenceType.documentType} - ${additionalReferenceType.description}"
+      "when only type defined" in
+        forAll(arbitrary[AdditionalReferenceType]) { additionalReferenceType =>
+          val additionalReference = AdditionalReference(additionalReferenceType, None)
+          val result              = additionalReference.forRemoveDisplay
+          result mustEqual s"${additionalReferenceType.documentType} - ${additionalReferenceType.description}"
         }
-      }
 
-      "when type and number defined" in {
+      "when type and number defined" in
         forAll(arbitrary[AdditionalReferenceType], nonEmptyString) {
           (additionalReferenceType, additionalReferenceNumber) =>
             val additionalReference = AdditionalReference(additionalReferenceType, Some(additionalReferenceNumber))
             val result              = additionalReference.forRemoveDisplay
             result mustEqual s"${additionalReferenceType.documentType} - ${additionalReferenceType.description} - $additionalReferenceNumber"
         }
-      }
     }
   }
+
 }

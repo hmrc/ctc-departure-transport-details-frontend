@@ -24,60 +24,53 @@ import play.api.libs.json.Json
 class BorderModeSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   "BorderMode" - {
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val borderMode = BorderMode(code, description)
-          Json.toJson(borderMode) mustEqual Json.parse(s"""
-                                                            |{
-                                                            |  "code": "$code",
-                                                            |  "description": "$description"
-                                                            |}
-                                                            |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val borderMode = BorderMode(code, description)
+        Json.toJson(borderMode) mustEqual Json.parse(s"""
+                                                        |{
+                                                        |  "code": "$code",
+                                                        |  "description": "$description"
+                                                        |}
+                                                        |""".stripMargin)
       }
-    }
 
-    "must deserialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val borderMode = BorderMode(code, description)
-          Json
-            .parse(s"""
-                       |{
-                       |  "key": "$code",
-                       |  "value": "$description"
-                       |}
-                       |""".stripMargin)
-            .as[BorderMode](BorderMode.reads) mustEqual borderMode
+    "must deserialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val borderMode = BorderMode(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "key": "$code",
+                    |  "value": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[BorderMode](BorderMode.reads) mustEqual borderMode
       }
-    }
 
-    "must read from mongo" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val borderMode = BorderMode(code, description)
-          Json
-            .parse(s"""
-                 |{
-                 |  "code": "$code",
-                 |  "description": "$description"
-                 |}
-                 |""".stripMargin)
-            .as[BorderMode] mustEqual borderMode
+    "must read from mongo" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val borderMode = BorderMode(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "code": "$code",
+                    |  "description": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[BorderMode] mustEqual borderMode
       }
-    }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val borderMode = BorderMode(code, description)
-          borderMode.toString mustEqual s"$description"
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val borderMode = BorderMode(code, description)
+        borderMode.toString mustEqual s"$description"
       }
-    }
 
     "when description contains raw HTML" in {
       val borderMode = BorderMode("test", "one &amp; two")
       borderMode.toString mustEqual "one & two"
     }
   }
+
 }

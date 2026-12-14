@@ -45,12 +45,14 @@ class VehicleCountryControllerSpec extends SpecBase with AppWithDefaultMockFixtu
   private val mode         = NormalMode
 
   private val mockNationalitiesService: NationalitiesService = mock[NationalitiesService]
-  private lazy val vehicleCountryRoute                       = routes.VehicleCountryController.onPageLoad(lrn, mode, departureIndex).url
+  private lazy val vehicleCountryRoute = routes.VehicleCountryController.onPageLoad(lrn, mode, departureIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[TransportMeansDepartureNavigatorProvider]).toInstance(fakeTransportMeansDepartureNavigatorProvider))
+      .overrides(
+        bind(classOf[TransportMeansDepartureNavigatorProvider]).toInstance(fakeTransportMeansDepartureNavigatorProvider)
+      )
       .overrides(bind(classOf[NationalitiesService]).toInstance(mockNationalitiesService))
 
   "VehicleCountry Controller" - {
@@ -153,4 +155,5 @@ class VehicleCountryControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

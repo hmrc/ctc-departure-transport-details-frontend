@@ -20,12 +20,16 @@ import models.journeyDomain.Stage.{AccessingJourney, CompletingJourney}
 import models.journeyDomain.*
 import models.reference.additionalInformation.AdditionalInformationCode
 import models.*
-import pages.additionalInformation.index.{AddCommentsYesNoPage, AdditionalInformationTextPage, AdditionalInformationTypePage}
+import pages.additionalInformation.index.{
+  AddCommentsYesNoPage,
+  AdditionalInformationTextPage,
+  AdditionalInformationTypePage
+}
 import play.api.mvc.Call
 
 case class AdditionalInformationDomain(
-  `type`: AdditionalInformationCode,
-  value: Option[String]
+    `type`: AdditionalInformationCode,
+    value: Option[String]
 )(additionalInformationIndex: Index)
     extends JourneyDomainModel {
 
@@ -34,18 +38,20 @@ case class AdditionalInformationDomain(
   override def routeIfCompleted(userAnswers: UserAnswers, mode: Mode, stage: Stage): Option[Call] = Some {
     stage match {
       case AccessingJourney =>
-        controllers.additionalInformation.index.routes.AdditionalInformationTypeController.onPageLoad(additionalInformationIndex, userAnswers.lrn, mode)
+        controllers.additionalInformation.index.routes.AdditionalInformationTypeController
+          .onPageLoad(additionalInformationIndex, userAnswers.lrn, mode)
       case CompletingJourney =>
-        controllers.additionalInformation.routes.AddAnotherAdditionalInformationController.onPageLoad(userAnswers.lrn, mode)
+        controllers.additionalInformation.routes.AddAnotherAdditionalInformationController
+          .onPageLoad(userAnswers.lrn, mode)
     }
   }
+
 }
 
 object AdditionalInformationDomain {
 
-  def asString(`type`: AdditionalInformationCode, text: Option[String]): String = `type`.toString + text.fold("") {
-    value => s" - $value"
-  }
+  def asString(`type`: AdditionalInformationCode, text: Option[String]): String =
+    `type`.toString + text.fold("")(value => s" - $value")
 
   def userAnswersReader(additionalInformationIndex: Index): Read[AdditionalInformationDomain] = (
     AdditionalInformationTypePage(additionalInformationIndex).reader,
@@ -53,4 +59,5 @@ object AdditionalInformationDomain {
       AdditionalInformationTextPage(additionalInformationIndex).reader
     }
   ).map(AdditionalInformationDomain.apply(_, _)(additionalInformationIndex))
+
 }

@@ -36,19 +36,20 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherAdditionalReferenceController @Inject() (
-  override val messagesApi: MessagesApi,
-  navigatorProvider: TransportNavigatorProvider,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherAdditionalReferenceView,
-  viewModelProvider: AddAnotherAdditionalReferenceViewModelProvider
+    override val messagesApi: MessagesApi,
+    navigatorProvider: TransportNavigatorProvider,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherAdditionalReferenceView,
+    viewModelProvider: AddAnotherAdditionalReferenceViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(viewModel: AddAnotherAdditionalReferenceViewModel): Form[Boolean] = formProvider(viewModel.prefix, viewModel.allowMore)
+  private def form(viewModel: AddAnotherAdditionalReferenceViewModel): Form[Boolean] =
+    formProvider(viewModel.prefix, viewModel.allowMore)
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn) {
     implicit request =>
@@ -65,8 +66,8 @@ class AddAnotherAdditionalReferenceController @Inject() (
       }
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode)
       form(viewModel)
         .bindFromRequest()
@@ -79,12 +80,16 @@ class AddAnotherAdditionalReferenceController @Inject() (
               .writeToSession(sessionRepository)
               .and {
                 if (value) {
-                  _.navigateTo(controllers.additionalReference.index.routes.AdditionalReferenceTypeController.onPageLoad(lrn, mode, viewModel.nextIndex))
+                  _.navigateTo(
+                    controllers.additionalReference.index.routes.AdditionalReferenceTypeController
+                      .onPageLoad(lrn, mode, viewModel.nextIndex)
+                  )
                 } else {
                   val navigator: UserAnswersNavigator = navigatorProvider(mode)
                   _.navigateWith(navigator)
                 }
               }
         )
-  }
+    }
+
 }

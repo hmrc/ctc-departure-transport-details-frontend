@@ -25,16 +25,19 @@ class FakeNavigator(desiredRoute: Call) extends Navigator {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeTransportNavigator(desiredRoute: Call, mode: Mode)(implicit appConfig: FrontendAppConfig) extends TransportNavigator(mode) {
+class FakeTransportNavigator(desiredRoute: Call, mode: Mode)(implicit appConfig: FrontendAppConfig)
+    extends TransportNavigator(mode) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeTransportMeansNavigator(desiredRoute: Call, mode: Mode)(implicit appConfig: FrontendAppConfig) extends TransportMeansNavigator(mode) {
+class FakeTransportMeansNavigator(desiredRoute: Call, mode: Mode)(implicit appConfig: FrontendAppConfig)
+    extends TransportMeansNavigator(mode) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeTransportMeansActiveNavigator(desiredRoute: Call, mode: Mode, index: Index)(implicit appConfig: FrontendAppConfig)
-    extends TransportMeansActiveNavigator(mode, index) {
+class FakeTransportMeansActiveNavigator(desiredRoute: Call, mode: Mode, index: Index)(
+    implicit appConfig: FrontendAppConfig
+) extends TransportMeansActiveNavigator(mode, index) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
@@ -43,8 +46,9 @@ class FakeTransportMeansActiveListNavigator(desiredRoute: Call, mode: Mode)(impl
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeTransportMeansDepartureNavigator(desiredRoute: Call, mode: Mode, index: Index)(implicit appConfig: FrontendAppConfig)
-    extends TransportMeansDepartureNavigator(mode, index) {
+class FakeTransportMeansDepartureNavigator(desiredRoute: Call, mode: Mode, index: Index)(
+    implicit appConfig: FrontendAppConfig
+) extends TransportMeansDepartureNavigator(mode, index) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
@@ -63,26 +67,30 @@ class FakeAuthorisationNavigator(desiredRoute: Call, mode: Mode, index: Index)(i
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeEquipmentsNavigator(desiredRoute: Call, mode: Mode)(implicit appConfig: FrontendAppConfig) extends EquipmentsNavigator(mode) {
+class FakeEquipmentsNavigator(desiredRoute: Call, mode: Mode)(implicit appConfig: FrontendAppConfig)
+    extends EquipmentsNavigator(mode) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeEquipmentNavigator(desiredRoute: Call, index: Index, mode: Mode)(implicit appConfig: FrontendAppConfig) extends EquipmentNavigator(mode, index) {
+class FakeEquipmentNavigator(desiredRoute: Call, index: Index, mode: Mode)(implicit appConfig: FrontendAppConfig)
+    extends EquipmentNavigator(mode, index) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeSealNavigator(desiredRoute: Call, equipmentIndex: Index, sealIndex: Index, mode: Mode)(implicit
-  appConfig: FrontendAppConfig
+class FakeSealNavigator(desiredRoute: Call, equipmentIndex: Index, sealIndex: Index, mode: Mode)(
+    implicit appConfig: FrontendAppConfig
 ) extends SealNavigator(mode, equipmentIndex, sealIndex) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeAdditionalReferenceNavigator(desiredRoute: Call, index: Index, mode: Mode)(implicit appConfig: FrontendAppConfig)
-    extends AdditionalReferenceNavigator(mode, index) {
+class FakeAdditionalReferenceNavigator(desiredRoute: Call, index: Index, mode: Mode)(
+    implicit appConfig: FrontendAppConfig
+) extends AdditionalReferenceNavigator(mode, index) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeAdditionalInformationNavigator(desiredRoute: Call, index: Index, mode: Mode)(implicit appConfig: FrontendAppConfig)
-    extends AdditionalInformationNavigator(mode, index) {
+class FakeAdditionalInformationNavigator(desiredRoute: Call, index: Index, mode: Mode)(
+    implicit appConfig: FrontendAppConfig
+) extends AdditionalInformationNavigator(mode, index) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }

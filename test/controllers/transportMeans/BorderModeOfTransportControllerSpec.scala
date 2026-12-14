@@ -39,9 +39,9 @@ class BorderModeOfTransportControllerSpec extends SpecBase with AppWithDefaultMo
 
   private val borderModes = arbitrary[Seq[BorderMode]].sample.value
 
-  private val formProvider                    = new EnumerableFormProvider()
-  private val form                            = formProvider[BorderMode]("transportMeans.borderModeOfTransport", borderModes)
-  private val mode                            = NormalMode
+  private val formProvider = new EnumerableFormProvider()
+  private val form         = formProvider[BorderMode]("transportMeans.borderModeOfTransport", borderModes)
+  private val mode         = NormalMode
   private lazy val borderModeOfTransportRoute = routes.BorderModeOfTransportController.onPageLoad(lrn, mode).url
 
   private val mockTransportModeCodesService: TransportModeCodesService = mock[TransportModeCodesService]
@@ -154,4 +154,5 @@ class BorderModeOfTransportControllerSpec extends SpecBase with AppWithDefaultMo
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

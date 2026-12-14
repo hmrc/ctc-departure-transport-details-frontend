@@ -46,6 +46,7 @@ abstract class BaseAuthorisationTypePage(authorisationIndex: Index) extends Ques
           .flatMap(cleanup)
       case _ => super.cleanup(value, userAnswers)
     }
+
 }
 
 case class AuthorisationTypePage(authorisationIndex: Index) extends BaseAuthorisationTypePage(authorisationIndex) {
@@ -53,11 +54,15 @@ case class AuthorisationTypePage(authorisationIndex: Index) extends BaseAuthoris
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(InferredAuthorisationTypePage(authorisationIndex))
+
 }
 
-case class InferredAuthorisationTypePage(authorisationIndex: Index) extends BaseAuthorisationTypePage(authorisationIndex) with InferredPage[AuthorisationType] {
+case class InferredAuthorisationTypePage(authorisationIndex: Index)
+    extends BaseAuthorisationTypePage(authorisationIndex)
+    with InferredPage[AuthorisationType] {
   override def toString: String = "inferredAuthorisationType"
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(AuthorisationTypePage(authorisationIndex))
+
 }

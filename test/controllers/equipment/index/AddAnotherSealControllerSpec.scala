@@ -187,7 +187,9 @@ class AddAnotherSealControllerSpec extends SpecBase with AppWithDefaultMockFixtu
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.equipment.index.seals.routes.IdentificationNumberController.onPageLoad(lrn, mode, equipmentIndex, Index(listItems.length)).url
+            controllers.equipment.index.seals.routes.IdentificationNumberController
+              .onPageLoad(lrn, mode, equipmentIndex, Index(listItems.length))
+              .url
         }
       }
 
@@ -276,4 +278,5 @@ class AddAnotherSealControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

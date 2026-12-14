@@ -53,4 +53,5 @@ class AdditionalInformationsDomainSpec extends SpecBase with AppWithDefaultMockF
       }
     }
   }
+
 }

@@ -30,19 +30,19 @@ import uk.gov.hmrc.govukfrontend.views.html.components.{Content, SummaryListRow}
 import viewModels.{Link, ListItem}
 
 class AnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode
+    userAnswers: UserAnswers,
+    mode: Mode
 )(implicit messages: Messages, appConfig: FrontendAppConfig)
     extends SummaryListRowHelper {
 
   protected def lrn: LocalReferenceNumber = userAnswers.lrn
 
   protected def getAnswerAndBuildRow[T](
-    page: QuestionPage[T],
-    formatAnswer: T => Content,
-    prefix: String,
-    id: Option[String],
-    args: Any*
+      page: QuestionPage[T],
+      formatAnswer: T => Content,
+      prefix: String,
+      id: Option[String],
+      args: Any*
   )(implicit rds: Reads[T]): Option[SummaryListRow] =
     for {
       answer <- userAnswers.get(page)
@@ -55,76 +55,71 @@ class AnswersHelper(
       args = args*
     )
 
-  def getAnswersAndBuildSectionRows(section: Section[JsArray])(f: Index => Option[SummaryListRow]): Seq[SummaryListRow] =
+  def getAnswersAndBuildSectionRows(
+      section: Section[JsArray]
+  )(f: Index => Option[SummaryListRow]): Seq[SummaryListRow] =
     userAnswers
       .get(section)
-      .mapWithIndex {
-        (_, index) => f(index)
-      }
+      .mapWithIndex((_, index) => f(index))
 
   def getAnswerAndBuildSectionRow[A <: JourneyDomainModel](
-    formatAnswer: A => Content,
-    prefix: String,
-    id: Option[String],
-    args: Any*
+      formatAnswer: A => Content,
+      prefix: String,
+      id: Option[String],
+      args: Any*
   )(implicit userAnswersReader: UserAnswersReader[A]): Option[SummaryListRow] =
     userAnswersReader
       .run(userAnswers)
-      .map(
-        x =>
-          buildSimpleRow(
-            prefix = prefix,
-            label = messages(s"$prefix.label", args*),
-            answer = formatAnswer(x.value),
-            id = id,
-            call = Some(UserAnswersNavigator.nextPage[A](userAnswers, None, mode, AccessingJourney)),
-            args = args*
-          )
+      .map(x =>
+        buildSimpleRow(
+          prefix = prefix,
+          label = messages(s"$prefix.label", args*),
+          answer = formatAnswer(x.value),
+          id = id,
+          call = Some(UserAnswersNavigator.nextPage[A](userAnswers, None, mode, AccessingJourney)),
+          args = args*
+        )
       )
       .toOption
 
   protected def buildListItems(
-    section: Section[JsArray]
+      section: Section[JsArray]
   )(block: Index => Option[Either[ListItem, ListItem]]): Seq[Either[ListItem, ListItem]] =
     userAnswers
       .get(section)
-      .mapWithIndex {
-        (_, index) => block(index)
-      }
+      .mapWithIndex((_, index) => block(index))
 
   protected def buildListItem[A <: JourneyDomainModel](
-    nameWhenComplete: A => String,
-    nameWhenInProgress: => Option[String],
-    removeRoute: Option[Call]
+      nameWhenComplete: A => String,
+      nameWhenInProgress: => Option[String],
+      removeRoute: Option[Call]
   )(implicit userAnswersReader: UserAnswersReader[A]): Option[Either[ListItem, ListItem]] =
     userAnswersReader.run(userAnswers) match {
       case Left(readerError) =>
-        readerError.page.route(userAnswers, mode).flatMap {
-          changeRoute =>
-            nameWhenInProgress
-              .map {
-                name =>
-                  ListItem(
-                    name = name,
-                    changeUrl = changeRoute.url,
-                    removeUrl = removeRoute.map(_.url)
-                  )
-              }
-              .map(Left(_))
-        }
-      case Right(ReaderSuccess(journeyDomainModel, _)) =>
-        journeyDomainModel.routeIfCompleted(userAnswers, mode, AccessingJourney).map {
-          changeRoute =>
-            Right(
+        readerError.page.route(userAnswers, mode).flatMap { changeRoute =>
+          nameWhenInProgress
+            .map { name =>
               ListItem(
-                name = nameWhenComplete(journeyDomainModel),
+                name = name,
                 changeUrl = changeRoute.url,
                 removeUrl = removeRoute.map(_.url)
               )
+            }
+            .map(Left(_))
+        }
+      case Right(ReaderSuccess(journeyDomainModel, _)) =>
+        journeyDomainModel.routeIfCompleted(userAnswers, mode, AccessingJourney).map { changeRoute =>
+          Right(
+            ListItem(
+              name = nameWhenComplete(journeyDomainModel),
+              changeUrl = changeRoute.url,
+              removeUrl = removeRoute.map(_.url)
             )
+          )
         }
     }
 
   protected def buildLink(section: Section[JsArray])(link: => Link): Option[Link] =
     if (userAnswers.get(section).exists(_.nonEmpty)) Some(link) else None
+
 }

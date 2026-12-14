@@ -23,7 +23,7 @@ import pages.sections.additionalReference.AdditionalReferencesSection
 import models.journeyDomain.RichRead
 
 case class AdditionalReferencesDomain(
-  value: Seq[AdditionalReferenceDomain]
+    value: Seq[AdditionalReferenceDomain]
 ) extends JourneyDomainModel {
 
   override def page(userAnswers: UserAnswers): Option[Section[?]] = Some(AdditionalReferencesSection)
@@ -42,4 +42,5 @@ object AdditionalReferencesDomain {
 
     additionalReferencesReader.map(AdditionalReferencesDomain.apply)
   }
+
 }

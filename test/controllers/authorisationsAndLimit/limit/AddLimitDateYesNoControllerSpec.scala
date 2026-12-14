@@ -140,4 +140,5 @@ class AddLimitDateYesNoControllerSpec extends SpecBase with AppWithDefaultMockFi
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

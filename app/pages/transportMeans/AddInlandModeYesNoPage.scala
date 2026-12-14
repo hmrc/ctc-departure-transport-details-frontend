@@ -38,4 +38,5 @@ case object AddInlandModeYesNoPage extends QuestionPage[Boolean] {
     case Some(false) => userAnswers.remove(InlandModePage)
     case _           => super.cleanup(value, userAnswers)
   }
+
 }

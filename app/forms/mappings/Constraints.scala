@@ -24,68 +24,64 @@ import scala.util.matching.Regex
 trait Constraints {
 
   protected def firstError[A](constraints: Constraint[A]*): Constraint[A] =
-    Constraint {
-      input =>
-        constraints
-          .map(_.apply(input))
-          .find(_ != Valid)
-          .getOrElse(Valid)
+    Constraint { input =>
+      constraints
+        .map(_.apply(input))
+        .find(_ != Valid)
+        .getOrElse(Valid)
     }
 
   protected def minimumValue[A](minimum: A, errorKey: String)(implicit ev: Ordering[A]): Constraint[A] =
-    Constraint {
-      input =>
-        import ev._
+    Constraint { input =>
+      import ev._
 
-        if (input >= minimum) {
-          Valid
-        } else {
-          Invalid(errorKey, minimum)
-        }
+      if (input >= minimum) {
+        Valid
+      } else {
+        Invalid(errorKey, minimum)
+      }
     }
 
   protected def maximumValue[A](maximum: A, errorKey: String)(implicit ev: Ordering[A]): Constraint[A] =
-    Constraint {
-      input =>
-        import ev._
+    Constraint { input =>
+      import ev._
 
-        if (input <= maximum) {
-          Valid
-        } else {
-          Invalid(errorKey, maximum)
-        }
+      if (input <= maximum) {
+        Valid
+      } else {
+        Invalid(errorKey, maximum)
+      }
     }
 
   protected def maximumIntValue(maximum: Int, errorKey: String): Constraint[String] =
-    Constraint {
-      input =>
-        if (input.toInt <= maximum) {
-          Valid
-        } else {
-          Invalid(errorKey, maximum)
-        }
+    Constraint { input =>
+      if (input.toInt <= maximum) {
+        Valid
+      } else {
+        Invalid(errorKey, maximum)
+      }
     }
 
   protected def minimumIntValue(min: Int, errorKey: String): Constraint[String] =
-    Constraint {
-      input =>
-        if (input.toInt > min) {
-          Valid
-        } else {
-          Invalid(errorKey, min)
-        }
+    Constraint { input =>
+      if (input.toInt > min) {
+        Valid
+      } else {
+        Invalid(errorKey, min)
+      }
     }
 
-  protected def inRange[A](itemIndex: A, minimum: A, maximum: A, errorKey: String)(implicit ev: Ordering[A]): Constraint[A] =
-    Constraint {
-      input =>
-        import ev._
+  protected def inRange[A](itemIndex: A, minimum: A, maximum: A, errorKey: String)(
+      implicit ev: Ordering[A]
+  ): Constraint[A] =
+    Constraint { input =>
+      import ev._
 
-        if (input >= minimum && input <= maximum) {
-          Valid
-        } else {
-          Invalid(errorKey, itemIndex, minimum, maximum)
-        }
+      if (input >= minimum && input <= maximum) {
+        Valid
+      } else {
+        Invalid(errorKey, itemIndex, minimum, maximum)
+      }
     }
 
   protected def regexp(regex: Regex, errorKey: String): Constraint[String] =

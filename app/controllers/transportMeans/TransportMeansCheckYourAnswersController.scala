@@ -29,12 +29,12 @@ import views.html.transportMeans.TransportMeansCheckYourAnswersView
 import javax.inject.Inject
 
 class TransportMeansCheckYourAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  navigatorProvider: TransportNavigatorProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: TransportMeansCheckYourAnswersView,
-  viewModelProvider: TransportMeansAnswersViewModelProvider
+    override val messagesApi: MessagesApi,
+    navigatorProvider: TransportNavigatorProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: TransportMeansCheckYourAnswersView,
+    viewModelProvider: TransportMeansAnswersViewModelProvider
 ) extends FrontendBaseController
     with I18nSupport {
 
@@ -44,8 +44,8 @@ class TransportMeansCheckYourAnswersController @Inject() (
       Ok(view(lrn, mode, sections))
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      Redirect(navigatorProvider(mode).nextPage(request.userAnswers, Some(TransportMeansSection)))
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn) { implicit request =>
+    Redirect(navigatorProvider(mode).nextPage(request.userAnswers, Some(TransportMeansSection)))
   }
+
 }

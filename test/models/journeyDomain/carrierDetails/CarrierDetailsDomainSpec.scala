@@ -108,4 +108,5 @@ class CarrierDetailsDomainSpec extends SpecBase with UserAnswersSpecHelper with 
       }
     }
   }
+
 }

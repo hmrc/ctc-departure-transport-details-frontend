@@ -82,7 +82,9 @@ class CustomsOfficesServiceSpec extends SpecBase with BeforeAndAfterEach {
 
         val result = service.getCustomsOffices(userAnswers)
 
-        result mustEqual SelectableList(Seq(exitOffice2, transitOffice2, exitOffice1, transitOffice1, destinationOffice))
+        result mustEqual SelectableList(
+          Seq(exitOffice2, transitOffice2, exitOffice1, transitOffice1, destinationOffice)
+        )
       }
 
       "must throw an exception if no offices found in user answers" in {
@@ -91,4 +93,5 @@ class CustomsOfficesServiceSpec extends SpecBase with BeforeAndAfterEach {
       }
     }
   }
+
 }

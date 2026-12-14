@@ -27,22 +27,22 @@ class SelectableListSpec extends SpecBase with Generators with ScalaCheckPropert
   "officesOfExitReads" - {
     "must read offices of exit as SelectableList" in {
       val json = Json.parse("""
-          |[
-          |  {
-          |    "officeOfExit": {
-          |      "id": "GB1",
-          |      "name": "Newcastle"
-          |    }
-          |  },
-          |  {
-          |    "officeOfExit": {
-          |      "id": "GB2",
-          |      "name": "London",
-          |      "phoneNumber": "999"
-          |    }
-          |  }
-          |]
-          |""".stripMargin)
+                              |[
+                              |  {
+                              |    "officeOfExit": {
+                              |      "id": "GB1",
+                              |      "name": "Newcastle"
+                              |    }
+                              |  },
+                              |  {
+                              |    "officeOfExit": {
+                              |      "id": "GB2",
+                              |      "name": "London",
+                              |      "phoneNumber": "999"
+                              |    }
+                              |  }
+                              |]
+                              |""".stripMargin)
 
       val result = json.as[SelectableList[CustomsOffice]](SelectableList.officesOfExitReads)
 
@@ -58,22 +58,22 @@ class SelectableListSpec extends SpecBase with Generators with ScalaCheckPropert
   "officesOfTransitReads" - {
     "must read offices of transit as SelectableList" in {
       val json = Json.parse("""
-          |[
-          |  {
-          |    "officeOfTransit": {
-          |      "id": "GB1",
-          |      "name": "Newcastle"
-          |    }
-          |  },
-          |  {
-          |    "officeOfTransit": {
-          |      "id": "GB2",
-          |      "name": "London",
-          |      "phoneNumber": "999"
-          |    }
-          |  }
-          |]
-          |""".stripMargin)
+                              |[
+                              |  {
+                              |    "officeOfTransit": {
+                              |      "id": "GB1",
+                              |      "name": "Newcastle"
+                              |    }
+                              |  },
+                              |  {
+                              |    "officeOfTransit": {
+                              |      "id": "GB2",
+                              |      "name": "London",
+                              |      "phoneNumber": "999"
+                              |    }
+                              |  }
+                              |]
+                              |""".stripMargin)
 
       val result = json.as[SelectableList[CustomsOffice]](SelectableList.officesOfTransitReads)
 
@@ -85,4 +85,5 @@ class SelectableListSpec extends SpecBase with Generators with ScalaCheckPropert
       )
     }
   }
+
 }

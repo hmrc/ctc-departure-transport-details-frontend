@@ -154,4 +154,5 @@ class InlandModeControllerSpec extends SpecBase with AppWithDefaultMockFixtures 
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

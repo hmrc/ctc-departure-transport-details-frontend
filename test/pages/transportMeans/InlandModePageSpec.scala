@@ -35,25 +35,23 @@ class InlandModePageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when answer changes to something that isn't mail" - {
-        "must remove departure and authorisationsAndLimit sections" in {
-          forAll(arbitrary[InlandMode]) {
-            inlandMode =>
-              val userAnswers = emptyUserAnswers
-                .setValue(InlandModePage, inlandMode)
-                .setValue(DeparturesSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
-                .setValue(ActivesSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
-                .setValue(AuthorisationsAndLimitSection, Json.obj("foo" -> "bar"))
+        "must remove departure and authorisationsAndLimit sections" in
+          forAll(arbitrary[InlandMode]) { inlandMode =>
+            val userAnswers = emptyUserAnswers
+              .setValue(InlandModePage, inlandMode)
+              .setValue(DeparturesSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
+              .setValue(ActivesSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
+              .setValue(AuthorisationsAndLimitSection, Json.obj("foo" -> "bar"))
 
-              forAll(arbitrary[InlandMode].filterNot(_.code == "5").filterNot(_ == inlandMode)) {
-                differentInlandModeNotMail =>
-                  val result = userAnswers.setValue(InlandModePage, differentInlandModeNotMail)
+            forAll(arbitrary[InlandMode].filterNot(_.code == "5").filterNot(_ == inlandMode)) {
+              differentInlandModeNotMail =>
+                val result = userAnswers.setValue(InlandModePage, differentInlandModeNotMail)
 
-                  result.get(DeparturesSection) must not be defined
-                  result.get(AuthorisationsAndLimitSection) must not be defined
-                  result.get(ActivesSection) mustBe defined
-              }
+                result.get(DeparturesSection) must not be defined
+                result.get(AuthorisationsAndLimitSection) must not be defined
+                result.get(ActivesSection) mustBe defined
+            }
           }
-        }
       }
     }
 
@@ -61,21 +59,21 @@ class InlandModePageSpec extends PageBehaviours {
       "must remove departure, active and authorisationsAndLimit sections" in {
         val mailInlandMode = InlandMode("5", "Mail (active mode of transport unknown)")
 
-        forAll(arbitrary[InlandMode].suchThat(_.code != "5")) {
-          inlandMode =>
-            val userAnswers = emptyUserAnswers
-              .setValue(InlandModePage, inlandMode)
-              .setValue(DeparturesSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
-              .setValue(ActivesSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
-              .setValue(AuthorisationsAndLimitSection, Json.obj("foo" -> "bar"))
+        forAll(arbitrary[InlandMode].suchThat(_.code != "5")) { inlandMode =>
+          val userAnswers = emptyUserAnswers
+            .setValue(InlandModePage, inlandMode)
+            .setValue(DeparturesSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
+            .setValue(ActivesSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
+            .setValue(AuthorisationsAndLimitSection, Json.obj("foo" -> "bar"))
 
-            val result = userAnswers.setValue(InlandModePage, mailInlandMode)
+          val result = userAnswers.setValue(InlandModePage, mailInlandMode)
 
-            result.get(DeparturesSection) must not be defined
-            result.get(AuthorisationsAndLimitSection) must not be defined
-            result.get(ActivesSection) must not be defined
+          result.get(DeparturesSection) must not be defined
+          result.get(AuthorisationsAndLimitSection) must not be defined
+          result.get(ActivesSection) must not be defined
         }
       }
     }
   }
+
 }

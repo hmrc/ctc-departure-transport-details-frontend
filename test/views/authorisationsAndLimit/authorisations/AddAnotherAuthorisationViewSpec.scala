@@ -33,7 +33,9 @@ class AddAnotherAuthorisationViewSpec extends ListWithActionsViewBehaviours {
 
   private val viewModel            = arbitrary[AddAnotherAuthorisationViewModel].sample.value
   private val notMaxedOutViewModel = viewModel.copy(listItems = listItems)
-  private val maxedOutViewModel    = viewModel.copy(listItems = maxedOutListItems, numberOfAvailableAuthorisationsYetToAdd = 0)
+
+  private val maxedOutViewModel =
+    viewModel.copy(listItems = maxedOutListItems, numberOfAvailableAuthorisationsYetToAdd = 0)
 
   override def form: Form[Boolean] = formProvider(notMaxedOutViewModel)
 
@@ -49,13 +51,13 @@ class AddAnotherAuthorisationViewSpec extends ListWithActionsViewBehaviours {
 
   override val prefix: String = "authorisations.addAnotherAuthorisation"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Authorisations")
+  behave.like(pageWithSectionCaption("Transport details - Authorisations"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count)()
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel.count)())
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count)
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

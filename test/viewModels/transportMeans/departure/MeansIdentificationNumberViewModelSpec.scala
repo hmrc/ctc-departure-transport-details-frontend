@@ -24,7 +24,11 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.transportMeans.departure.IdentificationPage
 import viewModels.transportMeans.departure.MeansIdentificationNumberViewModel.MeansIdentificationNumberViewModelProvider
 
-class MeansIdentificationNumberViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class MeansIdentificationNumberViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when identification type is defined" in {
@@ -36,17 +40,16 @@ class MeansIdentificationNumberViewModelSpec extends SpecBase with AppWithDefaul
       result.heading mustEqual "What is the identification for this vehicle?"
     }
 
-    "when identification type is not defined" in {
-      forAll(arbitrary[Identification]) {
-        identification =>
-          val userAnswers       = emptyUserAnswers.setValue(IdentificationPage(departureIndex), identification)
-          val viewModelProvider = new MeansIdentificationNumberViewModelProvider()
-          val result            = viewModelProvider.apply(userAnswers, departureIndex)
+    "when identification type is not defined" in
+      forAll(arbitrary[Identification]) { identification =>
+        val userAnswers       = emptyUserAnswers.setValue(IdentificationPage(departureIndex), identification)
+        val viewModelProvider = new MeansIdentificationNumberViewModelProvider()
+        val result            = viewModelProvider.apply(userAnswers, departureIndex)
 
-          result.prefix mustEqual "transportMeans.departure.meansIdentificationNumber.withIDType"
-          result.title mustEqual "What is the identification for this vehicle?"
-          result.heading mustEqual "What is the identification for this vehicle?"
+        result.prefix mustEqual "transportMeans.departure.meansIdentificationNumber.withIDType"
+        result.title mustEqual "What is the identification for this vehicle?"
+        result.heading mustEqual "What is the identification for this vehicle?"
       }
-    }
   }
+
 }

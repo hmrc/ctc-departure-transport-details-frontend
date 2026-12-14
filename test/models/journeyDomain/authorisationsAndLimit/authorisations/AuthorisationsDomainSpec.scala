@@ -41,4 +41,5 @@ class AuthorisationsDomainSpec extends SpecBase with AppWithDefaultMockFixtures 
       result.value.pages.last mustEqual AddAnotherAuthorisationPage
     }
   }
+
 }

@@ -22,7 +22,11 @@ import models.Index
 import models.reference.additionalInformation.AdditionalInformationCode
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.additionalInformation.index.{AddCommentsYesNoPage, AdditionalInformationTextPage, AdditionalInformationTypePage}
+import pages.additionalInformation.index.{
+  AddCommentsYesNoPage,
+  AdditionalInformationTextPage,
+  AdditionalInformationTypePage
+}
 
 class AdditionalInformationDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generators {
 
@@ -30,35 +34,35 @@ class AdditionalInformationDomainSpec extends SpecBase with ScalaCheckPropertyCh
 
     "can be read from user answers" - {
 
-      "when all questions answered" in {
-        forAll(arbitrary[AdditionalInformationCode], nonEmptyString) {
-          (`type`, additionalInformation) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AdditionalInformationTypePage(additionalInformationIndex), `type`)
-              .setValue(AddCommentsYesNoPage(additionalInformationIndex), true)
-              .setValue(AdditionalInformationTextPage(additionalInformationIndex), additionalInformation)
+      "when all questions answered" in
+        forAll(arbitrary[AdditionalInformationCode], nonEmptyString) { (`type`, additionalInformation) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AdditionalInformationTypePage(additionalInformationIndex), `type`)
+            .setValue(AddCommentsYesNoPage(additionalInformationIndex), true)
+            .setValue(AdditionalInformationTextPage(additionalInformationIndex), additionalInformation)
 
-            val expectedResult = AdditionalInformationDomain(
-              `type` = `type`,
-              value = Some(additionalInformation)
-            )(additionalInformationIndex)
+          val expectedResult = AdditionalInformationDomain(
+            `type` = `type`,
+            value = Some(additionalInformation)
+          )(additionalInformationIndex)
 
-            val result = AdditionalInformationDomain.userAnswersReader(additionalInformationIndex).apply(Nil).run(userAnswers)
+          val result =
+            AdditionalInformationDomain.userAnswersReader(additionalInformationIndex).apply(Nil).run(userAnswers)
 
-            result.value.value mustEqual expectedResult
-            result.value.pages mustEqual Seq(
-              AdditionalInformationTypePage(additionalInformationIndex),
-              AddCommentsYesNoPage(additionalInformationIndex),
-              AdditionalInformationTextPage(additionalInformationIndex)
-            )
+          result.value.value mustEqual expectedResult
+          result.value.pages mustEqual Seq(
+            AdditionalInformationTypePage(additionalInformationIndex),
+            AddCommentsYesNoPage(additionalInformationIndex),
+            AdditionalInformationTextPage(additionalInformationIndex)
+          )
         }
-      }
     }
 
     "can not be read from user answers" - {
 
       "when reference type unanswered" in {
-        val result = AdditionalInformationDomain.userAnswersReader(additionalInformationIndex).apply(Nil).run(emptyUserAnswers)
+        val result =
+          AdditionalInformationDomain.userAnswersReader(additionalInformationIndex).apply(Nil).run(emptyUserAnswers)
 
         result.left.value.page mustEqual AdditionalInformationTypePage(additionalInformationIndex)
         result.left.value.pages mustEqual Seq(
@@ -67,24 +71,23 @@ class AdditionalInformationDomainSpec extends SpecBase with ScalaCheckPropertyCh
       }
 
       "when reference type already added without a reference number" - {
-        "and add additional reference number is yes" in {
-          forAll(arbitrary[AdditionalInformationCode]) {
-            `type` =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AdditionalInformationTypePage(Index(0)), `type`)
-                .setValue(AddCommentsYesNoPage(Index(0)), true)
+        "and add additional reference number is yes" in
+          forAll(arbitrary[AdditionalInformationCode]) { `type` =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AdditionalInformationTypePage(Index(0)), `type`)
+              .setValue(AddCommentsYesNoPage(Index(0)), true)
 
-              val result = AdditionalInformationDomain.userAnswersReader(Index(0)).apply(Nil).run(userAnswers)
+            val result = AdditionalInformationDomain.userAnswersReader(Index(0)).apply(Nil).run(userAnswers)
 
-              result.left.value.page mustEqual AdditionalInformationTextPage(Index(0))
-              result.left.value.pages mustEqual Seq(
-                AdditionalInformationTypePage(Index(0)),
-                AddCommentsYesNoPage(Index(0)),
-                AdditionalInformationTextPage(Index(0))
-              )
+            result.left.value.page mustEqual AdditionalInformationTextPage(Index(0))
+            result.left.value.pages mustEqual Seq(
+              AdditionalInformationTypePage(Index(0)),
+              AddCommentsYesNoPage(Index(0)),
+              AdditionalInformationTextPage(Index(0))
+            )
           }
-        }
       }
     }
   }
+
 }

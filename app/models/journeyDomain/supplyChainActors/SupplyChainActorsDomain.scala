@@ -23,7 +23,7 @@ import pages.sections.Section
 import pages.sections.supplyChainActors.SupplyChainActorsSection
 
 case class SupplyChainActorsDomain(
-  SupplyChainActorsDomain: Seq[SupplyChainActorDomain]
+    SupplyChainActorsDomain: Seq[SupplyChainActorDomain]
 ) extends JourneyDomainModel {
 
   override def page(userAnswers: UserAnswers): Option[Section[?]] = Some(SupplyChainActorsSection)
@@ -43,4 +43,5 @@ object SupplyChainActorsDomain {
 
     supplyChainActorsReader.map(SupplyChainActorsDomain.apply)
   }
+
 }

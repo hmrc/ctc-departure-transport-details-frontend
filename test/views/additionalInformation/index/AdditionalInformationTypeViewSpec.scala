@@ -27,31 +27,33 @@ import views.html.additionalInformation.index.AdditionalInformationTypeView
 
 class AdditionalInformationTypeViewSpec extends InputSelectViewBehaviours[AdditionalInformationCode] {
 
-  val formProvider                                   = new AdditionalInformationTypeFormProvider()
-  override val field: String                         = formProvider.field
-  override def form: Form[AdditionalInformationCode] = new AdditionalInformationTypeFormProvider().apply(prefix, SelectableList(values))
+  val formProvider           = new AdditionalInformationTypeFormProvider()
+  override val field: String = formProvider.field
+
+  override def form: Form[AdditionalInformationCode] =
+    new AdditionalInformationTypeFormProvider().apply(prefix, SelectableList(values))
 
   override def applyView(form: Form[AdditionalInformationCode]): HtmlFormat.Appendable =
     injector
       .instanceOf[AdditionalInformationTypeView]
       .apply(form, lrn, values, NormalMode, additionalReferenceIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[AdditionalInformationCode] = arbitraryAdditionalInformationCode
+  override implicit val arbitraryT: Arbitrary[AdditionalInformationCode] = arbitraryAdditionalInformationCode
 
   override val prefix: String =
     "additionalInformation.index.additionalInformationType"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Additional information")
+  behave.like(pageWithSectionCaption("Transport details - Additional information"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithHint("Enter the information name or code, like Export or 20300.")
+  behave.like(pageWithHint("Enter the information name or code, like Export or 20300."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

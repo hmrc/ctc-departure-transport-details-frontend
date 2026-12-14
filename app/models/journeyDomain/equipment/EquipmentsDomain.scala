@@ -41,4 +41,5 @@ object EquipmentsDomain {
 
     equipmentsReader.map(EquipmentsDomain.apply)
   }
+
 }

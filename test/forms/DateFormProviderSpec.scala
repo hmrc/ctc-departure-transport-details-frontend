@@ -39,13 +39,28 @@ class DateFormProviderSpec extends DateBehaviours {
       max = maxDate
     )
 
-    behave like dateField(form, "value", validData)
+    behave.like(dateField(form, "value", validData))
 
-    behave like mandatoryDateField(form, fieldName, s"$prefix.error.required.all", Seq("day", "month", "year"))
+    behave.like(mandatoryDateField(form, fieldName, s"$prefix.error.required.all", Seq("day", "month", "year")))
 
-    behave like dateFieldWithMin(form, fieldName, min = minDate, FormError("value", s"$prefix.error.min.date", Seq(mustEqualAfter)))
+    behave.like(
+      dateFieldWithMin(
+        form,
+        fieldName,
+        min = minDate,
+        FormError("value", s"$prefix.error.min.date", Seq(mustEqualAfter))
+      )
+    )
 
-    behave like dateFieldWithMax(form, fieldName, max = maxDate, FormError("value", s"$prefix.error.max.date", Seq(mustEqualBefore)))
+    behave.like(
+      dateFieldWithMax(
+        form,
+        fieldName,
+        max = maxDate,
+        FormError("value", s"$prefix.error.max.date", Seq(mustEqualBefore))
+      )
+    )
 
   }
+
 }

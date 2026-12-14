@@ -50,12 +50,15 @@ class CustomsOfficeActiveBorderControllerSpec extends SpecBase with AppWithDefau
 
   private val mockCustomsOfficesService: CustomsOfficesService = mock[CustomsOfficesService]
 
-  private lazy val customsOfficeActiveBorderRoute = routes.CustomsOfficeActiveBorderController.onPageLoad(lrn, mode, activeIndex).url
+  private lazy val customsOfficeActiveBorderRoute =
+    routes.CustomsOfficeActiveBorderController.onPageLoad(lrn, mode, activeIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[TransportMeansActiveNavigatorProvider]).toInstance(fakeTransportMeansActiveNavigatorProvider))
+      .overrides(
+        bind(classOf[TransportMeansActiveNavigatorProvider]).toInstance(fakeTransportMeansActiveNavigatorProvider)
+      )
       .overrides(bind(classOf[CustomsOfficesService]).toInstance(mockCustomsOfficesService))
 
   "ActiveBorderOfficeTransit Controller" - {

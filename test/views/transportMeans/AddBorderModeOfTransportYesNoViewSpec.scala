@@ -29,17 +29,22 @@ class AddBorderModeOfTransportYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "transportMeans.addBorderModeOfTransportYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Border mode of transport")
+  behave.like(pageWithSectionCaption("Transport details - Border mode of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is the mode of transport used from a UK port or airport to another customs territory. For example, road, sea or air.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is the mode of transport used from a UK port or airport to another customs territory. For example, road, sea or air."
+    )
+  )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

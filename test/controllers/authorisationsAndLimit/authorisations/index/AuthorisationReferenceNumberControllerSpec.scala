@@ -27,7 +27,11 @@ import org.mockito.Mockito.when
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.authorisationsAndLimit.authorisations.index.{AuthorisationReferenceNumberPage, AuthorisationTypePage, InferredAuthorisationTypePage}
+import pages.authorisationsAndLimit.authorisations.index.{
+  AuthorisationReferenceNumberPage,
+  AuthorisationTypePage,
+  InferredAuthorisationTypePage
+}
 import pages.external.DeclarationTypePage
 import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
@@ -37,7 +41,11 @@ import views.html.authorisationsAndLimit.authorisations.index.AuthorisationRefer
 
 import scala.concurrent.Future
 
-class AuthorisationReferenceNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AuthorisationReferenceNumberControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val prefix = "authorisations.authorisationReferenceNumber"
 
@@ -46,14 +54,16 @@ class AuthorisationReferenceNumberControllerSpec extends SpecBase with AppWithDe
   private val mode                                       = NormalMode
   private val validAnswer                                = "testString"
 
-  private lazy val authorisationReferenceNumberRoute = routes.AuthorisationReferenceNumberController.onPageLoad(lrn, mode, authorisationIndex).url
+  private lazy val authorisationReferenceNumberRoute =
+    routes.AuthorisationReferenceNumberController.onPageLoad(lrn, mode, authorisationIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
       .overrides(bind(classOf[AuthorisationNavigatorProvider]).toInstance(fakeAuthorisationNavigatorProvider))
 
-  private val authorisationTypePageGen = Gen.oneOf(AuthorisationTypePage(authorisationIndex), InferredAuthorisationTypePage(authorisationIndex))
+  private val authorisationTypePageGen =
+    Gen.oneOf(AuthorisationTypePage(authorisationIndex), InferredAuthorisationTypePage(authorisationIndex))
 
   private val baseAnswers = {
     val declarationType = arbitrary[String](arbitraryNonTIRDeclarationType).sample.value
@@ -62,91 +72,84 @@ class AuthorisationReferenceNumberControllerSpec extends SpecBase with AppWithDe
 
   "AuthorisationReferenceNumber Controller" - {
 
-    "must return OK and the correct view for a GET" in {
-      forAll(arbitrary[AuthorisationType], authorisationTypePageGen) {
-        (authorisationType, page) =>
-          val userAnswers = baseAnswers
-            .setValue(page, authorisationType)
-          setExistingUserAnswers(userAnswers)
+    "must return OK and the correct view for a GET" in
+      forAll(arbitrary[AuthorisationType], authorisationTypePageGen) { (authorisationType, page) =>
+        val userAnswers = baseAnswers
+          .setValue(page, authorisationType)
+        setExistingUserAnswers(userAnswers)
 
-          val request = FakeRequest(GET, authorisationReferenceNumberRoute)
+        val request = FakeRequest(GET, authorisationReferenceNumberRoute)
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          val view = injector.instanceOf[AuthorisationReferenceNumberView]
+        val view = injector.instanceOf[AuthorisationReferenceNumberView]
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
 
-          contentAsString(result) mustEqual
-            view(form(authorisationType), lrn, authorisationType, mode, index)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form(authorisationType), lrn, authorisationType, mode, index)(request, messages).toString
       }
-    }
 
-    "must populate the view correctly on a GET when the question has previously been answered" in {
-      forAll(arbitrary[AuthorisationType], authorisationTypePageGen) {
-        (authorisationType, page) =>
-          val userAnswers = baseAnswers
-            .setValue(page, authorisationType)
-            .setValue(AuthorisationReferenceNumberPage(authorisationIndex), validAnswer)
-          setExistingUserAnswers(userAnswers)
+    "must populate the view correctly on a GET when the question has previously been answered" in
+      forAll(arbitrary[AuthorisationType], authorisationTypePageGen) { (authorisationType, page) =>
+        val userAnswers = baseAnswers
+          .setValue(page, authorisationType)
+          .setValue(AuthorisationReferenceNumberPage(authorisationIndex), validAnswer)
+        setExistingUserAnswers(userAnswers)
 
-          val request = FakeRequest(GET, authorisationReferenceNumberRoute)
+        val request = FakeRequest(GET, authorisationReferenceNumberRoute)
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          val filledForm = form(authorisationType).bind(Map("value" -> validAnswer))
+        val filledForm = form(authorisationType).bind(Map("value" -> validAnswer))
 
-          val view = injector.instanceOf[AuthorisationReferenceNumberView]
+        val view = injector.instanceOf[AuthorisationReferenceNumberView]
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
 
-          contentAsString(result) mustEqual
-            view(filledForm, lrn, authorisationType, mode, index)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(filledForm, lrn, authorisationType, mode, index)(request, messages).toString
       }
-    }
 
-    "must redirect to the next page when valid data is submitted" in {
-      forAll(arbitrary[AuthorisationType], authorisationTypePageGen) {
-        (authorisationType, page) =>
-          val userAnswers = baseAnswers
-            .setValue(page, authorisationType)
-          setExistingUserAnswers(userAnswers)
+    "must redirect to the next page when valid data is submitted" in
+      forAll(arbitrary[AuthorisationType], authorisationTypePageGen) { (authorisationType, page) =>
+        val userAnswers = baseAnswers
+          .setValue(page, authorisationType)
+        setExistingUserAnswers(userAnswers)
 
-          when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
+        when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
-          val request = FakeRequest(POST, authorisationReferenceNumberRoute)
-            .withFormUrlEncodedBody(("value", validAnswer))
+        val request = FakeRequest(POST, authorisationReferenceNumberRoute)
+          .withFormUrlEncodedBody(("value", validAnswer))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
+        status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual onwardRoute.url
+        redirectLocation(result).value mustEqual onwardRoute.url
       }
-    }
 
-    "must return a Bad Request and errors when invalid data is submitted" in {
-      forAll(arbitrary[AuthorisationType], authorisationTypePageGen) {
-        (authorisationType, page) =>
-          val userAnswers = baseAnswers
-            .setValue(page, authorisationType)
-          setExistingUserAnswers(userAnswers)
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(arbitrary[AuthorisationType], authorisationTypePageGen) { (authorisationType, page) =>
+        val userAnswers = baseAnswers
+          .setValue(page, authorisationType)
+        setExistingUserAnswers(userAnswers)
 
-          val invalidAnswer = ""
+        val invalidAnswer = ""
 
-          val request    = FakeRequest(POST, authorisationReferenceNumberRoute).withFormUrlEncodedBody(("value", invalidAnswer))
-          val filledForm = form(authorisationType).bind(Map("value" -> invalidAnswer))
+        val request =
+          FakeRequest(POST, authorisationReferenceNumberRoute).withFormUrlEncodedBody(("value", invalidAnswer))
+        val filledForm = form(authorisationType).bind(Map("value" -> invalidAnswer))
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual BAD_REQUEST
+        status(result) mustEqual BAD_REQUEST
 
-          val view = injector.instanceOf[AuthorisationReferenceNumberView]
+        val view = injector.instanceOf[AuthorisationReferenceNumberView]
 
-          contentAsString(result) mustEqual
-            view(filledForm, lrn, authorisationType, mode, authorisationIndex)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(filledForm, lrn, authorisationType, mode, authorisationIndex)(request, messages).toString
       }
-    }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
 
@@ -175,4 +178,5 @@ class AuthorisationReferenceNumberControllerSpec extends SpecBase with AppWithDe
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

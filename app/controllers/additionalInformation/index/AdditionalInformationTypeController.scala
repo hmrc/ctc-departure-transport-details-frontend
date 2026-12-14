@@ -33,49 +33,53 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalInformationTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: AdditionalInformationNavigatorProvider,
-  actions: Actions,
-  formProvider: AdditionalInformationTypeFormProvider,
-  service: AdditionalInformationService,
-  val controllerComponents: MessagesControllerComponents,
-  view: AdditionalInformationTypeView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: AdditionalInformationNavigatorProvider,
+    actions: Actions,
+    formProvider: AdditionalInformationTypeFormProvider,
+    service: AdditionalInformationService,
+    val controllerComponents: MessagesControllerComponents,
+    view: AdditionalInformationTypeView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(additionalInformationIndex: Index, lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getAdditionalInformationCodes(request.userAnswers).map {
-        additionalInformationList =>
-          val form = formProvider("additionalInformation.index.additionalInformationType", additionalInformationList)
-          val preparedForm = request.userAnswers.get(AdditionalInformationTypePage(additionalInformationIndex)) match {
-            case None        => form
-            case Some(value) => form.fill(value)
-          }
-          Ok(view(preparedForm, lrn, additionalInformationList.values, mode, additionalInformationIndex))
+  def onPageLoad(additionalInformationIndex: Index, lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getAdditionalInformationCodes(request.userAnswers).map { additionalInformationList =>
+        val form = formProvider("additionalInformation.index.additionalInformationType", additionalInformationList)
+        val preparedForm = request.userAnswers.get(AdditionalInformationTypePage(additionalInformationIndex)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
+        }
+        Ok(view(preparedForm, lrn, additionalInformationList.values, mode, additionalInformationIndex))
       }
-  }
+    }
 
-  def onSubmit(additionalInformationIndex: Index, lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getAdditionalInformationCodes(request.userAnswers).flatMap {
-        additionalInformationList =>
-          val form = formProvider("additionalInformation.index.additionalInformationType", additionalInformationList)
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, additionalInformationList.values, mode, additionalInformationIndex))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, additionalInformationIndex)
-                AdditionalInformationTypePage(additionalInformationIndex)
-                  .writeToUserAnswers(value)
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateWith(navigator)
-              }
-            )
+  def onSubmit(additionalInformationIndex: Index, lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getAdditionalInformationCodes(request.userAnswers).flatMap { additionalInformationList =>
+        val form = formProvider("additionalInformation.index.additionalInformationType", additionalInformationList)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(
+                  view(formWithErrors, lrn, additionalInformationList.values, mode, additionalInformationIndex)
+                )
+              ),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, additionalInformationIndex)
+              AdditionalInformationTypePage(additionalInformationIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

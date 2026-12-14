@@ -29,4 +29,5 @@ class AddVehicleIdentificationNumberYesNoPageSpec extends PageBehaviours {
     beRemovable[Boolean](AddVehicleIdentificationNumberYesNoPage(activeIndex))
 
   }
+
 }

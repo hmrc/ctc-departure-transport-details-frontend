@@ -35,17 +35,17 @@ class EquipmentAnswersViewSpec extends CheckYourAnswersViewBehaviours {
   override def viewWithSections(sections: Seq[Section]): HtmlFormat.Appendable =
     injector.instanceOf[EquipmentAnswersView].apply(lrn, mode, index, sections)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Transport equipment")
+  behave.like(pageWithSectionCaption("Transport details - Transport equipment"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCheckYourAnswers()
+  behave.like(pageWithCheckYourAnswers())
 
-  behave like pageWithFormAction(routes.EquipmentAnswersController.onSubmit(lrn, mode, index).url)
+  behave.like(pageWithFormAction(routes.EquipmentAnswersController.onSubmit(lrn, mode, index).url))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

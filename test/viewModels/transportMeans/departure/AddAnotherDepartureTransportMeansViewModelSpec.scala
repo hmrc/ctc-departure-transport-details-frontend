@@ -26,41 +26,41 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.transportMeans.InlandModePage
 import viewModels.transportMeans.departure.AddAnotherDepartureTransportMeansViewModel.AddAnotherDepartureTransportMeansViewModelProvider
 
-class AddAnotherDepartureTransportMeansViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherDepartureTransportMeansViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
     "when there is one departure transport means" - {
-      "when inland mode is ROAD" in {
-        forAll(arbitrary[Mode]) {
-          mode =>
-            val answers     = emptyUserAnswers.setValue(InlandModePage, InlandMode("3", "Road"))
-            val userAnswers = arbitraryTransportMeansDepartureAnswers(answers, departureIndex).sample.value
+      "when inland mode is ROAD" in
+        forAll(arbitrary[Mode]) { mode =>
+          val answers     = emptyUserAnswers.setValue(InlandModePage, InlandMode("3", "Road"))
+          val userAnswers = arbitraryTransportMeansDepartureAnswers(answers, departureIndex).sample.value
 
-            val result = new AddAnotherDepartureTransportMeansViewModelProvider()(frontendAppConfig)(userAnswers, mode)
-            result.listItems.length mustEqual 1
-            result.title mustEqual "You have added 1 departure means of transport"
-            result.heading mustEqual "You have added 1 departure means of transport"
-            result.legend mustEqual "Do you want to add another departure means of transport?"
-            result.maxLimitLabel mustEqual "You can only add up to 3 departure means of transport when using road as your mode. To add another, you need to remove one first."
+          val result = new AddAnotherDepartureTransportMeansViewModelProvider()(frontendAppConfig)(userAnswers, mode)
+          result.listItems.length mustEqual 1
+          result.title mustEqual "You have added 1 departure means of transport"
+          result.heading mustEqual "You have added 1 departure means of transport"
+          result.legend mustEqual "Do you want to add another departure means of transport?"
+          result.maxLimitLabel mustEqual "You can only add up to 3 departure means of transport when using road as your mode. To add another, you need to remove one first."
         }
-      }
 
-      "when inland mode is not ROAD" in {
-        forAll(arbitrary[Mode]) {
-          mode =>
-            val inlandMode  = arbitrary[InlandMode](arbitraryNonRoadInlandMode).sample.value
-            val answers     = emptyUserAnswers.setValue(InlandModePage, inlandMode)
-            val userAnswers = arbitraryTransportMeansDepartureAnswers(answers, departureIndex).sample.value
+      "when inland mode is not ROAD" in
+        forAll(arbitrary[Mode]) { mode =>
+          val inlandMode  = arbitrary[InlandMode](arbitraryNonRoadInlandMode).sample.value
+          val answers     = emptyUserAnswers.setValue(InlandModePage, inlandMode)
+          val userAnswers = arbitraryTransportMeansDepartureAnswers(answers, departureIndex).sample.value
 
-            val result = new AddAnotherDepartureTransportMeansViewModelProvider()(frontendAppConfig)(userAnswers, mode)
-            result.listItems.length mustEqual 1
-            result.title mustEqual "You have added 1 departure means of transport"
-            result.heading mustEqual "You have added 1 departure means of transport"
-            result.legend mustEqual "Do you want to add another departure means of transport?"
-            result.maxLimitLabel mustEqual "You cannot add any more departure means of transport. To add another, you need to remove one first."
+          val result = new AddAnotherDepartureTransportMeansViewModelProvider()(frontendAppConfig)(userAnswers, mode)
+          result.listItems.length mustEqual 1
+          result.title mustEqual "You have added 1 departure means of transport"
+          result.heading mustEqual "You have added 1 departure means of transport"
+          result.legend mustEqual "Do you want to add another departure means of transport?"
+          result.maxLimitLabel mustEqual "You cannot add any more departure means of transport. To add another, you need to remove one first."
         }
-      }
 
     }
 
@@ -71,9 +71,8 @@ class AddAnotherDepartureTransportMeansViewModelSpec extends SpecBase with AppWi
 
       forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxDepartureTransportMeans)) {
         (mode, departureTransportMeans) =>
-          val userAnswers = (0 until departureTransportMeans).foldLeft(answers) {
-            (acc, i) =>
-              arbitraryTransportMeansDepartureAnswers(acc, Index(i)).sample.value
+          val userAnswers = (0 until departureTransportMeans).foldLeft(answers) { (acc, i) =>
+            arbitraryTransportMeansDepartureAnswers(acc, Index(i)).sample.value
           }
 
           val result = new AddAnotherDepartureTransportMeansViewModelProvider()(frontendAppConfig)(userAnswers, mode)
@@ -85,4 +84,5 @@ class AddAnotherDepartureTransportMeansViewModelSpec extends SpecBase with AppWi
       }
     }
   }
+
 }

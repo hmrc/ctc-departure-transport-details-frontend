@@ -36,15 +36,15 @@ class RemoveAuthorisationYesNoViewSpec extends YesNoViewBehaviours with Generato
 
   override val prefix: String = "authorisations.index.removeAuthorisationYesNo"
 
-  behave like pageWithTitle(authorisationType)
+  behave.like(pageWithTitle(authorisationType))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Authorisations")
+  behave.like(pageWithSectionCaption("Transport details - Authorisations"))
 
-  behave like pageWithHeading(authorisationType)
+  behave.like(pageWithHeading(authorisationType))
 
-  behave like pageWithRadioItems(args = Seq(authorisationType))
+  behave.like(pageWithRadioItems(args = Seq(authorisationType)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

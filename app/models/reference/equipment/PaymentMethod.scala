@@ -19,7 +19,7 @@ package models.reference.equipment
 import cats.Order
 import models.{DynamicEnumerableType, Radioable}
 import org.apache.commons.text.StringEscapeUtils
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 import models.reference.RichComparison
 import play.api.libs.functional.syntax.toFunctionalBuilderOps
 
@@ -36,10 +36,7 @@ case class PaymentMethod(method: String, description: String) extends Radioable[
 object PaymentMethod extends DynamicEnumerableType[PaymentMethod] {
 
   val reads: Reads[PaymentMethod] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(PaymentMethod.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(PaymentMethod.apply)
 
   implicit val format: Format[PaymentMethod] = Json.format[PaymentMethod]
 

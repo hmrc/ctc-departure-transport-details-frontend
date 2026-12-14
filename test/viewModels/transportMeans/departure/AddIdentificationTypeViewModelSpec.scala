@@ -22,7 +22,11 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.transportMeans.AddInlandModeYesNoPage
 import viewModels.transportMeans.departure.AddIdentificationTypeViewModel.AddIdentificationTypeViewModelProvider
 
-class AddIdentificationTypeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AddIdentificationTypeViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "must create view model" - {
     "when addInlandModeYesNo is true" in {
@@ -52,4 +56,5 @@ class AddIdentificationTypeViewModelSpec extends SpecBase with AppWithDefaultMoc
     }
 
   }
+
 }

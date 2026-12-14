@@ -39,4 +39,5 @@ case class ConveyanceReferenceNumberYesNoPage(index: Index) extends QuestionPage
       case Some(false) => userAnswers.remove(ConveyanceReferenceNumberPage(index))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

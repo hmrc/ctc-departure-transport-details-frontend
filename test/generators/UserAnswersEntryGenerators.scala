@@ -37,8 +37,7 @@ trait UserAnswersEntryGenerators {
   self: Generators =>
 
   def generateAnswer: PartialFunction[Gettable[?], Gen[JsValue]] =
-    generateExternalAnswer orElse
-      generateTransportAnswer
+    generateExternalAnswer.orElse(generateTransportAnswer)
 
   private def generateExternalAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.external._
@@ -54,14 +53,14 @@ trait UserAnswersEntryGenerators {
   }
 
   private def generateTransportAnswer: PartialFunction[Gettable[?], Gen[JsValue]] =
-    generatePreRequisitesAnswer orElse
-      generateTransportMeansAnswer orElse
-      generateSupplyChainActorsAnswers orElse
-      generateAuthorisationsAndLimitAnswers orElse
-      generateCarrierDetailsAnswers orElse
-      generateEquipmentsAndChargesAnswers orElse
-      generateAdditionalReferencesAnswers orElse
-      generateAdditionalInformationAnswers
+    generatePreRequisitesAnswer
+      .orElse(generateTransportMeansAnswer)
+      .orElse(generateSupplyChainActorsAnswers)
+      .orElse(generateAuthorisationsAndLimitAnswers)
+      .orElse(generateCarrierDetailsAnswers)
+      .orElse(generateEquipmentsAndChargesAnswers)
+      .orElse(generateAdditionalReferencesAnswers)
+      .orElse(generateAdditionalInformationAnswers)
 
   private def generatePreRequisitesAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.preRequisites._
@@ -79,15 +78,14 @@ trait UserAnswersEntryGenerators {
 
   private def generateTransportMeansAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.transportMeans._
-    generateTransportMeansDepartureAnswer orElse
-      generateTransportMeansActiveAnswer orElse {
-        case AddInlandModeYesNoPage                 => arbitrary[Boolean].map(JsBoolean)
-        case InlandModePage                         => arbitrary[InlandMode].map(Json.toJson(_))
-        case AddDepartureTransportMeansYesNoPage    => arbitrary[Boolean].map(JsBoolean)
-        case AddBorderModeOfTransportYesNoPage      => arbitrary[Boolean].map(JsBoolean)
-        case BorderModeOfTransportPage              => arbitrary[BorderMode].map(Json.toJson(_))
-        case AddActiveBorderTransportMeansYesNoPage => arbitrary[Boolean].map(JsBoolean)
-      }
+    generateTransportMeansDepartureAnswer.orElse(generateTransportMeansActiveAnswer).orElse {
+      case AddInlandModeYesNoPage                 => arbitrary[Boolean].map(JsBoolean)
+      case InlandModePage                         => arbitrary[InlandMode].map(Json.toJson(_))
+      case AddDepartureTransportMeansYesNoPage    => arbitrary[Boolean].map(JsBoolean)
+      case AddBorderModeOfTransportYesNoPage      => arbitrary[Boolean].map(JsBoolean)
+      case BorderModeOfTransportPage              => arbitrary[BorderMode].map(Json.toJson(_))
+      case AddActiveBorderTransportMeansYesNoPage => arbitrary[Boolean].map(JsBoolean)
+    }
   }
 
   private def generateTransportMeansDepartureAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
@@ -118,12 +116,11 @@ trait UserAnswersEntryGenerators {
   private def generateSupplyChainActorsAnswers: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.supplyChainActors._
 
-    val pf: PartialFunction[Gettable[?], Gen[JsValue]] = {
-      case SupplyChainActorYesNoPage => arbitrary[Boolean].map(JsBoolean)
+    val pf: PartialFunction[Gettable[?], Gen[JsValue]] = { case SupplyChainActorYesNoPage =>
+      arbitrary[Boolean].map(JsBoolean)
     }
 
-    pf orElse
-      generateSupplyChainActorAnswers
+    pf.orElse(generateSupplyChainActorAnswers)
   }
 
   private def generateSupplyChainActorAnswers: PartialFunction[Gettable[?], Gen[JsValue]] = {
@@ -142,7 +139,7 @@ trait UserAnswersEntryGenerators {
       case AddAuthorisationsYesNoPage => arbitrary[Boolean].map(JsBoolean)
     }
 
-    pf orElse generateAuthorisationAnswers orElse generateLimitAnswers
+    pf.orElse(generateAuthorisationAnswers).orElse(generateLimitAnswers)
   }
 
   private def generateAuthorisationAnswers: PartialFunction[Gettable[?], Gen[JsValue]] = {
@@ -164,12 +161,11 @@ trait UserAnswersEntryGenerators {
   private def generateCarrierDetailsAnswers: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.carrierDetails._
 
-    val pf: PartialFunction[Gettable[?], Gen[JsValue]] = {
-      case CarrierDetailYesNoPage => arbitrary[Boolean].map(JsBoolean)
+    val pf: PartialFunction[Gettable[?], Gen[JsValue]] = { case CarrierDetailYesNoPage =>
+      arbitrary[Boolean].map(JsBoolean)
     }
 
-    pf orElse
-      generateCarrierDetailAnswers
+    pf.orElse(generateCarrierDetailAnswers)
   }
 
   private def generateCarrierDetailAnswers: PartialFunction[Gettable[?], Gen[JsValue]] = {
@@ -191,8 +187,7 @@ trait UserAnswersEntryGenerators {
       case PaymentMethodPage              => arbitrary[PaymentMethod].map(Json.toJson(_))
     }
 
-    pf orElse
-      generateEquipmentAnswers
+    pf.orElse(generateEquipmentAnswers)
   }
 
   private def generateEquipmentAnswers: PartialFunction[Gettable[?], Gen[JsValue]] = {
@@ -204,26 +199,22 @@ trait UserAnswersEntryGenerators {
       case AddSealYesNoPage(_)                          => arbitrary[Boolean].map(JsBoolean)
     }
 
-    pf orElse
-      generateSealAnswers
+    pf.orElse(generateSealAnswers)
   }
 
   private def generateSealAnswers: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.equipment.index.seals._
-    {
-      case IdentificationNumberPage(_, _) => Gen.alphaNumStr.map(JsString.apply)
-    }
+    { case IdentificationNumberPage(_, _) => Gen.alphaNumStr.map(JsString.apply) }
   }
 
   private def generateAdditionalReferencesAnswers: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.additionalReference._
 
-    val pf: PartialFunction[Gettable[?], Gen[JsValue]] = {
-      case AddAdditionalReferenceYesNoPage => arbitrary[Boolean].map(JsBoolean)
+    val pf: PartialFunction[Gettable[?], Gen[JsValue]] = { case AddAdditionalReferenceYesNoPage =>
+      arbitrary[Boolean].map(JsBoolean)
     }
 
-    pf orElse
-      generateAdditionalReferenceAnswers
+    pf.orElse(generateAdditionalReferenceAnswers)
   }
 
   private def generateAdditionalReferenceAnswers: PartialFunction[Gettable[?], Gen[JsValue]] = {
@@ -243,8 +234,7 @@ trait UserAnswersEntryGenerators {
       case AddCommentsYesNoPage(_)           => arbitrary[Boolean].map(JsBoolean)
     }
 
-    pf orElse
-      generateAdditionalInformationListAnswers
+    pf.orElse(generateAdditionalInformationListAnswers)
   }
 
   private def generateAdditionalInformationListAnswers: PartialFunction[Gettable[?], Gen[JsValue]] = {
@@ -254,4 +244,5 @@ trait UserAnswersEntryGenerators {
       case AdditionalInformationTextPage(_) => Gen.alphaNumStr.map(JsString.apply)
     }
   }
+
 }

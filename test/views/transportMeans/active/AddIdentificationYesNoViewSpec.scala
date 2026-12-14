@@ -29,17 +29,17 @@ class AddIdentificationYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "transportMeans.active.addIdentificationYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Border means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Border means of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("Adding the type of identification is optional.")
+  behave.like(pageWithHint("Adding the type of identification is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

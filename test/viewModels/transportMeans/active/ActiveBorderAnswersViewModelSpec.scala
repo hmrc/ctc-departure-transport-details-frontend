@@ -30,51 +30,57 @@ import pages.transportMeans.BorderModeOfTransportPage
 import pages.transportMeans.active.*
 import viewModels.transportMeans.active.ActiveBorderAnswersViewModel.ActiveBorderAnswersViewModelProvider
 
-class ActiveBorderAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class ActiveBorderAnswersViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   val mode: Mode                   = arbitrary[Mode].sample.value
   val identificationNumber: String = Gen.alphaNumStr.sample.value
   val conveyanceNumber: String     = Gen.alphaNumStr.sample.value
 
-  "must return 1 section" in {
+  "must return 1 section" in
     forAll(arbitraryTransportMeansActiveAnswers(emptyUserAnswers, activeIndex), arbitrary[Mode]) {
       (userAnswers, mode) =>
         val sections = new ActiveBorderAnswersViewModelProvider().apply(userAnswers, mode, activeIndex).sections
         sections.size mustEqual 1
     }
-  }
 
   "when add vehicle nationality is true" - {
     "and security type is either 1,2,3 and mode of transport is air" - {
-      "must return 8 rows" in {
-        forAll(arbitrary[String](arbitrarySomeSecurityDetailsType), arbitrary[Identification], arbitrary[CustomsOffice], arbitrary[Nationality]) {
-          (securityType, identification, office, nationality) =>
-            val answers = emptyUserAnswers
-              .setValue(SecurityDetailsTypePage, securityType)
-              .setValue(BorderModeOfTransportPage, BorderMode("4", "Air"))
-              .setValue(IdentificationPage(activeIndex), identification)
-              .setValue(IdentificationNumberPage(activeIndex), identificationNumber)
-              .setValue(AddNationalityYesNoPage(activeIndex), true)
-              .setValue(NationalityPage(activeIndex), nationality)
-              .setValue(CustomsOfficeActiveBorderPage(activeIndex), office)
-              .setValue(ConveyanceReferenceNumberPage(activeIndex), conveyanceNumber)
-              .setValue(AddIdentificationYesNoPage(activeIndex), true)
-              .setValue(AddVehicleIdentificationNumberYesNoPage(activeIndex), true)
+      "must return 8 rows" in
+        forAll(
+          arbitrary[String](arbitrarySomeSecurityDetailsType),
+          arbitrary[Identification],
+          arbitrary[CustomsOffice],
+          arbitrary[Nationality]
+        ) { (securityType, identification, office, nationality) =>
+          val answers = emptyUserAnswers
+            .setValue(SecurityDetailsTypePage, securityType)
+            .setValue(BorderModeOfTransportPage, BorderMode("4", "Air"))
+            .setValue(IdentificationPage(activeIndex), identification)
+            .setValue(IdentificationNumberPage(activeIndex), identificationNumber)
+            .setValue(AddNationalityYesNoPage(activeIndex), true)
+            .setValue(NationalityPage(activeIndex), nationality)
+            .setValue(CustomsOfficeActiveBorderPage(activeIndex), office)
+            .setValue(ConveyanceReferenceNumberPage(activeIndex), conveyanceNumber)
+            .setValue(AddIdentificationYesNoPage(activeIndex), true)
+            .setValue(AddVehicleIdentificationNumberYesNoPage(activeIndex), true)
 
-            val viewModelProvider   = new ActiveBorderAnswersViewModelProvider()
-            val sections            = viewModelProvider.apply(answers, mode, activeIndex).sections
-            val activeBorderSection = sections.head
+          val viewModelProvider   = new ActiveBorderAnswersViewModelProvider()
+          val sections            = viewModelProvider.apply(answers, mode, activeIndex).sections
+          val activeBorderSection = sections.head
 
-            activeBorderSection.sectionTitle mustNot be(defined)
-            activeBorderSection.rows.size mustEqual 8
-            activeBorderSection.addAnotherLink must not be defined
+          activeBorderSection.sectionTitle mustNot be(defined)
+          activeBorderSection.rows.size mustEqual 8
+          activeBorderSection.addAnotherLink must not be defined
 
         }
-      }
     }
 
     "and security type is 0 and mode of transport is sea" - {
-      "must return 9 rows" in {
+      "must return 9 rows" in
         forAll(arbitrary[Identification], arbitrary[CustomsOffice], arbitrary[Nationality]) {
           (identification, office, nationality) =>
             val answers = emptyUserAnswers
@@ -100,65 +106,61 @@ class ActiveBorderAnswersViewModelSpec extends SpecBase with AppWithDefaultMockF
 
         }
 
-      }
     }
   }
 
   "when add vehicle nationality is false" - {
     "and security type is either 1,2,3 and mode of transport is air" - {
-      "must return 8 rows" in {
-        forAll(arbitrary[Identification], arbitrary[CustomsOffice]) {
-          (identification, office) =>
-            val answers = emptyUserAnswers
-              .setValue(SecurityDetailsTypePage, NoSecurityDetails)
-              .setValue(BorderModeOfTransportPage, BorderMode("1", "Maritime"))
-              .setValue(IdentificationPage(activeIndex), identification)
-              .setValue(IdentificationNumberPage(activeIndex), identificationNumber)
-              .setValue(AddNationalityYesNoPage(activeIndex), false)
-              .setValue(CustomsOfficeActiveBorderPage(activeIndex), office)
-              .setValue(ConveyanceReferenceNumberYesNoPage(activeIndex), true)
-              .setValue(ConveyanceReferenceNumberPage(activeIndex), conveyanceNumber)
-              .setValue(AddIdentificationYesNoPage(activeIndex), true)
-              .setValue(AddVehicleIdentificationNumberYesNoPage(activeIndex), true)
+      "must return 8 rows" in
+        forAll(arbitrary[Identification], arbitrary[CustomsOffice]) { (identification, office) =>
+          val answers = emptyUserAnswers
+            .setValue(SecurityDetailsTypePage, NoSecurityDetails)
+            .setValue(BorderModeOfTransportPage, BorderMode("1", "Maritime"))
+            .setValue(IdentificationPage(activeIndex), identification)
+            .setValue(IdentificationNumberPage(activeIndex), identificationNumber)
+            .setValue(AddNationalityYesNoPage(activeIndex), false)
+            .setValue(CustomsOfficeActiveBorderPage(activeIndex), office)
+            .setValue(ConveyanceReferenceNumberYesNoPage(activeIndex), true)
+            .setValue(ConveyanceReferenceNumberPage(activeIndex), conveyanceNumber)
+            .setValue(AddIdentificationYesNoPage(activeIndex), true)
+            .setValue(AddVehicleIdentificationNumberYesNoPage(activeIndex), true)
 
-            val viewModelProvider   = injector.instanceOf[ActiveBorderAnswersViewModelProvider]
-            val sections            = viewModelProvider.apply(answers, mode, activeIndex).sections
-            val activeBorderSection = sections.head
+          val viewModelProvider   = injector.instanceOf[ActiveBorderAnswersViewModelProvider]
+          val sections            = viewModelProvider.apply(answers, mode, activeIndex).sections
+          val activeBorderSection = sections.head
 
-            activeBorderSection.sectionTitle mustNot be(defined)
-            activeBorderSection.rows.size mustEqual 8
-            activeBorderSection.addAnotherLink must not be defined
+          activeBorderSection.sectionTitle mustNot be(defined)
+          activeBorderSection.rows.size mustEqual 8
+          activeBorderSection.addAnotherLink must not be defined
 
         }
-      }
 
     }
 
     "and security type is either 0 and mode of transport is maritime" - {
-      "must return 8 rows" in {
-        forAll(arbitrary[Identification], arbitrary[CustomsOffice]) {
-          (identification, office) =>
-            val answers = emptyUserAnswers
-              .setValue(SecurityDetailsTypePage, NoSecurityDetails)
-              .setValue(BorderModeOfTransportPage, BorderMode("1", "Maritime"))
-              .setValue(IdentificationPage(activeIndex), identification)
-              .setValue(IdentificationNumberPage(activeIndex), identificationNumber)
-              .setValue(AddNationalityYesNoPage(activeIndex), false)
-              .setValue(CustomsOfficeActiveBorderPage(activeIndex), office)
-              .setValue(ConveyanceReferenceNumberYesNoPage(activeIndex), true)
-              .setValue(ConveyanceReferenceNumberPage(activeIndex), conveyanceNumber)
-              .setValue(AddIdentificationYesNoPage(activeIndex), true)
-              .setValue(AddVehicleIdentificationNumberYesNoPage(activeIndex), true)
+      "must return 8 rows" in
+        forAll(arbitrary[Identification], arbitrary[CustomsOffice]) { (identification, office) =>
+          val answers = emptyUserAnswers
+            .setValue(SecurityDetailsTypePage, NoSecurityDetails)
+            .setValue(BorderModeOfTransportPage, BorderMode("1", "Maritime"))
+            .setValue(IdentificationPage(activeIndex), identification)
+            .setValue(IdentificationNumberPage(activeIndex), identificationNumber)
+            .setValue(AddNationalityYesNoPage(activeIndex), false)
+            .setValue(CustomsOfficeActiveBorderPage(activeIndex), office)
+            .setValue(ConveyanceReferenceNumberYesNoPage(activeIndex), true)
+            .setValue(ConveyanceReferenceNumberPage(activeIndex), conveyanceNumber)
+            .setValue(AddIdentificationYesNoPage(activeIndex), true)
+            .setValue(AddVehicleIdentificationNumberYesNoPage(activeIndex), true)
 
-            val viewModelProvider   = injector.instanceOf[ActiveBorderAnswersViewModelProvider]
-            val sections            = viewModelProvider.apply(answers, mode, activeIndex).sections
-            val activeBorderSection = sections.head
+          val viewModelProvider   = injector.instanceOf[ActiveBorderAnswersViewModelProvider]
+          val sections            = viewModelProvider.apply(answers, mode, activeIndex).sections
+          val activeBorderSection = sections.head
 
-            activeBorderSection.sectionTitle mustNot be(defined)
-            activeBorderSection.rows.size mustEqual 8
-            activeBorderSection.addAnotherLink must not be defined
+          activeBorderSection.sectionTitle mustNot be(defined)
+          activeBorderSection.rows.size mustEqual 8
+          activeBorderSection.addAnotherLink must not be defined
         }
-      }
     }
   }
+
 }

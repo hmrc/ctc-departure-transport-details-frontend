@@ -23,9 +23,8 @@ import play.api.libs.json.Reads
 
 case class TransportEquipment(index: Index, containerId: Option[String]) {
 
-  def forRemoveDisplay(implicit messages: Messages): Option[String] = containerId.map {
-    id => messages("transportEquipment.containerId", id)
-  }
+  def forRemoveDisplay(implicit messages: Messages): Option[String] =
+    containerId.map(id => messages("transportEquipment.containerId", id))
 
 }
 
@@ -33,10 +32,10 @@ object TransportEquipment {
 
   def apply(userAnswers: UserAnswers, transportEquipmentIndex: Index): Option[TransportEquipment] = {
     implicit val reads: Reads[TransportEquipment] =
-      ContainerIdentificationNumberPage(transportEquipmentIndex).path.readNullable[String].map {
-        containerId =>
-          TransportEquipment(transportEquipmentIndex, containerId)
+      ContainerIdentificationNumberPage(transportEquipmentIndex).path.readNullable[String].map { containerId =>
+        TransportEquipment(transportEquipmentIndex, containerId)
       }
     userAnswers.data.asOpt[TransportEquipment]
   }
+
 }

@@ -37,15 +37,21 @@ import viewModels.additionalReference.AddAnotherAdditionalReferenceViewModel
 import viewModels.additionalReference.AddAnotherAdditionalReferenceViewModel.AddAnotherAdditionalReferenceViewModelProvider
 import views.html.additionalReference.AddAnotherAdditionalReferenceView
 
-class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with MockitoSugar {
+class AddAnotherAdditionalReferenceControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with MockitoSugar {
 
   private val formProvider = new AddAnotherFormProvider()
 
   private def form(viewModel: AddAnotherAdditionalReferenceViewModel): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore(frontendAppConfig))
 
-  private val mode                                    = NormalMode
-  private lazy val addAnotherAdditionalReferenceRoute = routes.AddAnotherAdditionalReferenceController.onPageLoad(lrn, mode).url
+  private val mode = NormalMode
+
+  private lazy val addAnotherAdditionalReferenceRoute =
+    routes.AddAnotherAdditionalReferenceController.onPageLoad(lrn, mode).url
 
   private val mockViewModelProvider = mock[AddAnotherAdditionalReferenceViewModelProvider]
 
@@ -60,8 +66,8 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalReferences - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalReferences - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxAdditionalReferences)(listItem)
 
   private val viewModel = arbitrary[AddAnotherAdditionalReferenceViewModel].sample.value
@@ -185,7 +191,9 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.additionalReference.index.routes.AdditionalReferenceTypeController.onPageLoad(lrn, mode, Index(listItems.length)).url
+            controllers.additionalReference.index.routes.AdditionalReferenceTypeController
+              .onPageLoad(lrn, mode, Index(listItems.length))
+              .url
         }
       }
 
@@ -276,4 +284,5 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

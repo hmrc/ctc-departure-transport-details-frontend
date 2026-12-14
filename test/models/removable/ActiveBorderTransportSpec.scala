@@ -28,41 +28,35 @@ class ActiveBorderTransportSpec extends SpecBase with ScalaCheckPropertyChecks w
   "apply" - {
 
     "must return an border transport means" - {
-      "when type and number defined" in {
-        forAll(arbitrary[Identification], nonEmptyString) {
-          (identification, identificationNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(IdentificationPage(index), identification)
-              .setValue(IdentificationNumberPage(index), identificationNumber)
+      "when type and number defined" in
+        forAll(arbitrary[Identification], nonEmptyString) { (identification, identificationNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(IdentificationPage(index), identification)
+            .setValue(IdentificationNumberPage(index), identificationNumber)
 
-            val result = ActiveBorderTransport(userAnswers, index)
-            result.value mustEqual ActiveBorderTransport(identification, Some(identificationNumber))
+          val result = ActiveBorderTransport(userAnswers, index)
+          result.value mustEqual ActiveBorderTransport(identification, Some(identificationNumber))
         }
-      }
 
-      "when only type defined" in {
-        forAll(arbitrary[Identification]) {
-          identification =>
-            val userAnswers = emptyUserAnswers
-              .setValue(IdentificationPage(index), identification)
+      "when only type defined" in
+        forAll(arbitrary[Identification]) { identification =>
+          val userAnswers = emptyUserAnswers
+            .setValue(IdentificationPage(index), identification)
 
-            val result = ActiveBorderTransport(userAnswers, index)
-            result.value mustEqual ActiveBorderTransport(identification, None)
+          val result = ActiveBorderTransport(userAnswers, index)
+          result.value mustEqual ActiveBorderTransport(identification, None)
         }
-      }
     }
 
     "must not return an additional reference" - {
-      "when only number defined" in {
-        forAll(nonEmptyString) {
-          identificationNumber =>
-            val userAnswers = emptyUserAnswers
-              .setValue(IdentificationNumberPage(index), identificationNumber)
+      "when only number defined" in
+        forAll(nonEmptyString) { identificationNumber =>
+          val userAnswers = emptyUserAnswers
+            .setValue(IdentificationNumberPage(index), identificationNumber)
 
-            val result = ActiveBorderTransport(userAnswers, index)
-            result must not be defined
+          val result = ActiveBorderTransport(userAnswers, index)
+          result must not be defined
         }
-      }
 
       "when neither type nor number defined" in {
         val result = ActiveBorderTransport(emptyUserAnswers, index)
@@ -73,23 +67,20 @@ class ActiveBorderTransportSpec extends SpecBase with ScalaCheckPropertyChecks w
 
   "forRemoveDisplay" - {
     "must cast additional reference to string" - {
-      "when only type defined" in {
-        forAll(arbitrary[Identification]) {
-          identification =>
-            val activeBorderTransport = ActiveBorderTransport(identification, None)
-            val result                = activeBorderTransport.forRemoveDisplay
-            result mustEqual s"${identification.description}"
+      "when only type defined" in
+        forAll(arbitrary[Identification]) { identification =>
+          val activeBorderTransport = ActiveBorderTransport(identification, None)
+          val result                = activeBorderTransport.forRemoveDisplay
+          result mustEqual s"${identification.description}"
         }
-      }
 
-      "when type and number defined" in {
-        forAll(arbitrary[Identification], nonEmptyString) {
-          (identification, identificationNumber) =>
-            val additionalReference = ActiveBorderTransport(identification, Some(identificationNumber))
-            val result              = additionalReference.forRemoveDisplay
-            result mustEqual s"${identification.description} - $identificationNumber"
+      "when type and number defined" in
+        forAll(arbitrary[Identification], nonEmptyString) { (identification, identificationNumber) =>
+          val additionalReference = ActiveBorderTransport(identification, Some(identificationNumber))
+          val result              = additionalReference.forRemoveDisplay
+          result mustEqual s"${identification.description} - $identificationNumber"
         }
-      }
     }
   }
+
 }

@@ -29,19 +29,21 @@ class ConveyanceReferenceNumberYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "transportMeans.active.conveyanceReferenceNumberYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Border means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Border means of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is a unique reference provided by the carrier to identify the means of transport.")
+  behave.like(
+    pageWithContent("p", "This is a unique reference provided by the carrier to identify the means of transport.")
+  )
 
-  behave like pageWithHint("Adding a conveyance reference number is optional.")
+  behave.like(pageWithHint("Adding a conveyance reference number is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

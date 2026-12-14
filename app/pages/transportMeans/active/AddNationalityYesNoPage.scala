@@ -39,4 +39,5 @@ case class AddNationalityYesNoPage(index: Index) extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(NationalityPage(index))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }
