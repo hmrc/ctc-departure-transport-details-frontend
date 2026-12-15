@@ -33,13 +33,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalInformationTextController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: AdditionalInformationNavigatorProvider,
-  formProvider: AdditionalInformationFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: AdditionalInformationTextView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: AdditionalInformationNavigatorProvider,
+    formProvider: AdditionalInformationFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: AdditionalInformationTextView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -47,17 +47,17 @@ class AdditionalInformationTextController @Inject() (
   private val form: Form[String] =
     formProvider("additionalInformation.index.additionalInformationText")
 
-  def onPageLoad(lrn: LocalReferenceNumber, additionalInformationIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, additionalInformationIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val preparedForm = request.userAnswers.get(AdditionalInformationTextPage(additionalInformationIndex)) match {
         case None        => form
         case Some(value) => form.fill(value)
       }
       Ok(view(preparedForm, lrn, mode, additionalInformationIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, additionalInformationIndex: Index, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, additionalInformationIndex: Index, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
@@ -71,5 +71,6 @@ class AdditionalInformationTextController @Inject() (
               .navigateWith(navigator)
           }
         )
-  }
+    }
+
 }

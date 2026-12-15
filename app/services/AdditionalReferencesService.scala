@@ -24,11 +24,14 @@ import uk.gov.hmrc.http.HeaderCarrier
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class AdditionalReferencesService @Inject() (referenceDataConnector: ReferenceDataConnector)(implicit ec: ExecutionContext) {
+class AdditionalReferencesService @Inject() (referenceDataConnector: ReferenceDataConnector)(
+    implicit ec: ExecutionContext
+) {
 
   def getAdditionalReferences()(implicit hc: HeaderCarrier): Future[SelectableList[AdditionalReferenceType]] =
     referenceDataConnector
       .getAdditionalReferences()
       .map(_.resolve())
       .map(SelectableList(_))
+
 }

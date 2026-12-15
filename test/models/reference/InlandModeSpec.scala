@@ -25,57 +25,48 @@ class InlandModeSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   "InlandMode" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val inlandMode = InlandMode(code, description)
-          Json.toJson(inlandMode) mustEqual Json.parse(s"""
-                                                            |{
-                                                            |  "code": "$code",
-                                                            |  "description": "$description"
-                                                            |}
-                                                            |""".stripMargin)
-      }
-    }
-
-    "must deserialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val inlandMode = InlandMode(code, description)
-          Json
-            .parse(s"""
-                       |{
-                       |  "key": "$code",
-                       |  "value": "$description"
-                       |}
-                       |""".stripMargin)
-            .as[InlandMode](InlandMode.reads) mustEqual inlandMode
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val inlandMode = InlandMode(code, description)
+        Json.toJson(inlandMode) mustEqual Json.parse(s"""
+                                                        |{
+                                                        |  "code": "$code",
+                                                        |  "description": "$description"
+                                                        |}
+                                                        |""".stripMargin)
       }
 
-    }
-
-    "must read from mongo" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val inlandMode = InlandMode(code, description)
-          Json
-            .parse(s"""
-                 |{
-                 |  "code": "$code",
-                 |  "description": "$description"
-                 |}
-                 |""".stripMargin)
-            .as[InlandMode] mustEqual inlandMode
+    "must deserialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val inlandMode = InlandMode(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "key": "$code",
+                    |  "value": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[InlandMode](InlandMode.reads) mustEqual inlandMode
       }
-    }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val inlandMode = InlandMode(code, description)
-          inlandMode.toString mustEqual s"$description"
+    "must read from mongo" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val inlandMode = InlandMode(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "code": "$code",
+                    |  "description": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[InlandMode] mustEqual inlandMode
       }
-    }
+
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val inlandMode = InlandMode(code, description)
+        inlandMode.toString mustEqual s"$description"
+      }
 
     "when description contains raw HTML" in {
       val inlandMode = InlandMode("test", "one &amp; two")

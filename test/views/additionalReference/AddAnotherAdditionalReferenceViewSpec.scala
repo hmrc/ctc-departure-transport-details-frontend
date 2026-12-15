@@ -49,13 +49,13 @@ class AddAnotherAdditionalReferenceViewSpec extends ListWithActionsViewBehaviour
 
   override val prefix: String = "additionalReference.addAnotherAdditionalReference"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Additional reference")
+  behave.like(pageWithSectionCaption("Transport details - Additional reference"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count)()
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel.count)())
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count)
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

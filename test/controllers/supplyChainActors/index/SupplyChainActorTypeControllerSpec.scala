@@ -40,10 +40,15 @@ class SupplyChainActorTypeControllerSpec extends SpecBase with AppWithDefaultMoc
   private val supplyChainActorTypes = arbitrary[Seq[SupplyChainActorType]].sample.value
   private val supplyChainActorType  = supplyChainActorTypes.head
 
-  private val formProvider                   = new EnumerableFormProvider()
-  private val form                           = formProvider[SupplyChainActorType]("supplyChainActors.index.supplyChainActorType", supplyChainActorTypes)
-  private val mode                           = NormalMode
-  private lazy val supplyChainActorTypeRoute = routes.SupplyChainActorTypeController.onPageLoad(lrn, mode, actorIndex).url
+  private val formProvider = new EnumerableFormProvider()
+
+  private val form =
+    formProvider[SupplyChainActorType]("supplyChainActors.index.supplyChainActorType", supplyChainActorTypes)
+
+  private val mode = NormalMode
+
+  private lazy val supplyChainActorTypeRoute =
+    routes.SupplyChainActorTypeController.onPageLoad(lrn, mode, actorIndex).url
 
   private val mockSupplyChainActorTypesService: SupplyChainActorTypesService = mock[SupplyChainActorTypesService]
 
@@ -56,7 +61,8 @@ class SupplyChainActorTypeControllerSpec extends SpecBase with AppWithDefaultMoc
   override def beforeEach(): Unit = {
     super.beforeEach()
     reset(mockSupplyChainActorTypesService)
-    when(mockSupplyChainActorTypesService.getSupplyChainActorTypes()(any())).thenReturn(Future.successful(supplyChainActorTypes))
+    when(mockSupplyChainActorTypesService.getSupplyChainActorTypes()(any()))
+      .thenReturn(Future.successful(supplyChainActorTypes))
   }
 
   "SupplyChainActorType Controller" - {
@@ -155,4 +161,5 @@ class SupplyChainActorTypeControllerSpec extends SpecBase with AppWithDefaultMoc
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

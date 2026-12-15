@@ -55,4 +55,5 @@ class AddAdditionalInformationCodeYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

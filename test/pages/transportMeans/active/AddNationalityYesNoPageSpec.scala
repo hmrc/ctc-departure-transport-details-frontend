@@ -32,19 +32,18 @@ class AddNationalityYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must clean up NationalityPage" in {
-          forAll(arbitrary[Nationality]) {
-            nationality =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddNationalityYesNoPage(index), true)
-                .setValue(NationalityPage(index), nationality)
+        "must clean up NationalityPage" in
+          forAll(arbitrary[Nationality]) { nationality =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddNationalityYesNoPage(index), true)
+              .setValue(NationalityPage(index), nationality)
 
-              val result = userAnswers.setValue(AddNationalityYesNoPage(index), false)
+            val result = userAnswers.setValue(AddNationalityYesNoPage(index), false)
 
-              result.get(NationalityPage(index)) must not be defined
+            result.get(NationalityPage(index)) must not be defined
           }
-        }
       }
     }
   }
+
 }

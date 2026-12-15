@@ -41,4 +41,5 @@ class TransportMeansActiveListDomainSpec extends SpecBase with AppWithDefaultMoc
       result.value.pages.last mustEqual AddAnotherBorderTransportPage
     }
   }
+
 }

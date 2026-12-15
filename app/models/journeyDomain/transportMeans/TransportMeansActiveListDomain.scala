@@ -23,7 +23,7 @@ import pages.sections.Section
 import pages.sections.transportMeans.ActivesSection
 
 case class TransportMeansActiveListDomain(
-  transportMeansActiveListDomain: Seq[TransportMeansActiveDomain]
+    transportMeansActiveListDomain: Seq[TransportMeansActiveDomain]
 ) extends JourneyDomainModel {
 
   override def page(userAnswers: UserAnswers): Option[Section[?]] = Some(ActivesSection)
@@ -43,4 +43,5 @@ object TransportMeansActiveListDomain {
 
     activesReader.map(TransportMeansActiveListDomain.apply)
   }
+
 }

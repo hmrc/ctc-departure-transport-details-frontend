@@ -31,4 +31,5 @@ case object AddAnotherEquipmentPage extends AddAnotherPage {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherEquipmentController.onPageLoad(userAnswers.lrn, mode))
+
 }

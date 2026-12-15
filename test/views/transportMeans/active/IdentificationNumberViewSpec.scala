@@ -30,7 +30,11 @@ import viewModels.InputSize
 import views.behaviours.InputTextViewBehaviours
 import views.html.transportMeans.active.IdentificationNumberView
 
-class IdentificationNumberViewSpec extends InputTextViewBehaviours[String] with Generators with SpecBase with AppWithDefaultMockFixtures {
+class IdentificationNumberViewSpec
+    extends InputTextViewBehaviours[String]
+    with Generators
+    with SpecBase
+    with AppWithDefaultMockFixtures {
 
   override val prefix: String = "transportMeans.active.identificationNumber"
 
@@ -43,33 +47,38 @@ class IdentificationNumberViewSpec extends InputTextViewBehaviours[String] with 
     applyView(app, form)
 
   private def applyView(app: Application, form: Form[String]): HtmlFormat.Appendable =
-    app.injector.instanceOf[IdentificationNumberView].apply(form, lrn, NormalMode, activeIndex, identificationType.asString)(fakeRequest, messages)
+    app.injector
+      .instanceOf[IdentificationNumberView]
+      .apply(form, lrn, NormalMode, activeIndex, identificationType.asString)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Border means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Border means of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("This can be up to 35 characters long and include both letters and numbers.")
+  behave.like(pageWithHint("This can be up to 35 characters long and include both letters and numbers."))
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when no identification type is present in user answers" - {
 
     val prefix: String = "transportMeans.active.identificationNumber"
     val form           = app.injector.instanceOf[IdentificationNumberFormProvider].apply(prefix)
-    val view           = injector.instanceOf[IdentificationNumberView].apply(form, lrn, NormalMode, activeIndex, identificationNumber)(fakeRequest, messages)
-    val doc            = parseView(view)
+    val view = injector
+      .instanceOf[IdentificationNumberView]
+      .apply(form, lrn, NormalMode, activeIndex, identificationNumber)(fakeRequest, messages)
+    val doc = parseView(view)
 
-    behave like pageWithTitle(doc, prefix)
+    behave.like(pageWithTitle(doc, prefix))
 
-    behave like pageWithHeading(doc, prefix)
+    behave.like(pageWithHeading(doc, prefix))
   }
+
 }

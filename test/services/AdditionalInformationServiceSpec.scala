@@ -59,7 +59,8 @@ class AdditionalInformationServiceSpec extends SpecBase with BeforeAndAfterEach 
 
     "getAdditionalInformationCodes" - {
       "must return a list of additional information codes" - {
-        val expectedResult = SelectableList(Seq(additionalInformationCode1, additionalInformationCode2, additionalInformationCode3))
+        val expectedResult =
+          SelectableList(Seq(additionalInformationCode1, additionalInformationCode2, additionalInformationCode3))
 
         "when user answers contains no information about consignment or item countries of destination" in {
           when(mockRefDataConnector.getAdditionalInformationCodes()(any(), any()))
@@ -162,4 +163,5 @@ class AdditionalInformationServiceSpec extends SpecBase with BeforeAndAfterEach 
       }
     }
   }
+
 }

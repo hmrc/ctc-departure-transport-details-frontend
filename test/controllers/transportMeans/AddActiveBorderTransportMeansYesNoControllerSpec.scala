@@ -32,12 +32,17 @@ import views.html.transportMeans.AddActiveBorderTransportMeansYesNoView
 
 import scala.concurrent.Future
 
-class AddActiveBorderTransportMeansYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
+class AddActiveBorderTransportMeansYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar {
 
-  private val formProvider                                 = new YesNoFormProvider()
-  private val form                                         = formProvider("transportMeans.addActiveBorderTransportMeansYesNo")
-  private val mode                                         = NormalMode
-  private lazy val addActiveBorderTransportMeansYesNoRoute = routes.AddActiveBorderTransportMeansYesNoController.onPageLoad(lrn, mode).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("transportMeans.addActiveBorderTransportMeansYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addActiveBorderTransportMeansYesNoRoute =
+    routes.AddActiveBorderTransportMeansYesNoController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -140,4 +145,5 @@ class AddActiveBorderTransportMeansYesNoControllerSpec extends SpecBase with App
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

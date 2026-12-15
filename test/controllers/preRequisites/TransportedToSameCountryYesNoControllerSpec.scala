@@ -34,10 +34,12 @@ import scala.concurrent.Future
 
 class TransportedToSameCountryYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                            = new YesNoFormProvider()
-  private val form                                    = formProvider("preRequisites.transportedToSameCountryYesNo")
-  private val mode                                    = NormalMode
-  private lazy val transportedToSameCountryYesNoRoute = routes.TransportedToSameCountryYesNoController.onPageLoad(lrn, mode).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("preRequisites.transportedToSameCountryYesNo")
+  private val mode         = NormalMode
+
+  private lazy val transportedToSameCountryYesNoRoute =
+    routes.TransportedToSameCountryYesNoController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -142,4 +144,5 @@ class TransportedToSameCountryYesNoControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

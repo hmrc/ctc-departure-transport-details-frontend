@@ -36,7 +36,11 @@ import views.html.preRequisites.ItemsDestinationCountryView
 
 import scala.concurrent.Future
 
-class ItemsDestinationCountryControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class ItemsDestinationCountryControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   private val country1    = arbitraryCountry.arbitrary.sample.get
   private val country2    = arbitraryCountry.arbitrary.sample.get
@@ -93,44 +97,41 @@ class ItemsDestinationCountryControllerSpec extends SpecBase with AppWithDefault
         view(filledForm, lrn, countryList.values, mode)(request, messages).toString
     }
 
-    "must redirect to the next page when valid data is submitted" in {
+    "must redirect to the next page when valid data is submitted" in
+      forAll(arbitrary[Boolean]) { isInCL009 =>
+        beforeEach()
 
-      forAll(arbitrary[Boolean]) {
-        isInCL009 =>
-          beforeEach()
+        when(mockCountriesService.getCountries()(any())).thenReturn(Future.successful(countryList))
+        when(mockCountriesService.isInCL009(any())(any())).thenReturn(Future.successful(isInCL009))
+        when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
-          when(mockCountriesService.getCountries()(any())).thenReturn(Future.successful(countryList))
-          when(mockCountriesService.isInCL009(any())(any())).thenReturn(Future.successful(isInCL009))
-          when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
+        setExistingUserAnswers(emptyUserAnswers)
 
-          setExistingUserAnswers(emptyUserAnswers)
+        val request = FakeRequest(POST, itemsDestinationCountryRoute)
+          .withFormUrlEncodedBody((field, country1.code.code))
 
-          val request = FakeRequest(POST, itemsDestinationCountryRoute)
-            .withFormUrlEncodedBody((field, country1.code.code))
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        status(result) mustEqual SEE_OTHER
 
-          status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual onwardRoute.url
 
-          redirectLocation(result).value mustEqual onwardRoute.url
-
-          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-          verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-          userAnswersCaptor.getValue.data mustEqual Json.parse(s"""
-               |{
-               |  "transportDetails" : {
-               |    "preRequisites" : {
-               |      "itemsDestinationCountry" : {
-               |        "code" : "${country1.code.code}",
-               |        "description" : "${country1.description}",
-               |        "isInCL009" : $isInCL009
-               |      }
-               |    }
-               |  }
-               |}
-               |""".stripMargin)
+        val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+        verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
+        userAnswersCaptor.getValue.data mustEqual Json.parse(s"""
+                                                                |{
+                                                                |  "transportDetails" : {
+                                                                |    "preRequisites" : {
+                                                                |      "itemsDestinationCountry" : {
+                                                                |        "code" : "${country1.code.code}",
+                                                                |        "description" : "${country1.description}",
+                                                                |        "isInCL009" : $isInCL009
+                                                                |      }
+                                                                |    }
+                                                                |  }
+                                                                |}
+                                                                |""".stripMargin)
       }
-    }
 
     "must return a Bad Request and errors when invalid data is submitted" in {
 
@@ -176,4 +177,5 @@ class ItemsDestinationCountryControllerSpec extends SpecBase with AppWithDefault
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

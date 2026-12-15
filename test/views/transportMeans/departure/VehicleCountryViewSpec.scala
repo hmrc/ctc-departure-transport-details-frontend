@@ -34,21 +34,21 @@ class VehicleCountryViewSpec extends InputSelectViewBehaviours[Nationality] {
   override def applyView(form: Form[Nationality]): HtmlFormat.Appendable =
     injector.instanceOf[VehicleCountryView].apply(form, lrn, values, NormalMode, departureIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[Nationality] = arbitraryNationality
+  override implicit val arbitraryT: Arbitrary[Nationality] = arbitraryNationality
 
   override val prefix: String = "transportMeans.departure.vehicleCountry"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Inland mode of transport")
+  behave.like(pageWithSectionCaption("Transport details - Inland mode of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithHint("Enter the country or code, like Austria or AT.")
+  behave.like(pageWithHint("Enter the country or code, like Austria or AT."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

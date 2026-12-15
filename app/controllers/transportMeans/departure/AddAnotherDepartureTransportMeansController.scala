@@ -38,14 +38,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherDepartureTransportMeansController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  viewModelProvider: AddAnotherDepartureTransportMeansViewModelProvider,
-  navigatorProvider: TransportMeansNavigatorProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherDepartureTransportMeansView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    viewModelProvider: AddAnotherDepartureTransportMeansViewModelProvider,
+    navigatorProvider: TransportMeansNavigatorProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherDepartureTransportMeansView
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -57,7 +57,8 @@ class AddAnotherDepartureTransportMeansController @Inject() (
     implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode)
       viewModel.count match {
-        case 0 => Redirect(controllers.transportMeans.routes.AddDepartureTransportMeansYesNoController.onPageLoad(lrn, mode))
+        case 0 =>
+          Redirect(controllers.transportMeans.routes.AddDepartureTransportMeansYesNoController.onPageLoad(lrn, mode))
         case _ =>
           val preparedForm = request.userAnswers.get(AddAnotherDepartureTransportMeansPage) match {
             case None        => form(viewModel)
@@ -67,8 +68,8 @@ class AddAnotherDepartureTransportMeansController @Inject() (
       }
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       lazy val currentPage = AddAnotherDepartureTransportMeansPage
       lazy val viewModel   = viewModelProvider(request.userAnswers, mode)
       form(viewModel)
@@ -84,12 +85,16 @@ class AddAnotherDepartureTransportMeansController @Inject() (
                 if (value) {
                   implicit val reader: UserAnswersReader[TransportMeansDepartureDomain] =
                     TransportMeansDepartureDomain.userAnswersReader(viewModel.nextIndex).apply(Nil)
-                  _.navigateTo(UserAnswersNavigator.nextPage[TransportMeansDepartureDomain](request.userAnswers, Some(currentPage), mode))
+                  _.navigateTo(
+                    UserAnswersNavigator
+                      .nextPage[TransportMeansDepartureDomain](request.userAnswers, Some(currentPage), mode)
+                  )
                 } else {
                   val navigator: UserAnswersNavigator = navigatorProvider(mode)
                   _.navigateWith(navigator)
                 }
               }
         )
-  }
+    }
+
 }

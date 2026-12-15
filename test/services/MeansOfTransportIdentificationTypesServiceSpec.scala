@@ -32,7 +32,7 @@ import scala.concurrent.Future
 class MeansOfTransportIdentificationTypesServiceSpec extends SpecBase with BeforeAndAfterEach {
 
   private val mockRefDataConnector: ReferenceDataConnector = mock[ReferenceDataConnector]
-  private val service                                      = new MeansOfTransportIdentificationTypesService(mockRefDataConnector)
+  private val service = new MeansOfTransportIdentificationTypesService(mockRefDataConnector)
 
   private val identification1  = Identification("81", "Name of an inland waterways vehicle")
   private val identification2  = Identification("80", "European vessel identification number (ENI code)")
@@ -68,7 +68,12 @@ class MeansOfTransportIdentificationTypesServiceSpec extends SpecBase with Befor
 
     "getMeansOfTransportIdentificationTypes" - {
       "must return a full list of sorted identification types when InlandMode is Fixed" in {
-        val inlandMode = Some(InlandMode("7", "Fixed transport installations - pipelines or electric power lines used for the continuous transport of goods"))
+        val inlandMode = Some(
+          InlandMode(
+            "7",
+            "Fixed transport installations - pipelines or electric power lines used for the continuous transport of goods"
+          )
+        )
 
         when(mockRefDataConnector.getMeansOfTransportIdentificationTypes()(any(), any()))
           .thenReturn(Future.successful(Right(identifications)))
@@ -152,7 +157,12 @@ class MeansOfTransportIdentificationTypesServiceSpec extends SpecBase with Befor
 
       "must return a list of sorted identification types excluding Unknown identification when InlandMode is Fixed, Unknown or None" in {
         val inlandModeFixed =
-          Some(InlandMode("7", "Fixed transport installations - pipelines or electric power lines used for the continuous transport of goods"))
+          Some(
+            InlandMode(
+              "7",
+              "Fixed transport installations - pipelines or electric power lines used for the continuous transport of goods"
+            )
+          )
         val inlandModeUnknown = Some(InlandMode("9", "Mode unknown (Own propulsion)"))
         val inlandModeNone    = None
         val inlandMode        = Gen.oneOf(inlandModeFixed, inlandModeUnknown, inlandModeNone).sample.value
@@ -178,4 +188,5 @@ class MeansOfTransportIdentificationTypesServiceSpec extends SpecBase with Befor
       }
     }
   }
+
 }

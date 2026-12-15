@@ -32,7 +32,9 @@ import views.html.transportMeans.departure.IdentificationView
 class IdentificationViewSingularSpec extends EnumerableViewBehaviours[Identification] {
 
   override def form: Form[Identification] = new EnumerableFormProvider()(prefix, values)
-  private val identificationViewModel     = new IdentificationViewModel(Some(Identification(Road, "test")), departureIndex, Some(InlandMode(Road, "desc")))
+
+  private val identificationViewModel =
+    new IdentificationViewModel(Some(Identification(Road, "test")), departureIndex, Some(InlandMode(Road, "desc")))
 
   override def applyView(form: Form[Identification]): HtmlFormat.Appendable =
     injector
@@ -48,26 +50,28 @@ class IdentificationViewSingularSpec extends EnumerableViewBehaviours[Identifica
     Identification("11", "Name of a sea-going vessel")
   )
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Departure means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Departure means of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithContent("p", "You must add the registration number of the road vehicle for your inland mode.")
+  behave.like(pageWithContent("p", "You must add the registration number of the road vehicle for your inland mode."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }
 
 // when inland mode is 3(road) and there is more than one departure means of transport:
 class IdentificationViewMultipleSpec extends EnumerableViewBehaviours[Identification] {
 
   override def form: Form[Identification] = new EnumerableFormProvider()(prefix, values)
-  private val identificationViewModel     = new IdentificationViewModel(Some(Identification(Road, "test")), Index(1), Some(InlandMode(Road, "desc")))
+
+  private val identificationViewModel =
+    new IdentificationViewModel(Some(Identification(Road, "test")), Index(1), Some(InlandMode(Road, "desc")))
 
   override def applyView(form: Form[Identification]): HtmlFormat.Appendable =
     injector
@@ -83,26 +87,28 @@ class IdentificationViewMultipleSpec extends EnumerableViewBehaviours[Identifica
     Identification("11", "Name of a sea-going vessel")
   )
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Departure means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Departure means of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithContent("p", "You must add the registration number of the road trailer for your inland mode.")
+  behave.like(pageWithContent("p", "You must add the registration number of the road trailer for your inland mode."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }
 
 // when inland mode is not 3(road)
 class IdentificationViewNotRoadSpec extends EnumerableViewBehaviours[Identification] {
 
   override def form: Form[Identification] = new EnumerableFormProvider()(prefix, values)
-  private val identificationViewModel     = new IdentificationViewModel(Some(Identification(Air, "test")), departureIndex, Some(InlandMode(Air, "desc")))
+
+  private val identificationViewModel =
+    new IdentificationViewModel(Some(Identification(Air, "test")), departureIndex, Some(InlandMode(Air, "desc")))
 
   override def applyView(form: Form[Identification]): HtmlFormat.Appendable =
     injector
@@ -118,18 +124,18 @@ class IdentificationViewNotRoadSpec extends EnumerableViewBehaviours[Identificat
     Identification("11", "Name of a sea-going vessel")
   )
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Departure means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Departure means of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
-  behave like pageWithoutContent(doc, "p", identificationViewModel.paragraph1)
-  behave like pageWithoutContent(doc, "p", identificationViewModel.paragraph2)
+  behave.like(pageWithoutContent(doc, "p", identificationViewModel.paragraph1))
+  behave.like(pageWithoutContent(doc, "p", identificationViewModel.paragraph2))
 }

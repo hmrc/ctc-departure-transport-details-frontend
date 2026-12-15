@@ -35,13 +35,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveSealYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveSealYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveSealYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -54,22 +54,23 @@ class RemoveSealYesNoController @Inject() (
   private def addAnother(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Call =
     routes.AddAnotherSealController.onPageLoad(lrn, mode, equipmentIndex)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index, sealIndex: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, SealSection(equipmentIndex, sealIndex), addAnother(lrn, mode, equipmentIndex))
-    .andThen(getMandatoryPage.getFirst(IdentificationNumberPage(equipmentIndex, sealIndex))) {
-      implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index, sealIndex: Index): Action[AnyContent] =
+    actions
+      .requireIndex(lrn, SealSection(equipmentIndex, sealIndex), addAnother(lrn, mode, equipmentIndex))
+      .andThen(getMandatoryPage.getFirst(IdentificationNumberPage(equipmentIndex, sealIndex))) { implicit request =>
         Ok(view(form, lrn, mode, equipmentIndex, sealIndex, request.arg))
-    }
+      }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index, sealIndex: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, SealSection(equipmentIndex, sealIndex), addAnother(lrn, mode, equipmentIndex))
-    .andThen(getMandatoryPage.getFirst(IdentificationNumberPage(equipmentIndex, sealIndex)))
-    .async {
-      implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index, sealIndex: Index): Action[AnyContent] =
+    actions
+      .requireIndex(lrn, SealSection(equipmentIndex, sealIndex), addAnother(lrn, mode, equipmentIndex))
+      .andThen(getMandatoryPage.getFirst(IdentificationNumberPage(equipmentIndex, sealIndex)))
+      .async { implicit request =>
         form
           .bindFromRequest()
           .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, equipmentIndex, sealIndex, request.arg))),
+            formWithErrors =>
+              Future.successful(BadRequest(view(formWithErrors, lrn, mode, equipmentIndex, sealIndex, request.arg))),
             {
               case true =>
                 SealSection(equipmentIndex, sealIndex)
@@ -81,5 +82,6 @@ class RemoveSealYesNoController @Inject() (
                 Future.successful(Redirect(addAnother(lrn, mode, equipmentIndex)))
             }
           )
-    }
+      }
+
 }

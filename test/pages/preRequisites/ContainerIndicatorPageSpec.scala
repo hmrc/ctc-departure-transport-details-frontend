@@ -35,42 +35,38 @@ class ContainerIndicatorPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when answer changes" - {
-        "must remove transport equipments and transport departure means section" in {
-          forAll(arbitrary[OptionalBoolean]) {
-            indicator =>
-              forAll(arbitrary[OptionalBoolean].retryUntil(_ != indicator)) {
-                differentIndicator =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(ContainerIndicatorPage, indicator)
-                    .setValue(EquipmentsSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
-                    .setValue(DeparturesSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
-
-                  val result = userAnswers.setValue(ContainerIndicatorPage, differentIndicator)
-
-                  result.get(EquipmentsSection) must not be defined
-                  result.get(DeparturesSection) must not be defined
-              }
-          }
-        }
-      }
-
-      "when answer doesn't change" - {
-        "must do nothing" in {
-          forAll(arbitrary[OptionalBoolean]) {
-            indicator =>
+        "must remove transport equipments and transport departure means section" in
+          forAll(arbitrary[OptionalBoolean]) { indicator =>
+            forAll(arbitrary[OptionalBoolean].retryUntil(_ != indicator)) { differentIndicator =>
               val userAnswers = emptyUserAnswers
                 .setValue(ContainerIndicatorPage, indicator)
                 .setValue(EquipmentsSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
                 .setValue(DeparturesSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
 
-              val result = userAnswers.setValue(ContainerIndicatorPage, indicator)
+              val result = userAnswers.setValue(ContainerIndicatorPage, differentIndicator)
 
-              result.get(EquipmentsSection) must be(defined)
-              result.get(DeparturesSection) must be(defined)
+              result.get(EquipmentsSection) must not be defined
+              result.get(DeparturesSection) must not be defined
+            }
+          }
+      }
+
+      "when answer doesn't change" - {
+        "must do nothing" in
+          forAll(arbitrary[OptionalBoolean]) { indicator =>
+            val userAnswers = emptyUserAnswers
+              .setValue(ContainerIndicatorPage, indicator)
+              .setValue(EquipmentsSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
+              .setValue(DeparturesSection, JsArray(Seq(Json.obj("foo" -> "bar"))))
+
+            val result = userAnswers.setValue(ContainerIndicatorPage, indicator)
+
+            result.get(EquipmentsSection) must be(defined)
+            result.get(DeparturesSection) must be(defined)
 
           }
-        }
       }
     }
   }
+
 }

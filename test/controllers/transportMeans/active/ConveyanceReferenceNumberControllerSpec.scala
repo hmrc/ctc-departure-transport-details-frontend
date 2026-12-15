@@ -33,15 +33,19 @@ import scala.concurrent.Future
 
 class ConveyanceReferenceNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
-  private val formProvider                        = new ConveyanceReferenceNumberFormProvider()
-  private val form                                = formProvider("transportMeans.active.conveyanceReferenceNumber")
-  private val mode                                = NormalMode
-  private lazy val conveyanceReferenceNumberRoute = routes.ConveyanceReferenceNumberController.onPageLoad(lrn, mode, activeIndex).url
+  private val formProvider = new ConveyanceReferenceNumberFormProvider()
+  private val form         = formProvider("transportMeans.active.conveyanceReferenceNumber")
+  private val mode         = NormalMode
+
+  private lazy val conveyanceReferenceNumberRoute =
+    routes.ConveyanceReferenceNumberController.onPageLoad(lrn, mode, activeIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[TransportMeansActiveNavigatorProvider]).toInstance(fakeTransportMeansActiveNavigatorProvider))
+      .overrides(
+        bind(classOf[TransportMeansActiveNavigatorProvider]).toInstance(fakeTransportMeansActiveNavigatorProvider)
+      )
 
   "ConveyanceReferenceNumber Controller" - {
 
@@ -142,4 +146,5 @@ class ConveyanceReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

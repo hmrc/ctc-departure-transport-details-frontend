@@ -34,10 +34,12 @@ import scala.concurrent.Future
 
 class AddTransportEquipmentYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                         = new YesNoFormProvider()
-  private val form                                 = formProvider("equipment.addTransportEquipmentYesNo")
-  private val mode                                 = NormalMode
-  private lazy val addTransportEquipmentYesNoRoute = routes.AddTransportEquipmentYesNoController.onPageLoad(lrn, mode).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("equipment.addTransportEquipmentYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addTransportEquipmentYesNoRoute =
+    routes.AddTransportEquipmentYesNoController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -140,4 +142,5 @@ class AddTransportEquipmentYesNoControllerSpec extends SpecBase with AppWithDefa
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

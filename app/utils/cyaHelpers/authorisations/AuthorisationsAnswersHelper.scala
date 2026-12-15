@@ -21,7 +21,11 @@ import controllers.authorisationsAndLimit.authorisations.index.routes
 import models.journeyDomain.authorisationsAndLimit.authorisations.AuthorisationDomain
 import models.{Mode, UserAnswers}
 import pages.authorisationsAndLimit.AddAuthorisationsYesNoPage
-import pages.authorisationsAndLimit.authorisations.index.{AuthorisationTypePage, InferredAuthorisationTypePage, IsMandatoryPage}
+import pages.authorisationsAndLimit.authorisations.index.{
+  AuthorisationTypePage,
+  InferredAuthorisationTypePage,
+  IsMandatoryPage
+}
 import pages.sections.authorisationsAndLimit.AuthorisationsSection
 import play.api.i18n.Messages
 import play.api.mvc.Call
@@ -29,23 +33,26 @@ import utils.cyaHelpers.{AnswersHelper, RichListItems}
 import viewModels.ListItem
 
 class AuthorisationsAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode
+    userAnswers: UserAnswers,
+    mode: Mode
 )(implicit messages: Messages, appConfig: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(AuthorisationsSection) {
-      index =>
-        val removeRoute: Option[Call] = userAnswers.get(IsMandatoryPage(index)) match {
-          case Some(true) => None
-          case _          => Some(routes.RemoveAuthorisationYesNoController.onPageLoad(lrn, mode, index))
-        }
+    buildListItems(AuthorisationsSection) { index =>
+      val removeRoute: Option[Call] = userAnswers.get(IsMandatoryPage(index)) match {
+        case Some(true) => None
+        case _          => Some(routes.RemoveAuthorisationYesNoController.onPageLoad(lrn, mode, index))
+      }
 
-        buildListItem[AuthorisationDomain](
-          nameWhenComplete = _.asString,
-          nameWhenInProgress = (userAnswers.get(AuthorisationTypePage(index)) orElse userAnswers.get(InferredAuthorisationTypePage(index))).map(_.forDisplay),
-          removeRoute = removeRoute
-        )(AuthorisationDomain.userAnswersReader(index).apply(Nil))
+      buildListItem[AuthorisationDomain](
+        nameWhenComplete = _.asString,
+        nameWhenInProgress = userAnswers
+          .get(AuthorisationTypePage(index))
+          .orElse(userAnswers.get(InferredAuthorisationTypePage(index)))
+          .map(_.forDisplay),
+        removeRoute = removeRoute
+      )(AuthorisationDomain.userAnswersReader(index).apply(Nil))
     }.checkRemoveLinks(userAnswers.get(AddAuthorisationsYesNoPage).isEmpty)
+
 }

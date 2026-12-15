@@ -24,28 +24,34 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.additionalInformation.AddAdditionalInformationYesNoPage
-import pages.additionalInformation.index.{AddCommentsYesNoPage, AdditionalInformationTextPage, AdditionalInformationTypePage}
+import pages.additionalInformation.index.{
+  AddCommentsYesNoPage,
+  AdditionalInformationTextPage,
+  AdditionalInformationTypePage
+}
 import viewModels.ListItem
 
-class AdditionalInformationAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AdditionalInformationAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "AdditionalReferenceAnswersHelper" - {
 
     "listItems" - {
 
       "when empty user answers" - {
-        "must return empty list of list items" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val userAnswers = emptyUserAnswers
+        "must return empty list of list items" in
+          forAll(arbitrary[Mode]) { mode =>
+            val userAnswers = emptyUserAnswers
 
-              val helper = new AdditionalInformationAnswersHelper(userAnswers, mode)
-              helper.listItems mustEqual Nil
+            val helper = new AdditionalInformationAnswersHelper(userAnswers, mode)
+            helper.listItems mustEqual Nil
           }
-        }
       }
 
-      "when user answers populated with complete additional information" in {
+      "when user answers populated with complete additional information" in
         forAll(arbitrary[Mode], arbitrary[AdditionalInformationCode], Gen.alphaNumStr) {
           (mode, refType, additionalInformation) =>
             val userAnswers = emptyUserAnswers
@@ -59,16 +65,19 @@ class AdditionalInformationAnswersHelperSpec extends SpecBase with AppWithDefaul
               Right(
                 ListItem(
                   name = s"${refType.toString} - $additionalInformation",
-                  changeUrl =
-                    controllers.additionalInformation.index.routes.AdditionalInformationTypeController.onPageLoad(Index(0), userAnswers.lrn, mode).url,
+                  changeUrl = controllers.additionalInformation.index.routes.AdditionalInformationTypeController
+                    .onPageLoad(Index(0), userAnswers.lrn, mode)
+                    .url,
                   removeUrl = Some(
-                    controllers.additionalInformation.index.routes.RemoveAdditionalInformationYesNoController.onPageLoad(userAnswers.lrn, Index(0), mode).url
+                    controllers.additionalInformation.index.routes.RemoveAdditionalInformationYesNoController
+                      .onPageLoad(userAnswers.lrn, Index(0), mode)
+                      .url
                   )
                 )
               )
             )
         }
-      }
     }
   }
+
 }

@@ -38,6 +38,7 @@ case class AddDepartureTransportMeansYesNoViewModel(addInlandModeYesNo: Boolean)
   } else {
     None
   }
+
 }
 
 object AddDepartureTransportMeansYesNoViewModel {
@@ -48,5 +49,7 @@ object AddDepartureTransportMeansYesNoViewModel {
       val addInlandModeYesNo = userAnswers.get(AddInlandModeYesNoPage).getOrElse(false)
       new AddDepartureTransportMeansYesNoViewModel(addInlandModeYesNo)
     }
+
   }
+
 }

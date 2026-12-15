@@ -22,11 +22,12 @@ import pages.sections.Section
 import pages.sections.transportMeans.DeparturesSection
 
 case class TransportMeansDepartureListDomain(
-  transportMeansDepartureListDomain: Seq[TransportMeansDepartureDomain]
+    transportMeansDepartureListDomain: Seq[TransportMeansDepartureDomain]
 ) extends JourneyDomainModel {
 
   override def page(userAnswers: UserAnswers): Option[Section[?]] =
     Some(DeparturesSection)
+
 }
 
 object TransportMeansDepartureListDomain {
@@ -43,4 +44,5 @@ object TransportMeansDepartureListDomain {
 
     departuresReader.map(TransportMeansDepartureListDomain.apply)
   }
+
 }

@@ -36,26 +36,29 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherAdditionalInformationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportNavigatorProvider,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherAdditionalInformationView,
-  viewModelProvider: AddAnotherAdditionalInformationViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportNavigatorProvider,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherAdditionalInformationView,
+    viewModelProvider: AddAnotherAdditionalInformationViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(viewModel: AddAnotherAdditionalInformationViewModel): Form[Boolean] = formProvider(viewModel.prefix, viewModel.allowMore)
+  private def form(viewModel: AddAnotherAdditionalInformationViewModel): Form[Boolean] =
+    formProvider(viewModel.prefix, viewModel.allowMore)
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn) {
     implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode)
       viewModel.count match {
         case 0 =>
-          Redirect(controllers.additionalInformation.routes.AddAdditionalInformationYesNoController.onPageLoad(lrn, mode))
+          Redirect(
+            controllers.additionalInformation.routes.AddAdditionalInformationYesNoController.onPageLoad(lrn, mode)
+          )
         case _ =>
           val preparedForm = request.userAnswers.get(AddAnotherAdditionalInformationPage) match {
             case None        => form(viewModel)
@@ -65,8 +68,8 @@ class AddAnotherAdditionalInformationController @Inject() (
       }
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode)
       form(viewModel)
         .bindFromRequest()
@@ -79,12 +82,16 @@ class AddAnotherAdditionalInformationController @Inject() (
               .writeToSession(sessionRepository)
               .and {
                 if (value) {
-                  _.navigateTo(controllers.additionalInformation.index.routes.AdditionalInformationTypeController.onPageLoad(viewModel.nextIndex, lrn, mode))
+                  _.navigateTo(
+                    controllers.additionalInformation.index.routes.AdditionalInformationTypeController
+                      .onPageLoad(viewModel.nextIndex, lrn, mode)
+                  )
                 } else {
                   val navigator: UserAnswersNavigator = navigatorProvider(mode)
                   _.navigateWith(navigator)
                 }
               }
         )
-  }
+    }
+
 }

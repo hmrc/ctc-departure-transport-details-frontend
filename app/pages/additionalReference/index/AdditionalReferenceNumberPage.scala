@@ -31,4 +31,5 @@ case class AdditionalReferenceNumberPage(additionalReferenceIndex: Index) extend
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AdditionalReferenceNumberController.onPageLoad(userAnswers.lrn, mode, additionalReferenceIndex))
+
 }

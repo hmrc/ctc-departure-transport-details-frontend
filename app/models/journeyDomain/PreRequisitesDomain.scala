@@ -23,20 +23,22 @@ import models.reference.Country
 import pages.preRequisites.*
 
 case class PreRequisitesDomain(
-  ucr: Option[String],
-  countryOfDispatch: Option[Country],
-  countryOfDestination: Option[Country],
-  containerIndicator: OptionalBoolean
+    ucr: Option[String],
+    countryOfDispatch: Option[Country],
+    countryOfDestination: Option[Country],
+    containerIndicator: OptionalBoolean
 ) extends JourneyDomainModel
 
 object PreRequisitesDomain {
 
-  implicit def countryOfDispatchReader(): Read[Option[Country]] = SameCountryOfDispatchYesNoPage.filterOptionalDependent(identity)(CountryOfDispatchPage.reader)
+  implicit def countryOfDispatchReader(): Read[Option[Country]] =
+    SameCountryOfDispatchYesNoPage.filterOptionalDependent(identity)(CountryOfDispatchPage.reader)
 
   implicit def countryOfDestinationReader(): Read[Option[Country]] =
     AddCountryOfDestinationPage.reader.to {
-      case OptionalBoolean.yes => TransportedToSameCountryYesNoPage.filterOptionalDependent(identity)(ItemsDestinationCountryPage.reader)
-      case _                   => UserAnswersReader.none
+      case OptionalBoolean.yes =>
+        TransportedToSameCountryYesNoPage.filterOptionalDependent(identity)(ItemsDestinationCountryPage.reader)
+      case _ => UserAnswersReader.none
     }
 
   implicit val userAnswersReader: Read[PreRequisitesDomain] =
@@ -46,4 +48,5 @@ object PreRequisitesDomain {
       countryOfDestinationReader(),
       ContainerIndicatorPage.reader
     ).map(PreRequisitesDomain.apply)
+
 }

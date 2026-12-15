@@ -31,4 +31,5 @@ case object AuthorisationsInferredPage extends QuestionPage[Boolean] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AuthorisationInferenceController.infer(userAnswers.lrn, mode))
+
 }

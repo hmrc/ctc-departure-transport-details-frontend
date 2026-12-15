@@ -30,7 +30,9 @@ class AuthorisationTypeViewSpec extends EnumerableViewBehaviours[AuthorisationTy
   override def form: Form[AuthorisationType] = new EnumerableFormProvider()(prefix, values)
 
   override def applyView(form: Form[AuthorisationType]): HtmlFormat.Appendable =
-    injector.instanceOf[AuthorisationTypeView].apply(form, lrn, values, NormalMode, authorisationIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[AuthorisationTypeView]
+      .apply(form, lrn, values, NormalMode, authorisationIndex)(fakeRequest, messages)
 
   override val prefix: String = "authorisations.authorisationType"
 
@@ -42,15 +44,15 @@ class AuthorisationTypeViewSpec extends EnumerableViewBehaviours[AuthorisationTy
     AuthorisationType("C524", "TRD - authorisation to use transit declaration with a reduced dataset")
   )
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Authorisations")
+  behave.like(pageWithSectionCaption("Transport details - Authorisations"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

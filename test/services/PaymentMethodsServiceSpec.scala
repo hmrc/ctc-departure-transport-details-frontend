@@ -41,7 +41,15 @@ class PaymentMethodsServiceSpec extends SpecBase with BeforeAndAfterEach {
   private val paymentMethod7 = PaymentMethod("D", "Other")
 
   private val paymentMethods =
-    NonEmptySet.of(paymentMethod1, paymentMethod2, paymentMethod3, paymentMethod4, paymentMethod5, paymentMethod6, paymentMethod7)
+    NonEmptySet.of(
+      paymentMethod1,
+      paymentMethod2,
+      paymentMethod3,
+      paymentMethod4,
+      paymentMethod5,
+      paymentMethod6,
+      paymentMethod7
+    )
 
   override def beforeEach(): Unit = {
     reset(mockRefDataConnector)
@@ -56,10 +64,19 @@ class PaymentMethodsServiceSpec extends SpecBase with BeforeAndAfterEach {
           .thenReturn(Future.successful(Right(paymentMethods)))
 
         service.getPaymentMethods().futureValue mustEqual
-          Seq(paymentMethod1, paymentMethod2, paymentMethod3, paymentMethod7, paymentMethod4, paymentMethod5, paymentMethod6)
+          Seq(
+            paymentMethod1,
+            paymentMethod2,
+            paymentMethod3,
+            paymentMethod7,
+            paymentMethod4,
+            paymentMethod5,
+            paymentMethod6
+          )
 
         verify(mockRefDataConnector).getPaymentMethods()(any(), any())
       }
     }
   }
+
 }

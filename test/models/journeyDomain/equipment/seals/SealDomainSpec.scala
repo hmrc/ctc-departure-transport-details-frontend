@@ -54,4 +54,5 @@ class SealDomainSpec extends SpecBase {
       }
     }
   }
+
 }

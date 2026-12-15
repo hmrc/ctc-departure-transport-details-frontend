@@ -31,18 +31,20 @@ class SealNavigatorProviderImpl @Inject() (implicit appConfig: FrontendAppConfig
       case NormalMode => new SealNavigator(mode, equipmentIndex, sealIndex)
       case CheckMode  => new EquipmentNavigator(mode, equipmentIndex)
     }
+
 }
 
 trait SealNavigatorProvider {
   def apply(mode: Mode, equipmentIndex: Index, sealIndex: Index): UserAnswersNavigator
 }
 
-class SealNavigator(override val mode: Mode, equipmentIndex: Index, sealIndex: Index)(implicit
-  override val appConfig: FrontendAppConfig
+class SealNavigator(override val mode: Mode, equipmentIndex: Index, sealIndex: Index)(
+    implicit override val appConfig: FrontendAppConfig
 ) extends UserAnswersNavigator {
 
   override type T = SealDomain
 
-  implicit override val reader: UserAnswersReader[SealDomain] =
+  override implicit val reader: UserAnswersReader[SealDomain] =
     SealDomain.userAnswersReader(equipmentIndex, sealIndex).apply(Nil)
+
 }

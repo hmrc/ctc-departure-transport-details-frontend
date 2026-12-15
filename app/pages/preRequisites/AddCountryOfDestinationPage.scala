@@ -42,4 +42,5 @@ case object AddCountryOfDestinationPage extends QuestionPage[OptionalBoolean] {
           .flatMap(_.remove(ItemsDestinationCountryPage))
       case _ => super.cleanup(value, userAnswers)
     }
+
 }

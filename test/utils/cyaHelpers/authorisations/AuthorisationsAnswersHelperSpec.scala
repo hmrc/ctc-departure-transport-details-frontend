@@ -32,292 +32,298 @@ import pages.authorisationsAndLimit.authorisations.index.{
 }
 import viewModels.ListItem
 
-class AuthorisationsAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AuthorisationsAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "AuthorisationsAnswersHelperSpec" - {
 
     "listItems" - {
 
       "when empty user answers" - {
-        "must return empty list of list items" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val userAnswers = emptyUserAnswers
+        "must return empty list of list items" in
+          forAll(arbitrary[Mode]) { mode =>
+            val userAnswers = emptyUserAnswers
 
-              val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
-              helper.listItems mustEqual Nil
+            val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
+            helper.listItems mustEqual Nil
           }
-        }
       }
 
       "when user answers populated with a complete authorisation" - {
         "and section is mandatory" - {
           "and we have one authorisation" - {
-            "and it is inferred" in {
-              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) {
-                (mode, authType, reference) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(InferredAuthorisationTypePage(Index(0)), authType)
-                    .setValue(IsMandatoryPage(Index(0)), true)
-                    .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
+            "and it is inferred" in
+              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) { (mode, authType, reference) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(InferredAuthorisationTypePage(Index(0)), authType)
+                  .setValue(IsMandatoryPage(Index(0)), true)
+                  .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
 
-                  val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
+                val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
 
-                  helper.listItems mustEqual Seq(
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
-                        removeUrl = None
-                      )
+                helper.listItems mustEqual Seq(
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
+                      removeUrl = None
                     )
                   )
+                )
               }
-            }
 
-            "and it is not inferred" in {
-              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) {
-                (mode, authType, reference) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(AuthorisationTypePage(Index(0)), authType)
-                    .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
+            "and it is not inferred" in
+              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) { (mode, authType, reference) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(AuthorisationTypePage(Index(0)), authType)
+                  .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
 
-                  val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
+                val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
 
-                  helper.listItems mustEqual Seq(
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
-                        removeUrl = None
-                      )
+                helper.listItems mustEqual Seq(
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
+                      removeUrl = None
                     )
                   )
+                )
               }
-            }
           }
 
           "and we have multiple authorisations" - {
-            "and all are inferred" in {
-              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) {
-                (mode, authType, reference) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(InferredAuthorisationTypePage(Index(0)), authType)
-                    .setValue(IsMandatoryPage(Index(0)), true)
-                    .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
-                    .setValue(InferredAuthorisationTypePage(Index(1)), authType)
-                    .setValue(IsMandatoryPage(Index(1)), true)
-                    .setValue(AuthorisationReferenceNumberPage(Index(1)), reference)
+            "and all are inferred" in
+              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) { (mode, authType, reference) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(InferredAuthorisationTypePage(Index(0)), authType)
+                  .setValue(IsMandatoryPage(Index(0)), true)
+                  .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
+                  .setValue(InferredAuthorisationTypePage(Index(1)), authType)
+                  .setValue(IsMandatoryPage(Index(1)), true)
+                  .setValue(AuthorisationReferenceNumberPage(Index(1)), reference)
 
-                  val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
+                val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
 
-                  helper.listItems mustEqual Seq(
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
-                        removeUrl = None
-                      )
-                    ),
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(1)).url,
-                        removeUrl = None
-                      )
+                helper.listItems mustEqual Seq(
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
+                      removeUrl = None
+                    )
+                  ),
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(1)).url,
+                      removeUrl = None
                     )
                   )
+                )
               }
-            }
 
-            "and none are inferred" in {
-              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) {
-                (mode, authType, reference) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(AuthorisationTypePage(Index(0)), authType)
-                    .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
-                    .setValue(AuthorisationTypePage(Index(1)), authType)
-                    .setValue(AuthorisationReferenceNumberPage(Index(1)), reference)
+            "and none are inferred" in
+              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) { (mode, authType, reference) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(AuthorisationTypePage(Index(0)), authType)
+                  .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
+                  .setValue(AuthorisationTypePage(Index(1)), authType)
+                  .setValue(AuthorisationReferenceNumberPage(Index(1)), reference)
 
-                  val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
+                val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
 
-                  helper.listItems mustEqual Seq(
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
-                        removeUrl = Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(0)).url)
-                      )
-                    ),
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(1)).url,
-                        removeUrl = Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(1)).url)
-                      )
+                helper.listItems mustEqual Seq(
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
+                      removeUrl =
+                        Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(0)).url)
+                    )
+                  ),
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(1)).url,
+                      removeUrl =
+                        Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(1)).url)
                     )
                   )
+                )
               }
-            }
           }
         }
 
         "and section is optional" - {
           "and we have one authorisation" - {
-            "and it is inferred" in {
-              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) {
-                (mode, authType, reference) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(AddAuthorisationsYesNoPage, true)
-                    .setValue(InferredAuthorisationTypePage(Index(0)), authType)
-                    .setValue(IsMandatoryPage(Index(0)), true)
-                    .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
+            "and it is inferred" in
+              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) { (mode, authType, reference) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(AddAuthorisationsYesNoPage, true)
+                  .setValue(InferredAuthorisationTypePage(Index(0)), authType)
+                  .setValue(IsMandatoryPage(Index(0)), true)
+                  .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
 
-                  val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
+                val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
 
-                  helper.listItems mustEqual Seq(
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
-                        removeUrl = None
-                      )
+                helper.listItems mustEqual Seq(
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
+                      removeUrl = None
                     )
                   )
+                )
               }
-            }
 
-            "and it is not inferred" in {
-              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) {
-                (mode, authType, reference) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(AddAuthorisationsYesNoPage, true)
-                    .setValue(AuthorisationTypePage(Index(0)), authType)
-                    .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
+            "and it is not inferred" in
+              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) { (mode, authType, reference) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(AddAuthorisationsYesNoPage, true)
+                  .setValue(AuthorisationTypePage(Index(0)), authType)
+                  .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
 
-                  val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
+                val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
 
-                  helper.listItems mustEqual Seq(
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
-                        removeUrl = Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(0)).url)
-                      )
+                helper.listItems mustEqual Seq(
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
+                      removeUrl =
+                        Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(0)).url)
                     )
                   )
+                )
               }
-            }
           }
 
           "and we have multiple authorisations" - {
-            "and all are inferred" in {
-              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) {
-                (mode, authType, reference) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(AddAuthorisationsYesNoPage, true)
-                    .setValue(InferredAuthorisationTypePage(Index(0)), authType)
-                    .setValue(IsMandatoryPage(Index(0)), true)
-                    .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
-                    .setValue(InferredAuthorisationTypePage(Index(1)), authType)
-                    .setValue(IsMandatoryPage(Index(1)), true)
-                    .setValue(AuthorisationReferenceNumberPage(Index(1)), reference)
+            "and all are inferred" in
+              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) { (mode, authType, reference) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(AddAuthorisationsYesNoPage, true)
+                  .setValue(InferredAuthorisationTypePage(Index(0)), authType)
+                  .setValue(IsMandatoryPage(Index(0)), true)
+                  .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
+                  .setValue(InferredAuthorisationTypePage(Index(1)), authType)
+                  .setValue(IsMandatoryPage(Index(1)), true)
+                  .setValue(AuthorisationReferenceNumberPage(Index(1)), reference)
 
-                  val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
+                val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
 
-                  helper.listItems mustEqual Seq(
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
-                        removeUrl = None
-                      )
-                    ),
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(1)).url,
-                        removeUrl = None
-                      )
+                helper.listItems mustEqual Seq(
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
+                      removeUrl = None
+                    )
+                  ),
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(1)).url,
+                      removeUrl = None
                     )
                   )
+                )
               }
-            }
 
-            "and none are inferred" in {
-              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) {
-                (mode, authType, reference) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(AddAuthorisationsYesNoPage, true)
-                    .setValue(AuthorisationTypePage(Index(0)), authType)
-                    .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
-                    .setValue(AuthorisationTypePage(Index(1)), authType)
-                    .setValue(AuthorisationReferenceNumberPage(Index(1)), reference)
+            "and none are inferred" in
+              forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) { (mode, authType, reference) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(AddAuthorisationsYesNoPage, true)
+                  .setValue(AuthorisationTypePage(Index(0)), authType)
+                  .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
+                  .setValue(AuthorisationTypePage(Index(1)), authType)
+                  .setValue(AuthorisationReferenceNumberPage(Index(1)), reference)
 
-                  val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
+                val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
 
-                  helper.listItems mustEqual Seq(
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
-                        removeUrl = Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(0)).url)
-                      )
-                    ),
-                    Right(
-                      ListItem(
-                        name = s"${authType.forDisplay} - $reference",
-                        changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(1)).url,
-                        removeUrl = Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(1)).url)
-                      )
+                helper.listItems mustEqual Seq(
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
+                      removeUrl =
+                        Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(0)).url)
+                    )
+                  ),
+                  Right(
+                    ListItem(
+                      name = s"${authType.forDisplay} - $reference",
+                      changeUrl =
+                        routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(1)).url,
+                      removeUrl =
+                        Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(1)).url)
                     )
                   )
+                )
               }
-            }
           }
         }
       }
 
       "when user answers populated with an in-progress authorisation" - {
-        "and authorisation type is inferred" in {
-          forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) {
-            (mode, authType, reference) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(InferredAuthorisationTypePage(Index(0)), authType)
-                .setValue(IsMandatoryPage(Index(0)), true)
-                .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
-                .setValue(InferredAuthorisationTypePage(Index(1)), authType)
-                .setValue(IsMandatoryPage(Index(1)), true)
-                .setValue(AuthorisationReferenceNumberPage(Index(1)), reference)
-                .setValue(InferredAuthorisationTypePage(Index(2)), authType)
-              val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
+        "and authorisation type is inferred" in
+          forAll(arbitrary[Mode], arbitrary[AuthorisationType], nonEmptyString) { (mode, authType, reference) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(InferredAuthorisationTypePage(Index(0)), authType)
+              .setValue(IsMandatoryPage(Index(0)), true)
+              .setValue(AuthorisationReferenceNumberPage(Index(0)), reference)
+              .setValue(InferredAuthorisationTypePage(Index(1)), authType)
+              .setValue(IsMandatoryPage(Index(1)), true)
+              .setValue(AuthorisationReferenceNumberPage(Index(1)), reference)
+              .setValue(InferredAuthorisationTypePage(Index(2)), authType)
+            val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
 
-              helper.listItems mustEqual Seq(
-                Right(
-                  ListItem(
-                    name = s"${authType.forDisplay} - $reference",
-                    changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
-                    removeUrl = None
-                  )
-                ),
-                Right(
-                  ListItem(
-                    name = s"${authType.forDisplay} - $reference",
-                    changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(1)).url,
-                    removeUrl = None
-                  )
-                ),
-                Left(
-                  ListItem(
-                    name = authType.forDisplay,
-                    changeUrl = routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(2)).url,
-                    removeUrl = Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(2)).url)
-                  )
+            helper.listItems mustEqual Seq(
+              Right(
+                ListItem(
+                  name = s"${authType.forDisplay} - $reference",
+                  changeUrl =
+                    routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(0)).url,
+                  removeUrl = None
+                )
+              ),
+              Right(
+                ListItem(
+                  name = s"${authType.forDisplay} - $reference",
+                  changeUrl =
+                    routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(1)).url,
+                  removeUrl = None
+                )
+              ),
+              Left(
+                ListItem(
+                  name = authType.forDisplay,
+                  changeUrl =
+                    routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, Index(2)).url,
+                  removeUrl =
+                    Some(routes.RemoveAuthorisationYesNoController.onPageLoad(userAnswers.lrn, mode, Index(2)).url)
                 )
               )
+            )
           }
-        }
       }
     }
   }
+
 }

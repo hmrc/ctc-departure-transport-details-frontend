@@ -21,7 +21,7 @@ import models.reference.RichComparison
 import models.{DynamicEnumerableType, Radioable}
 import org.apache.commons.text.StringEscapeUtils
 import play.api.libs.functional.syntax.toFunctionalBuilderOps
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 case class Identification(code: String, description: String) extends Radioable[Identification] {
 
@@ -34,10 +34,7 @@ case class Identification(code: String, description: String) extends Radioable[I
 object Identification extends DynamicEnumerableType[Identification] {
 
   val reads: Reads[Identification] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(Identification.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(Identification.apply)
 
   implicit val format: Format[Identification] = Json.format[Identification]
 

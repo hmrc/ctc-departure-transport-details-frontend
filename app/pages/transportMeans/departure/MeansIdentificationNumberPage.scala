@@ -31,4 +31,5 @@ case class MeansIdentificationNumberPage(departureIndex: Index) extends Question
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.MeansIdentificationNumberController.onPageLoad(userAnswers.lrn, mode, departureIndex))
+
 }

@@ -39,4 +39,5 @@ case class AddIdentificationYesNoPage(activeIndex: Index) extends QuestionPage[B
       case Some(false) => userAnswers.remove(IdentificationPage(activeIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

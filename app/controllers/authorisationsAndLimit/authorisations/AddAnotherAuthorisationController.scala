@@ -39,15 +39,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherAuthorisationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportNavigatorProvider,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherAuthorisationView,
-  viewModelProvider: AddAnotherAuthorisationViewModelProvider,
-  authorisationTypesService: AuthorisationTypesService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportNavigatorProvider,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherAuthorisationView,
+    viewModelProvider: AddAnotherAuthorisationViewModelProvider,
+    authorisationTypesService: AuthorisationTypesService
 )(implicit config: FrontendAppConfig, ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -55,8 +55,8 @@ class AddAnotherAuthorisationController @Inject() (
   private def form(viewModel: AddAnotherAuthorisationViewModel): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       authorisationTypesService.getAuthorisationTypes(request.userAnswers, None).map {
         availableAuthorisationsYetToAdd =>
           val viewModel = viewModelProvider(request.userAnswers, mode, availableAuthorisationsYetToAdd)
@@ -70,10 +70,10 @@ class AddAnotherAuthorisationController @Inject() (
               Ok(view(preparedForm, lrn, viewModel))
           }
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       authorisationTypesService.getAuthorisationTypes(request.userAnswers, None).flatMap {
         availableAuthorisationsYetToAdd =>
           val viewModel = viewModelProvider(request.userAnswers, mode, availableAuthorisationsYetToAdd)
@@ -88,7 +88,9 @@ class AddAnotherAuthorisationController @Inject() (
                   .writeToSession(sessionRepository)
                   .and {
                     if (value) {
-                      _.navigateTo(authorisationRoutes.AuthorisationTypeController.onPageLoad(lrn, mode, viewModel.nextIndex))
+                      _.navigateTo(
+                        authorisationRoutes.AuthorisationTypeController.onPageLoad(lrn, mode, viewModel.nextIndex)
+                      )
                     } else {
                       val navigator: UserAnswersNavigator = navigatorProvider(mode)
                       _.navigateWith(navigator)
@@ -96,5 +98,6 @@ class AddAnotherAuthorisationController @Inject() (
                   }
             )
       }
-  }
+    }
+
 }

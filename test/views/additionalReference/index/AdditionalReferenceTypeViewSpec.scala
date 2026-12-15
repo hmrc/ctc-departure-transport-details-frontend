@@ -36,22 +36,22 @@ class AdditionalReferenceTypeViewSpec extends InputSelectViewBehaviours[Addition
       .instanceOf[AdditionalReferenceTypeView]
       .apply(form, lrn, values, NormalMode, additionalReferenceIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[AdditionalReferenceType] = arbitraryAdditionalReferenceType
+  override implicit val arbitraryT: Arbitrary[AdditionalReferenceType] = arbitraryAdditionalReferenceType
 
   override val prefix: String =
     "additionalReference.index.additionalReferenceType"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Additional reference")
+  behave.like(pageWithSectionCaption("Transport details - Additional reference"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithHint("Enter the reference name or code, like Carrier (AEO certificate number) or Y028.")
+  behave.like(pageWithHint("Enter the reference name or code, like Carrier (AEO certificate number) or Y028."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

@@ -44,4 +44,5 @@ case object ContainerIndicatorPage extends QuestionPage[OptionalBoolean] {
           .flatMap(_.remove(DeparturesSection))
       case None => super.cleanup(value, userAnswers)
     }
+
 }

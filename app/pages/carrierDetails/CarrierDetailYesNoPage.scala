@@ -39,4 +39,5 @@ case object CarrierDetailYesNoPage extends QuestionPage[Boolean] {
     case Some(false) => userAnswers.remove(CarrierDetailsSection)
     case _           => super.cleanup(value, userAnswers)
   }
+
 }

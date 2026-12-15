@@ -27,9 +27,9 @@ import uk.gov.hmrc.govukfrontend.views.html.components.implicits.*
 import utils.cyaHelpers.AnswersHelper
 
 class ActiveBorderTransportAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode,
-  index: Index
+    userAnswers: UserAnswers,
+    mode: Mode,
+    index: Index
 )(implicit messages: Messages, appConfig: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
@@ -101,9 +101,9 @@ class ActiveBorderTransportAnswersHelper(
 object ActiveBorderTransportAnswersHelper {
 
   def apply(
-    userAnswers: UserAnswers,
-    mode: Mode,
-    index: Index
+      userAnswers: UserAnswers,
+      mode: Mode,
+      index: Index
   )(implicit messages: Messages, appConfig: FrontendAppConfig): Seq[SummaryListRow] = {
     val helper = new ActiveBorderTransportAnswersHelper(userAnswers, mode, index)
 

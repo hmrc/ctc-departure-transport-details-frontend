@@ -31,4 +31,5 @@ case class ContainerIdentificationNumberPage(equipmentIndex: Index) extends Ques
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.ContainerIdentificationNumberController.onPageLoad(userAnswers.lrn, mode, equipmentIndex))
+
 }

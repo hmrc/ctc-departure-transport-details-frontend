@@ -28,4 +28,5 @@ class AuthorisationsInferredPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AuthorisationsInferredPage)
   }
+
 }

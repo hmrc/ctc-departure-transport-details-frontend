@@ -33,7 +33,11 @@ import pages.transportMeans.active.*
 import play.api.libs.json.{JsArray, Json}
 import viewModels.ListItem
 
-class ActiveBorderTransportsAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class ActiveBorderTransportsAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val officesOfTransit: JsArray = JsArray(Seq(Json.obj("foo" -> "bar")))
 
@@ -49,59 +53,55 @@ class ActiveBorderTransportsAnswersHelperSpec extends SpecBase with AppWithDefau
     }
 
     "when user answers populated with a complete active border transport" - {
-      "and AnotherVehicleCrossingBorder has been answered" in {
-        forAll(arbitrary[Nationality]) {
-          nationality =>
-            val initialAnswers = emptyUserAnswers
-              .setValue(SecurityDetailsTypePage, NoSecurityDetails)
-              .setValue(OfficesOfTransitSection, officesOfTransit)
-              .setValue(BorderModeOfTransportPage, BorderMode("1", "Maritime"))
-              .setValue(NationalityPage(index), nationality)
+      "and AnotherVehicleCrossingBorder has been answered" in
+        forAll(arbitrary[Nationality]) { nationality =>
+          val initialAnswers = emptyUserAnswers
+            .setValue(SecurityDetailsTypePage, NoSecurityDetails)
+            .setValue(OfficesOfTransitSection, officesOfTransit)
+            .setValue(BorderModeOfTransportPage, BorderMode("1", "Maritime"))
+            .setValue(NationalityPage(index), nationality)
 
-            forAll(arbitraryTransportMeansActiveAnswers(initialAnswers, index), arbitrary[Mode]) {
-              (userAnswers, mode) =>
-                val helper = new ActiveBorderTransportsAnswersHelper(userAnswers, mode)(messages, frontendAppConfig)
-                val active = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers).value.value
-                helper.listItems mustEqual Seq(
-                  Right(
-                    ListItem(
-                      name = active.asString,
-                      changeUrl = routes.CheckYourAnswersController.onPageLoad(userAnswers.lrn, mode, activeIndex).url,
-                      removeUrl = Some(routes.ConfirmRemoveBorderTransportController.onPageLoad(userAnswers.lrn, mode, index).url)
-                    )
-                  )
+          forAll(arbitraryTransportMeansActiveAnswers(initialAnswers, index), arbitrary[Mode]) { (userAnswers, mode) =>
+            val helper = new ActiveBorderTransportsAnswersHelper(userAnswers, mode)(messages, frontendAppConfig)
+            val active = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers).value.value
+            helper.listItems mustEqual Seq(
+              Right(
+                ListItem(
+                  name = active.asString,
+                  changeUrl = routes.CheckYourAnswersController.onPageLoad(userAnswers.lrn, mode, activeIndex).url,
+                  removeUrl =
+                    Some(routes.ConfirmRemoveBorderTransportController.onPageLoad(userAnswers.lrn, mode, index).url)
                 )
-            }
+              )
+            )
+          }
         }
-      }
     }
 
     "when user answers populated with an in progress active border transport" - {
-      "and identification type is defined" in {
-        forAll(arbitrary[Nationality]) {
-          nationality =>
-            val identificationType = Identification("11", "Name of a sea-going vessel")
-            val userAnswers = emptyUserAnswers
-              .setValue(SecurityDetailsTypePage, NoSecurityDetails)
-              .setValue(BorderModeOfTransportPage, BorderMode("3", "Road"))
-              .setValue(IdentificationPage(index), identificationType)
-              .setValue(NationalityPage(index), nationality)
+      "and identification type is defined" in
+        forAll(arbitrary[Nationality]) { nationality =>
+          val identificationType = Identification("11", "Name of a sea-going vessel")
+          val userAnswers = emptyUserAnswers
+            .setValue(SecurityDetailsTypePage, NoSecurityDetails)
+            .setValue(BorderModeOfTransportPage, BorderMode("3", "Road"))
+            .setValue(IdentificationPage(index), identificationType)
+            .setValue(NationalityPage(index), nationality)
 
-            forAll(arbitrary[Mode]) {
-              mode =>
-                val helper = new ActiveBorderTransportsAnswersHelper(userAnswers, mode)
-                helper.listItems mustEqual Seq(
-                  Left(
-                    ListItem(
-                      name = identificationType.asString,
-                      changeUrl = routes.IdentificationNumberController.onPageLoad(userAnswers.lrn, mode, index).url,
-                      removeUrl = Some(routes.ConfirmRemoveBorderTransportController.onPageLoad(userAnswers.lrn, mode, index).url)
-                    )
-                  )
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new ActiveBorderTransportsAnswersHelper(userAnswers, mode)
+            helper.listItems mustEqual Seq(
+              Left(
+                ListItem(
+                  name = identificationType.asString,
+                  changeUrl = routes.IdentificationNumberController.onPageLoad(userAnswers.lrn, mode, index).url,
+                  removeUrl =
+                    Some(routes.ConfirmRemoveBorderTransportController.onPageLoad(userAnswers.lrn, mode, index).url)
                 )
-            }
+              )
+            )
+          }
         }
-      }
 
       "and identification is defined" in {
         val identificationNumber = nonEmptyString.sample.value
@@ -111,18 +111,18 @@ class ActiveBorderTransportsAnswersHelperSpec extends SpecBase with AppWithDefau
           .setValue(InferredIdentificationPage(index), Identification("21", "Train number"))
           .setValue(IdentificationNumberPage(index), identificationNumber)
 
-        forAll(arbitrary[Mode]) {
-          mode =>
-            val helper = new ActiveBorderTransportsAnswersHelper(userAnswers, mode)
-            helper.listItems mustEqual Seq(
-              Left(
-                ListItem(
-                  name = identificationNumber,
-                  changeUrl = routes.NationalityController.onPageLoad(userAnswers.lrn, mode, index).url,
-                  removeUrl = Some(routes.ConfirmRemoveBorderTransportController.onPageLoad(userAnswers.lrn, mode, index).url)
-                )
+        forAll(arbitrary[Mode]) { mode =>
+          val helper = new ActiveBorderTransportsAnswersHelper(userAnswers, mode)
+          helper.listItems mustEqual Seq(
+            Left(
+              ListItem(
+                name = identificationNumber,
+                changeUrl = routes.NationalityController.onPageLoad(userAnswers.lrn, mode, index).url,
+                removeUrl =
+                  Some(routes.ConfirmRemoveBorderTransportController.onPageLoad(userAnswers.lrn, mode, index).url)
               )
             )
+          )
         }
       }
 
@@ -135,20 +135,21 @@ class ActiveBorderTransportsAnswersHelperSpec extends SpecBase with AppWithDefau
           .setValue(IdentificationPage(index), identificationType)
           .setValue(IdentificationNumberPage(index), identificationNumber)
 
-        forAll(arbitrary[Mode]) {
-          mode =>
-            val helper = new ActiveBorderTransportsAnswersHelper(userAnswers, mode)
-            helper.listItems mustEqual Seq(
-              Left(
-                ListItem(
-                  name = s"${identificationType.asString} - $identificationNumber",
-                  changeUrl = routes.NationalityController.onPageLoad(userAnswers.lrn, mode, index).url,
-                  removeUrl = Some(routes.ConfirmRemoveBorderTransportController.onPageLoad(userAnswers.lrn, mode, index).url)
-                )
+        forAll(arbitrary[Mode]) { mode =>
+          val helper = new ActiveBorderTransportsAnswersHelper(userAnswers, mode)
+          helper.listItems mustEqual Seq(
+            Left(
+              ListItem(
+                name = s"${identificationType.asString} - $identificationNumber",
+                changeUrl = routes.NationalityController.onPageLoad(userAnswers.lrn, mode, index).url,
+                removeUrl =
+                  Some(routes.ConfirmRemoveBorderTransportController.onPageLoad(userAnswers.lrn, mode, index).url)
               )
             )
+          )
         }
       }
     }
   }
+
 }

@@ -35,46 +35,50 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class PaymentMethodController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: PaymentMethodView,
-  service: PaymentMethodsService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: PaymentMethodView,
+    service: PaymentMethodsService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(paymentMethods: Seq[PaymentMethod]): Form[PaymentMethod] = formProvider[PaymentMethod]("equipment.paymentMethod", paymentMethods)
+  private def form(paymentMethods: Seq[PaymentMethod]): Form[PaymentMethod] =
+    formProvider[PaymentMethod]("equipment.paymentMethod", paymentMethods)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getPaymentMethods().map {
-        paymentMethods =>
-          val preparedForm = request.userAnswers.get(PaymentMethodPage) match {
-            case None        => form(paymentMethods)
-            case Some(value) => form(paymentMethods).fill(value)
-          }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getPaymentMethods().map { paymentMethods =>
+        val preparedForm = request.userAnswers.get(PaymentMethodPage) match {
+          case None        => form(paymentMethods)
+          case Some(value) => form(paymentMethods).fill(value)
+        }
 
-          Ok(view(preparedForm, lrn, paymentMethods, mode))
+        Ok(view(preparedForm, lrn, paymentMethods, mode))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getPaymentMethods().flatMap {
-        paymentMethods =>
-          form(paymentMethods)
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, paymentMethods, mode))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode)
-                PaymentMethodPage.writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getPaymentMethods().flatMap { paymentMethods =>
+        form(paymentMethods)
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, paymentMethods, mode))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode)
+              PaymentMethodPage
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

@@ -142,4 +142,5 @@ class AddPaymentMethodYesNoControllerSpec extends SpecBase with AppWithDefaultMo
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

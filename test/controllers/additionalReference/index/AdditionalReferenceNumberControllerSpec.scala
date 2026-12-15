@@ -34,15 +34,19 @@ import scala.concurrent.Future
 
 class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private lazy val formProvider                   = new AdditionalReferenceNumberFormProvider()
-  private lazy val form                           = formProvider("additionalReference.index.additionalReferenceNumber")
-  private val mode                                = NormalMode
-  private lazy val additionalReferenceNumberRoute = routes.AdditionalReferenceNumberController.onPageLoad(lrn, mode, additionalReferenceIndex).url
+  private lazy val formProvider = new AdditionalReferenceNumberFormProvider()
+  private lazy val form         = formProvider("additionalReference.index.additionalReferenceNumber")
+  private val mode              = NormalMode
+
+  private lazy val additionalReferenceNumberRoute =
+    routes.AdditionalReferenceNumberController.onPageLoad(lrn, mode, additionalReferenceIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[AdditionalReferenceNavigatorProvider]).toInstance(fakeAdditionalReferenceNavigatorProvider))
+      .overrides(
+        bind(classOf[AdditionalReferenceNavigatorProvider]).toInstance(fakeAdditionalReferenceNavigatorProvider)
+      )
 
   "AdditionalReferenceNumber Controller" - {
 
@@ -64,7 +68,8 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(AdditionalReferenceNumberPage(additionalReferenceIndex), "test string")
+      val userAnswers =
+        emptyUserAnswers.setValue(AdditionalReferenceNumberPage(additionalReferenceIndex), "test string")
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalReferenceNumberRoute)
@@ -143,4 +148,5 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

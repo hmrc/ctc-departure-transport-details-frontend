@@ -39,4 +39,5 @@ case object AddBorderModeOfTransportYesNoPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(BorderModeOfTransportPage)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

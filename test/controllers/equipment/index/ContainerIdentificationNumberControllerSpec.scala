@@ -36,11 +36,16 @@ import scala.concurrent.Future
 
 class ContainerIdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
-  private val formProvider                            = new ContainerIdentificationNumberFormProvider()
-  private def form(otherIds: Seq[String] = Nil)       = formProvider("equipment.index.containerIdentificationNumber", otherIds)
-  private val validAnswer                             = "testString"
-  private val mode                                    = NormalMode
-  private def identificationNumberRoute(index: Index) = routes.ContainerIdentificationNumberController.onPageLoad(lrn, mode, index).url
+  private val formProvider = new ContainerIdentificationNumberFormProvider()
+
+  private def form(otherIds: Seq[String] = Nil) =
+    formProvider("equipment.index.containerIdentificationNumber", otherIds)
+
+  private val validAnswer = "testString"
+  private val mode        = NormalMode
+
+  private def identificationNumberRoute(index: Index) =
+    routes.ContainerIdentificationNumberController.onPageLoad(lrn, mode, index).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -158,7 +163,7 @@ class ContainerIdentificationNumberControllerSpec extends SpecBase with AppWithD
 
       val invalidAnswer = ""
 
-      val request    = FakeRequest(POST, identificationNumberRoute(equipmentIndex)).withFormUrlEncodedBody(("value", ""))
+      val request = FakeRequest(POST, identificationNumberRoute(equipmentIndex)).withFormUrlEncodedBody(("value", ""))
       val filledForm = form().bind(Map("value" -> invalidAnswer))
 
       val result = route(app, request).value
@@ -198,4 +203,5 @@ class ContainerIdentificationNumberControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -27,9 +27,9 @@ import play.api.i18n.Messages
 import utils.cyaHelpers.{AnswersHelper, RichListItems}
 import viewModels.ListItem
 
-class DeparturesTransportMeansAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit
-  messages: Messages,
-  config: FrontendAppConfig
+class DeparturesTransportMeansAnswersHelper(userAnswers: UserAnswers, mode: Mode)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
 ) extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] = {
@@ -40,13 +40,13 @@ class DeparturesTransportMeansAnswersHelper(userAnswers: UserAnswers, mode: Mode
         userAnswers.get(MeansIdentificationNumberPage(index))
       ).forAddAnotherDisplay
 
-    buildListItems(DeparturesSection) {
-      index =>
-        buildListItem[TransportMeansDepartureDomain](
-          nameWhenComplete = _.asString,
-          nameWhenInProgress = Some(nameWhenInProgress(index)),
-          removeRoute = Some(routes.RemoveDepartureMeansOfTransportYesNoController.onPageLoad(userAnswers.lrn, mode, index))
-        )(TransportMeansDepartureDomain.userAnswersReader(index).apply(Nil))
+    buildListItems(DeparturesSection) { index =>
+      buildListItem[TransportMeansDepartureDomain](
+        nameWhenComplete = _.asString,
+        nameWhenInProgress = Some(nameWhenInProgress(index)),
+        removeRoute =
+          Some(routes.RemoveDepartureMeansOfTransportYesNoController.onPageLoad(userAnswers.lrn, mode, index))
+      )(TransportMeansDepartureDomain.userAnswersReader(index).apply(Nil))
     }.checkRemoveLinks(userAnswers.get(AddDepartureTransportMeansYesNoPage).isEmpty)
   }
 

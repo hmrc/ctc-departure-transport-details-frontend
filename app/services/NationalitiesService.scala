@@ -25,7 +25,7 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class NationalitiesService @Inject() (
-  referenceDataConnector: ReferenceDataConnector
+    referenceDataConnector: ReferenceDataConnector
 )(implicit ec: ExecutionContext) {
 
   def getNationalities()(implicit hc: HeaderCarrier): Future[SelectableList[Nationality]] =
@@ -33,4 +33,5 @@ class NationalitiesService @Inject() (
       .getNationalities()
       .map(_.resolve())
       .map(SelectableList(_))
+
 }

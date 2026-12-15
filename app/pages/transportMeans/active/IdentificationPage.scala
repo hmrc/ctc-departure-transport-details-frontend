@@ -40,6 +40,7 @@ abstract class BaseIdentificationPage(index: Index) extends QuestionPage[Identif
       case Some(_) => userAnswers.remove(IdentificationNumberPage(index)).flatMap(cleanup)
       case _       => super.cleanup(value, userAnswers)
     }
+
 }
 
 case class IdentificationPage(index: Index) extends BaseIdentificationPage(index) {
@@ -47,11 +48,15 @@ case class IdentificationPage(index: Index) extends BaseIdentificationPage(index
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(InferredIdentificationPage(index))
+
 }
 
-case class InferredIdentificationPage(index: Index) extends BaseIdentificationPage(index) with InferredPage[Identification] {
+case class InferredIdentificationPage(index: Index)
+    extends BaseIdentificationPage(index)
+    with InferredPage[Identification] {
   override def toString: String = "inferredIdentification"
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(IdentificationPage(index))
+
 }

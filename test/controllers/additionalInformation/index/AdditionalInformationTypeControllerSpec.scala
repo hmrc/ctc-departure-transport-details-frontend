@@ -35,29 +35,40 @@ import scala.concurrent.Future
 
 class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private val additionalInformationCode1    = arbitraryAdditionalInformationCode.arbitrary.sample.get
-  private val additionalInformationCode2    = arbitraryAdditionalInformationCode.arbitrary.sample.get
-  private val additionalInformationCodeList = SelectableList(Seq(additionalInformationCode1, additionalInformationCode2))
+  private val additionalInformationCode1 = arbitraryAdditionalInformationCode.arbitrary.sample.get
+  private val additionalInformationCode2 = arbitraryAdditionalInformationCode.arbitrary.sample.get
+
+  private val additionalInformationCodeList = SelectableList(
+    Seq(additionalInformationCode1, additionalInformationCode2)
+  )
 
   private val formProvider = new AdditionalInformationTypeFormProvider()
   private val field        = formProvider.field
-  private val form         = formProvider("additionalInformation.index.additionalInformationType", additionalInformationCodeList)
-  private val mode         = NormalMode
+
+  private val form =
+    formProvider("additionalInformation.index.additionalInformationType", additionalInformationCodeList)
+
+  private val mode = NormalMode
 
   private val mockAdditionalInformationService: AdditionalInformationService = mock[AdditionalInformationService]
-  private lazy val additionalInformationTypeRoute = routes.AdditionalInformationTypeController.onPageLoad(additionalInformationIndex, lrn, mode).url
+
+  private lazy val additionalInformationTypeRoute =
+    routes.AdditionalInformationTypeController.onPageLoad(additionalInformationIndex, lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[AdditionalInformationNavigatorProvider]).toInstance(fakeAdditionalInformationNavigatorProvider))
+      .overrides(
+        bind(classOf[AdditionalInformationNavigatorProvider]).toInstance(fakeAdditionalInformationNavigatorProvider)
+      )
       .overrides(bind(classOf[AdditionalInformationService]).toInstance(mockAdditionalInformationService))
 
   "AdditionalInformationType Controller" - {
 
     "must return OK and the correct view for a GET" in {
 
-      when(mockAdditionalInformationService.getAdditionalInformationCodes(any())(any())).thenReturn(Future.successful(additionalInformationCodeList))
+      when(mockAdditionalInformationService.getAdditionalInformationCodes(any())(any()))
+        .thenReturn(Future.successful(additionalInformationCodeList))
       setExistingUserAnswers(emptyUserAnswers)
 
       val request = FakeRequest(GET, additionalInformationTypeRoute)
@@ -69,13 +80,18 @@ class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefau
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, lrn, additionalInformationCodeList.values, mode, additionalInformationIndex)(request, messages).toString
+        view(form, lrn, additionalInformationCodeList.values, mode, additionalInformationIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      when(mockAdditionalInformationService.getAdditionalInformationCodes(any())(any())).thenReturn(Future.successful(additionalInformationCodeList))
-      val userAnswers = emptyUserAnswers.setValue(AdditionalInformationTypePage(additionalInformationIndex), additionalInformationCode1)
+      when(mockAdditionalInformationService.getAdditionalInformationCodes(any())(any()))
+        .thenReturn(Future.successful(additionalInformationCodeList))
+      val userAnswers =
+        emptyUserAnswers.setValue(AdditionalInformationTypePage(additionalInformationIndex), additionalInformationCode1)
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalInformationTypeRoute)
@@ -89,12 +105,16 @@ class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefau
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, lrn, additionalInformationCodeList.values, mode, additionalInformationIndex)(request, messages).toString
+        view(filledForm, lrn, additionalInformationCodeList.values, mode, additionalInformationIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockAdditionalInformationService.getAdditionalInformationCodes(any())(any())).thenReturn(Future.successful(additionalInformationCodeList))
+      when(mockAdditionalInformationService.getAdditionalInformationCodes(any())(any()))
+        .thenReturn(Future.successful(additionalInformationCodeList))
       when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
@@ -111,7 +131,8 @@ class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefau
 
     "must return a Bad Request and errors when invalid data is submitted" in {
 
-      when(mockAdditionalInformationService.getAdditionalInformationCodes(any())(any())).thenReturn(Future.successful(additionalInformationCodeList))
+      when(mockAdditionalInformationService.getAdditionalInformationCodes(any())(any()))
+        .thenReturn(Future.successful(additionalInformationCodeList))
       setExistingUserAnswers(emptyUserAnswers)
 
       val request   = FakeRequest(POST, additionalInformationTypeRoute).withFormUrlEncodedBody((field, "invalid value"))
@@ -124,7 +145,10 @@ class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefau
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, lrn, additionalInformationCodeList.values, mode, additionalInformationIndex)(request, messages).toString
+        view(boundForm, lrn, additionalInformationCodeList.values, mode, additionalInformationIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -153,4 +177,5 @@ class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

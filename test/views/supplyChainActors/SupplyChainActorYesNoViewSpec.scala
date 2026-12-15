@@ -29,24 +29,26 @@ class SupplyChainActorYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "supplyChainActors.supplyChainActorYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Supply chain actor")
+  behave.like(pageWithSectionCaption("Transport details - Supply chain actor"))
 
-  behave like pageWithContent(
-    "p",
-    "This is someone who helps move the goods to their destination. They can be a consolidator, freight forwarder, manufacturer or warehouse keeper."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is someone who helps move the goods to their destination. They can be a consolidator, freight forwarder, manufacturer or warehouse keeper."
+    )
   )
 
-  behave like pageWithContent("p", "You can add supply chain actors for specific items in your Items section.")
+  behave.like(pageWithContent("p", "You can add supply chain actors for specific items in your Items section."))
 
-  behave like pageWithContent("p", "Adding a supply chain actor is optional.")
+  behave.like(pageWithContent("p", "Adding a supply chain actor is optional."))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

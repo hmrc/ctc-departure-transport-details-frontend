@@ -35,13 +35,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherBorderTransportController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  viewModelProvider: AddAnotherBorderTransportViewModelProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherBorderTransportView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    viewModelProvider: AddAnotherBorderTransportViewModelProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherBorderTransportView
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -63,8 +63,8 @@ class AddAnotherBorderTransportController @Inject() (
       }
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       lazy val viewModel = viewModelProvider(request.userAnswers, mode)
       form(viewModel)
         .bindFromRequest()
@@ -79,9 +79,12 @@ class AddAnotherBorderTransportController @Inject() (
                 if (value) {
                   _.navigateTo(routes.IdentificationController.onPageLoad(lrn, mode, viewModel.nextIndex))
                 } else {
-                  _.navigateTo(controllers.transportMeans.routes.TransportMeansCheckYourAnswersController.onPageLoad(lrn, mode))
+                  _.navigateTo(
+                    controllers.transportMeans.routes.TransportMeansCheckYourAnswersController.onPageLoad(lrn, mode)
+                  )
                 }
               }
         )
-  }
+    }
+
 }

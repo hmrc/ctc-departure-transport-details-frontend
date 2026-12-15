@@ -27,7 +27,11 @@ import pages.transportMeans.AddInlandModeYesNoPage
 import pages.transportMeans.departure.*
 import viewModels.transportMeans.departure.DepartureTransportMeansAnswersViewModel.DepartureTransportMeansAnswersViewModelProvider
 
-class DepartureTransportMeansAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DepartureTransportMeansAnswersViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   val mode: Mode = arbitrary[Mode].sample.value
 
@@ -55,4 +59,5 @@ class DepartureTransportMeansAnswersViewModelSpec extends SpecBase with AppWithD
       departureTransportMeansSection.addAnotherLink must not be defined
     }
   }
+
 }

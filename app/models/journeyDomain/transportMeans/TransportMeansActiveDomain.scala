@@ -31,11 +31,11 @@ import play.api.i18n.Messages
 import play.api.mvc.Call
 
 case class TransportMeansActiveDomain(
-  identification: Identification,
-  identificationNumber: String,
-  nationality: Nationality,
-  customsOffice: CustomsOffice,
-  conveyanceReferenceNumber: Option[String]
+    identification: Identification,
+    identificationNumber: String,
+    nationality: Nationality,
+    customsOffice: CustomsOffice,
+    conveyanceReferenceNumber: Option[String]
 )(val index: Index)
     extends JourneyDomainModel {
 
@@ -48,7 +48,9 @@ case class TransportMeansActiveDomain(
       case None        => TransportMeansSection.route(userAnswers, mode)
     }
 
-  override def page(userAnswers: UserAnswers): Option[Section[?]] = Option.when(TransportMeansActiveDomain.hasMultiplicity(userAnswers))(ActiveSection(index))
+  override def page(userAnswers: UserAnswers): Option[Section[?]] =
+    Option.when(TransportMeansActiveDomain.hasMultiplicity(userAnswers))(ActiveSection(index))
+
 }
 
 object TransportMeansActiveDomain {
@@ -67,7 +69,9 @@ object TransportMeansActiveDomain {
       case (false, true) =>
         ConveyanceReferenceNumberPage(index).reader.toOption
       case _ =>
-        ConveyanceReferenceNumberYesNoPage(index).filterOptionalDependent(identity)(ConveyanceReferenceNumberPage(index).reader)
+        ConveyanceReferenceNumberYesNoPage(index).filterOptionalDependent(identity)(
+          ConveyanceReferenceNumberPage(index).reader
+        )
     }
 
   implicit def userAnswersReader(index: Index): Read[TransportMeansActiveDomain] =
@@ -78,4 +82,5 @@ object TransportMeansActiveDomain {
       CustomsOfficeActiveBorderPage(index).reader,
       conveyanceReader(index)
     ).map(TransportMeansActiveDomain.apply(_, _, _, _, _)(index))
+
 }

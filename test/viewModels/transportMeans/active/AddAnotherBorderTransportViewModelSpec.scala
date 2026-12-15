@@ -25,33 +25,34 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.transportMeans.active.AddAnotherBorderTransportViewModel.AddAnotherBorderTransportViewModelProvider
 import uk.gov.hmrc.govukfrontend.views.html.components.implicits.*
 
-class AddAnotherBorderTransportViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherBorderTransportViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
-    "when there is one incident" in {
-      forAll(arbitrary[Mode]) {
-        mode =>
-          val userAnswers = arbitraryTransportMeansActiveAnswers(emptyUserAnswers, activeIndex).sample.value
+    "when there is one incident" in
+      forAll(arbitrary[Mode]) { mode =>
+        val userAnswers = arbitraryTransportMeansActiveAnswers(emptyUserAnswers, activeIndex).sample.value
 
-          val result = new AddAnotherBorderTransportViewModelProvider()(frontendAppConfig)(userAnswers, mode)
-          result.listItems.length mustEqual 1
-          result.title mustEqual "You have added 1 border means of transport"
-          result.heading mustEqual "You have added 1 border means of transport"
-          result.legend mustEqual "Do you want to add another border means of transport?"
-          result.hint mustEqual "Only include vehicles that cross into another CTC country. As the EU is one CTC country, you don’t need to provide vehicle changes that stay within the EU.".toText
-          result.maxLimitLabel mustEqual "You cannot add any more border means of transport. To add another, you need to remove one first."
+        val result = new AddAnotherBorderTransportViewModelProvider()(frontendAppConfig)(userAnswers, mode)
+        result.listItems.length mustEqual 1
+        result.title mustEqual "You have added 1 border means of transport"
+        result.heading mustEqual "You have added 1 border means of transport"
+        result.legend mustEqual "Do you want to add another border means of transport?"
+        result.hint mustEqual "Only include vehicles that cross into another CTC country. As the EU is one CTC country, you don’t need to provide vehicle changes that stay within the EU.".toText
+        result.maxLimitLabel mustEqual "You cannot add any more border means of transport. To add another, you need to remove one first."
       }
-    }
 
     "when there are multiple incidents" in {
       val formatter = java.text.NumberFormat.getIntegerInstance
 
       forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxActiveBorderTransports)) {
         (mode, activeBorderTransports) =>
-          val userAnswers = (0 until activeBorderTransports).foldLeft(emptyUserAnswers) {
-            (acc, i) =>
-              arbitraryTransportMeansActiveAnswers(acc, Index(i)).sample.value
+          val userAnswers = (0 until activeBorderTransports).foldLeft(emptyUserAnswers) { (acc, i) =>
+            arbitraryTransportMeansActiveAnswers(acc, Index(i)).sample.value
           }
 
           val result = new AddAnotherBorderTransportViewModelProvider()(frontendAppConfig)(userAnswers, mode)
@@ -64,4 +65,5 @@ class AddAnotherBorderTransportViewModelSpec extends SpecBase with AppWithDefaul
       }
     }
   }
+
 }

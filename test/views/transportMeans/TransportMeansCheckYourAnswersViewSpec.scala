@@ -35,17 +35,17 @@ class TransportMeansCheckYourAnswersViewSpec extends CheckYourAnswersViewBehavio
   override def viewWithSections(sections: Seq[Section]): HtmlFormat.Appendable =
     injector.instanceOf[TransportMeansCheckYourAnswersView].apply(lrn, mode, sections)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Modes and means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Modes and means of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCheckYourAnswers()
+  behave.like(pageWithCheckYourAnswers())
 
-  behave like pageWithFormAction(routes.TransportMeansCheckYourAnswersController.onSubmit(lrn, mode).url)
+  behave.like(pageWithFormAction(routes.TransportMeansCheckYourAnswersController.onSubmit(lrn, mode).url))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

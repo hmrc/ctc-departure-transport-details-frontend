@@ -36,27 +36,24 @@ class TransportMeansDomainSpec extends SpecBase with ScalaCheckPropertyChecks wi
           val userAnswers = emptyUserAnswers
             .setValue(SecurityDetailsTypePage, NoSecurityDetails)
 
-          forAll(arbitraryTransportMeansDepartureAnswers(userAnswers, departureIndex)) {
-            userAnswers =>
-              val result = TransportMeansDomain.userAnswersReader.apply(Nil).run(userAnswers)
+          forAll(arbitraryTransportMeansDepartureAnswers(userAnswers, departureIndex)) { userAnswers =>
+            val result = TransportMeansDomain.userAnswersReader.apply(Nil).run(userAnswers)
 
-              result.left.value.page mustEqual AddBorderModeOfTransportYesNoPage
+            result.left.value.page mustEqual AddBorderModeOfTransportYesNoPage
           }
         }
 
         "security type is details (1,2,3)" in {
           val securityGen = arbitrary[String](arbitrarySomeSecurityDetailsType)
-          forAll(securityGen) {
-            securityType =>
-              val userAnswers = emptyUserAnswers
-                .setValue(SecurityDetailsTypePage, securityType)
+          forAll(securityGen) { securityType =>
+            val userAnswers = emptyUserAnswers
+              .setValue(SecurityDetailsTypePage, securityType)
 
-              forAll(arbitraryTransportMeansDepartureAnswers(userAnswers, departureIndex)) {
-                userAnswers =>
-                  val result = TransportMeansDomain.userAnswersReader.apply(Nil).run(userAnswers)
+            forAll(arbitraryTransportMeansDepartureAnswers(userAnswers, departureIndex)) { userAnswers =>
+              val result = TransportMeansDomain.userAnswersReader.apply(Nil).run(userAnswers)
 
-                  result.left.value.page mustEqual BorderModeOfTransportPage
-              }
+              result.left.value.page mustEqual BorderModeOfTransportPage
+            }
           }
         }
       }
@@ -71,31 +68,29 @@ class TransportMeansDomainSpec extends SpecBase with ScalaCheckPropertyChecks wi
           .setValue(SecurityDetailsTypePage, NoSecurityDetails)
           .setValue(AddBorderModeOfTransportYesNoPage, false)
 
-        forAll(arbitraryTransportMeansDepartureAnswers(userAnswers, departureIndex)) {
-          userAnswers =>
-            val result = TransportMeansDomain.userAnswersReader.apply(Nil).run(userAnswers)
+        forAll(arbitraryTransportMeansDepartureAnswers(userAnswers, departureIndex)) { userAnswers =>
+          val result = TransportMeansDomain.userAnswersReader.apply(Nil).run(userAnswers)
 
-            result.left.value.page mustEqual AddActiveBorderTransportMeansYesNoPage
+          result.left.value.page mustEqual AddActiveBorderTransportMeansYesNoPage
         }
       }
 
       "securityDetails is not type NoSecurityDetails" in {
         val securityGen = arbitrary[String](arbitrarySomeSecurityDetailsType)
-        forAll(securityGen) {
-          securityType =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddDepartureTransportMeansYesNoPage, true)
-              .setValue(SecurityDetailsTypePage, securityType)
-              .setValue(BorderModeOfTransportPage, arbitrary[BorderMode].sample.value)
+        forAll(securityGen) { securityType =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddDepartureTransportMeansYesNoPage, true)
+            .setValue(SecurityDetailsTypePage, securityType)
+            .setValue(BorderModeOfTransportPage, arbitrary[BorderMode].sample.value)
 
-            forAll(arbitraryTransportMeansDepartureAnswers(userAnswers, departureIndex)) {
-              userAnswers =>
-                val result = TransportMeansDomain.userAnswersReader.apply(Nil).run(userAnswers)
+          forAll(arbitraryTransportMeansDepartureAnswers(userAnswers, departureIndex)) { userAnswers =>
+            val result = TransportMeansDomain.userAnswersReader.apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual IdentificationPage(index)
-            }
+            result.left.value.page mustEqual IdentificationPage(index)
+          }
         }
       }
     }
   }
+
 }

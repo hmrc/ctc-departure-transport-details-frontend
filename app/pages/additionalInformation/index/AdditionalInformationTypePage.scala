@@ -24,7 +24,8 @@ import pages.sections.additionalInformation.AdditionalInformationSection
 import play.api.libs.json.JsPath
 import play.api.mvc.Call
 
-case class AdditionalInformationTypePage(additionalInformationIndex: Index) extends QuestionPage[AdditionalInformationCode] {
+case class AdditionalInformationTypePage(additionalInformationIndex: Index)
+    extends QuestionPage[AdditionalInformationCode] {
 
   override def path: JsPath = AdditionalInformationSection(additionalInformationIndex).path \ toString
 
@@ -32,4 +33,5 @@ case class AdditionalInformationTypePage(additionalInformationIndex: Index) exte
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AdditionalInformationTypeController.onPageLoad(additionalInformationIndex, userAnswers.lrn, mode))
+
 }

@@ -38,4 +38,5 @@ case class AddIdentificationTypeYesNoPage(departureIndex: Index) extends Questio
     case Some(false) => userAnswers.remove(IdentificationPage(departureIndex))
     case _           => super.cleanup(value, userAnswers)
   }
+
 }

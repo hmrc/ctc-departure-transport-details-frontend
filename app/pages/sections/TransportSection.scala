@@ -29,4 +29,5 @@ case object TransportSection extends Section[JsObject] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.TransportAnswersController.onPageLoad(userAnswers.lrn))
+
 }

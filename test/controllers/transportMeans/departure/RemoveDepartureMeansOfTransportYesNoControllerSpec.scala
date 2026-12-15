@@ -36,14 +36,19 @@ import views.html.transportMeans.departure.RemoveDepartureMeansOfTransportYesNoV
 
 import scala.concurrent.Future
 
-class RemoveDepartureMeansOfTransportYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
+class RemoveDepartureMeansOfTransportYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators {
 
   private val formProvider = new YesNoFormProvider()
-  private val form         = formProvider("transportMeans.departure.removeTransportMeansOfDepartureYesNo", index.display)
-  private val mode         = NormalMode
+  private val form = formProvider("transportMeans.departure.removeTransportMeansOfDepartureYesNo", index.display)
+  private val mode = NormalMode
 
   private lazy val removeDepartureTransportMeansRoute =
-    controllers.transportMeans.departure.routes.RemoveDepartureMeansOfTransportYesNoController.onPageLoad(lrn, mode, index).url
+    controllers.transportMeans.departure.routes.RemoveDepartureMeansOfTransportYesNoController
+      .onPageLoad(lrn, mode, index)
+      .url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -51,30 +56,27 @@ class RemoveDepartureMeansOfTransportYesNoControllerSpec extends SpecBase with A
 
   "RemoveBorderTransportYesNoController Controller" - {
 
-    "must return OK and the correct view for a GET" in {
+    "must return OK and the correct view for a GET" in
+      forAll(arbitrary[Identification].sample.value, nonEmptyString) { (identifier, identificationNumber) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(IdentificationPage(index), identifier)
+          .setValue(MeansIdentificationNumberPage(index), identificationNumber)
 
-      forAll(arbitrary[Identification].sample.value, nonEmptyString) {
-        (identifier, identificationNumber) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(IdentificationPage(index), identifier)
-            .setValue(MeansIdentificationNumberPage(index), identificationNumber)
+        val insetText = TransportMeans(index, Some(identifier), Some(identificationNumber)).forRemoveDisplay
 
-          val insetText = TransportMeans(index, Some(identifier), Some(identificationNumber)).forRemoveDisplay
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val request = FakeRequest(GET, removeDepartureTransportMeansRoute)
 
-          val request = FakeRequest(GET, removeDepartureTransportMeansRoute)
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        val view = injector.instanceOf[RemoveDepartureMeansOfTransportYesNoView]
 
-          val view = injector.instanceOf[RemoveDepartureMeansOfTransportYesNoView]
+        status(result) mustEqual OK
 
-          status(result) mustEqual OK
-
-          contentAsString(result) mustEqual
-            view(form, lrn, mode, index, insetText)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, lrn, mode, index, insetText)(request, messages).toString
       }
-    }
 
     "when yes submitted" - {
       "must redirect to add another departureTransportMeans and remove departureTransportMeans at specified index" in {
@@ -91,7 +93,9 @@ class RemoveDepartureMeansOfTransportYesNoControllerSpec extends SpecBase with A
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual routes.AddAnotherDepartureTransportMeansController.onPageLoad(lrn, mode).url
+        redirectLocation(result).value mustEqual routes.AddAnotherDepartureTransportMeansController
+          .onPageLoad(lrn, mode)
+          .url
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
@@ -114,7 +118,9 @@ class RemoveDepartureMeansOfTransportYesNoControllerSpec extends SpecBase with A
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual routes.AddAnotherDepartureTransportMeansController.onPageLoad(lrn, mode).url
+        redirectLocation(result).value mustEqual routes.AddAnotherDepartureTransportMeansController
+          .onPageLoad(lrn, mode)
+          .url
 
         verify(mockSessionRepository, never()).set(any())(any())
 
@@ -134,36 +140,35 @@ class RemoveDepartureMeansOfTransportYesNoControllerSpec extends SpecBase with A
 
       status(result) mustEqual SEE_OTHER
 
-      redirectLocation(result).value mustEqual routes.AddAnotherDepartureTransportMeansController.onPageLoad(lrn, mode).url
+      redirectLocation(result).value mustEqual routes.AddAnotherDepartureTransportMeansController
+        .onPageLoad(lrn, mode)
+        .url
     }
 
-    "must return a Bad Request and errors when invalid data is submitted" in {
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(arbitrary[Identification], nonEmptyString) { (identifier, identificationNumber) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(IdentificationPage(index), identifier)
+          .setValue(MeansIdentificationNumberPage(index), identificationNumber)
 
-      forAll(arbitrary[Identification], nonEmptyString) {
-        (identifier, identificationNumber) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(IdentificationPage(index), identifier)
-            .setValue(MeansIdentificationNumberPage(index), identificationNumber)
+        val insetText = TransportMeans(index, Some(identifier), Some(identificationNumber)).forRemoveDisplay
 
-          val insetText = TransportMeans(index, Some(identifier), Some(identificationNumber)).forRemoveDisplay
+        setExistingUserAnswers(userAnswers)
 
-          setExistingUserAnswers(userAnswers)
+        val invalidAnswer = ""
 
-          val invalidAnswer = ""
+        val request    = FakeRequest(POST, removeDepartureTransportMeansRoute).withFormUrlEncodedBody(("value", ""))
+        val filledForm = form.bind(Map("value" -> invalidAnswer))
 
-          val request    = FakeRequest(POST, removeDepartureTransportMeansRoute).withFormUrlEncodedBody(("value", ""))
-          val filledForm = form.bind(Map("value" -> invalidAnswer))
+        val result = route(app, request).value
 
-          val result = route(app, request).value
+        status(result) mustEqual BAD_REQUEST
 
-          status(result) mustEqual BAD_REQUEST
+        val view = injector.instanceOf[RemoveDepartureMeansOfTransportYesNoView]
 
-          val view = injector.instanceOf[RemoveDepartureMeansOfTransportYesNoView]
-
-          contentAsString(result) mustEqual
-            view(filledForm, lrn, mode, index, insetText)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(filledForm, lrn, mode, index, insetText)(request, messages).toString
       }
-    }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
 
@@ -192,4 +197,5 @@ class RemoveDepartureMeansOfTransportYesNoControllerSpec extends SpecBase with A
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

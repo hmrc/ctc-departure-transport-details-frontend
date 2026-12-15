@@ -39,7 +39,9 @@ class Module extends AbstractModule {
     bind(classOf[TransportMeansActiveNavigatorProvider]).to(classOf[TransportMeansActiveNavigatorProviderImpl])
     bind(classOf[TransportMeansDepartureNavigatorProvider]).to(classOf[TransportMeansDepartureNavigatorProviderImpl])
     bind(classOf[TransportMeansActiveListNavigatorProvider]).to(classOf[TransportMeansActiveListNavigatorProviderImpl])
-    bind(classOf[TransportMeansDepartureListNavigatorProvider]).to(classOf[TransportMeansDepartureListNavigatorProviderImpl])
+    bind(classOf[TransportMeansDepartureListNavigatorProvider]).to(
+      classOf[TransportMeansDepartureListNavigatorProviderImpl]
+    )
     bind(classOf[SupplyChainActorNavigatorProvider]).to(classOf[SupplyChainActorNavigatorProviderImpl])
     bind(classOf[AuthorisationNavigatorProvider]).to(classOf[AuthorisationNavigatorProviderImpl])
     bind(classOf[EquipmentsNavigatorProvider]).to(classOf[EquipmentsNavigatorProviderImpl])
@@ -50,4 +52,5 @@ class Module extends AbstractModule {
 
     bind(classOf[Clock]).toInstance(Clock.systemDefaultZone.withZone(ZoneOffset.UTC))
   }
+
 }

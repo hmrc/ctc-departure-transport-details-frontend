@@ -31,4 +31,5 @@ case class AddAnotherSealPage(equipmentIndex: Index) extends AddAnotherPage {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherSealController.onPageLoad(userAnswers.lrn, mode, equipmentIndex))
+
 }

@@ -27,9 +27,9 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.cyaHelpers.AnswersHelper
 
 class DepartureTransportMeansAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode,
-  departureIndex: Index
+    userAnswers: UserAnswers,
+    mode: Mode,
+    departureIndex: Index
 )(implicit messages: Messages, appConfig: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
@@ -75,4 +75,5 @@ class DepartureTransportMeansAnswersHelper(
     prefix = "transportMeans.departure.addVehicleCountryYesNo",
     id = Some("change-transport-means-departure-add-nationality")
   )
+
 }

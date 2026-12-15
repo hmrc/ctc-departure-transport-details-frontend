@@ -26,8 +26,8 @@ import viewModels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherSealViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
   override val prefix: String = "equipment.index.addAnotherSeal"
 
@@ -38,7 +38,9 @@ object AddAnotherSealViewModel {
 
   class AddAnotherSealViewModelProvider @Inject() (implicit appConfig: FrontendAppConfig) {
 
-    def apply(userAnswers: UserAnswers, mode: Mode, equipmentIndex: Index)(implicit messages: Messages): AddAnotherSealViewModel = {
+    def apply(userAnswers: UserAnswers, mode: Mode, equipmentIndex: Index)(
+        implicit messages: Messages
+    ): AddAnotherSealViewModel = {
       val helper = new SealsAnswersHelper(userAnswers, mode, equipmentIndex)
 
       val listItems = helper.listItems.collect {
@@ -48,8 +50,11 @@ object AddAnotherSealViewModel {
 
       new AddAnotherSealViewModel(
         listItems,
-        onSubmitCall = controllers.equipment.index.routes.AddAnotherSealController.onSubmit(userAnswers.lrn, mode, equipmentIndex)
+        onSubmitCall =
+          controllers.equipment.index.routes.AddAnotherSealController.onSubmit(userAnswers.lrn, mode, equipmentIndex)
       )
     }
+
   }
+
 }

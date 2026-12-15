@@ -48,8 +48,8 @@ case object AddPaymentMethodYesNoPage extends QuestionPage[Boolean] {
       .get(ItemsSection)
       .getOrElse(JsArray())
       .zipWithIndex
-      .foldLeft[Try[UserAnswers]](Success(userAnswers)) {
-        case (acc, (_, index)) =>
-          acc.map(_.remove(ItemAddTransportChargesYesNoPage(index)).remove(ItemTransportChargesPage(index)))
+      .foldLeft[Try[UserAnswers]](Success(userAnswers)) { case (acc, (_, index)) =>
+        acc.map(_.remove(ItemAddTransportChargesYesNoPage(index)).remove(ItemTransportChargesPage(index)))
       }
+
 }

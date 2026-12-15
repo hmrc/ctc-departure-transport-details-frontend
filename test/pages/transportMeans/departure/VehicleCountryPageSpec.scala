@@ -29,4 +29,5 @@ class VehicleCountryPageSpec extends PageBehaviours {
 
     beRemovable[Nationality](VehicleCountryPage(departureIndex))
   }
+
 }

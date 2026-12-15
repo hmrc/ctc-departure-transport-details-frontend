@@ -42,4 +42,5 @@ class TransportMeansDepartureListDomainSpec extends SpecBase with AppWithDefault
 
     }
   }
+
 }

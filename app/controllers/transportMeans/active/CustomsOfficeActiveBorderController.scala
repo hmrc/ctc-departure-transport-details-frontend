@@ -33,20 +33,20 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CustomsOfficeActiveBorderController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportMeansActiveNavigatorProvider,
-  actions: Actions,
-  formProvider: CustomsOfficeFormProvider,
-  customsOfficeService: CustomsOfficesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: CustomsOfficeActiveBorderView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportMeansActiveNavigatorProvider,
+    actions: Actions,
+    formProvider: CustomsOfficeFormProvider,
+    customsOfficeService: CustomsOfficesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: CustomsOfficeActiveBorderView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val customsOffices = customsOfficeService.getCustomsOffices(request.userAnswers)
       val form           = formProvider("transportMeans.active.customsOfficeActiveBorder", customsOffices)
       val preparedForm = request.userAnswers.get(CustomsOfficeActiveBorderPage(activeIndex)) match {
@@ -55,21 +55,26 @@ class CustomsOfficeActiveBorderController @Inject() (
       }
 
       Ok(view(preparedForm, lrn, customsOffices.values, mode, activeIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val customsOffices = customsOfficeService.getCustomsOffices(request.userAnswers)
       val form           = formProvider("transportMeans.active.customsOfficeActiveBorder", customsOffices)
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, customsOffices.values, mode, activeIndex))),
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, lrn, customsOffices.values, mode, activeIndex))),
           value => {
             val navigator: UserAnswersNavigator = navigatorProvider(mode, activeIndex)
-            CustomsOfficeActiveBorderPage(activeIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
+            CustomsOfficeActiveBorderPage(activeIndex)
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
           }
         )
-  }
+    }
 
 }

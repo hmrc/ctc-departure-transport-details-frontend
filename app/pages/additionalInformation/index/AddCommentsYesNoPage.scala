@@ -39,4 +39,5 @@ case class AddCommentsYesNoPage(additionalInformationIndex: Index) extends Quest
       case Some(false) => userAnswers.remove(AdditionalInformationTextPage(additionalInformationIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

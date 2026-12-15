@@ -34,103 +34,100 @@ import views.html.supplyChainActors.index.RemoveSupplyChainActorView
 
 import scala.concurrent.Future
 
-class RemoveSupplyChainActorControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class RemoveSupplyChainActorControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val form = new YesNoFormProvider()("supplyChainActors.index.removeSupplyChainActor")
 
   private val mode = NormalMode
 
-  private lazy val removeSupplyChainActorRoute = indexRoutes.RemoveSupplyChainActorController.onPageLoad(lrn, mode, index).url
+  private lazy val removeSupplyChainActorRoute =
+    indexRoutes.RemoveSupplyChainActorController.onPageLoad(lrn, mode, index).url
 
   "RemoveSupplyChainActor" - {
 
-    "must return OK and the correct view for a GET" in {
-      forAll(arbitrarySupplyChainActorAnswers(emptyUserAnswers, index)) {
-        userAnswers =>
-          setExistingUserAnswers(userAnswers)
+    "must return OK and the correct view for a GET" in
+      forAll(arbitrarySupplyChainActorAnswers(emptyUserAnswers, index)) { userAnswers =>
+        setExistingUserAnswers(userAnswers)
 
-          val request   = FakeRequest(GET, removeSupplyChainActorRoute)
-          val result    = route(app, request).value
-          val insetText = userAnswers.get(SupplyChainActorTypePage(actorIndex)).map(_.toString)
+        val request   = FakeRequest(GET, removeSupplyChainActorRoute)
+        val result    = route(app, request).value
+        val insetText = userAnswers.get(SupplyChainActorTypePage(actorIndex)).map(_.toString)
 
-          val view = injector.instanceOf[RemoveSupplyChainActorView]
+        val view = injector.instanceOf[RemoveSupplyChainActorView]
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
 
-          contentAsString(result) mustEqual
-            view(form, lrn, mode, index, insetText)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, lrn, mode, index, insetText)(request, messages).toString
       }
-    }
 
     "when yes submitted" - {
-      "must redirect to add another supply chain actor and remove supply chain actor at specified index" in {
-        forAll(arbitrarySupplyChainActorAnswers(emptyUserAnswers, index)) {
-          userAnswers =>
-            reset(mockSessionRepository)
-            when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
+      "must redirect to add another supply chain actor and remove supply chain actor at specified index" in
+        forAll(arbitrarySupplyChainActorAnswers(emptyUserAnswers, index)) { userAnswers =>
+          reset(mockSessionRepository)
+          when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
-            setExistingUserAnswers(userAnswers)
+          setExistingUserAnswers(userAnswers)
 
-            val request = FakeRequest(POST, removeSupplyChainActorRoute)
-              .withFormUrlEncodedBody(("value", "true"))
+          val request = FakeRequest(POST, removeSupplyChainActorRoute)
+            .withFormUrlEncodedBody(("value", "true"))
 
-            val result = route(app, request).value
+          val result = route(app, request).value
 
-            status(result) mustEqual SEE_OTHER
+          status(result) mustEqual SEE_OTHER
 
-            redirectLocation(result).value mustEqual
-              actorRoutes.AddAnotherSupplyChainActorController.onPageLoad(lrn, mode).url
+          redirectLocation(result).value mustEqual
+            actorRoutes.AddAnotherSupplyChainActorController.onPageLoad(lrn, mode).url
 
-            val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-            verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-            userAnswersCaptor.getValue.get(SupplyChainActorSection(index)) mustNot be(defined)
+          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+          verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
+          userAnswersCaptor.getValue.get(SupplyChainActorSection(index)) mustNot be(defined)
         }
-      }
     }
 
     "when no submitted" - {
-      "must redirect to add another supply chain actor and not remove supply chain actor at specified index" in {
-        forAll(arbitrarySupplyChainActorAnswers(emptyUserAnswers, index)) {
-          userAnswers =>
-            reset(mockSessionRepository)
+      "must redirect to add another supply chain actor and not remove supply chain actor at specified index" in
+        forAll(arbitrarySupplyChainActorAnswers(emptyUserAnswers, index)) { userAnswers =>
+          reset(mockSessionRepository)
 
-            setExistingUserAnswers(userAnswers)
-
-            val request = FakeRequest(POST, removeSupplyChainActorRoute)
-              .withFormUrlEncodedBody(("value", "false"))
-
-            val result = route(app, request).value
-
-            status(result) mustEqual SEE_OTHER
-
-            redirectLocation(result).value mustEqual
-              actorRoutes.AddAnotherSupplyChainActorController.onPageLoad(lrn, mode).url
-
-            verify(mockSessionRepository, never()).set(any())(any())
-        }
-
-      }
-    }
-
-    "must return a Bad Request and errors when invalid data is submitted" in {
-      forAll(arbitrarySupplyChainActorAnswers(emptyUserAnswers, index)) {
-        userAnswers =>
           setExistingUserAnswers(userAnswers)
 
-          val request   = FakeRequest(POST, removeSupplyChainActorRoute).withFormUrlEncodedBody(("value", ""))
-          val boundForm = form.bind(Map("value" -> ""))
+          val request = FakeRequest(POST, removeSupplyChainActorRoute)
+            .withFormUrlEncodedBody(("value", "false"))
 
-          val result    = route(app, request).value
-          val insetText = userAnswers.get(SupplyChainActorTypePage(actorIndex)).map(_.toString)
+          val result = route(app, request).value
 
-          status(result) mustEqual BAD_REQUEST
+          status(result) mustEqual SEE_OTHER
 
-          val view = injector.instanceOf[RemoveSupplyChainActorView]
+          redirectLocation(result).value mustEqual
+            actorRoutes.AddAnotherSupplyChainActorController.onPageLoad(lrn, mode).url
 
-          contentAsString(result) mustEqual
-            view(boundForm, lrn, mode, index, insetText)(request, messages).toString
-      }
+          verify(mockSessionRepository, never()).set(any())(any())
+        }
+
     }
+
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(arbitrarySupplyChainActorAnswers(emptyUserAnswers, index)) { userAnswers =>
+        setExistingUserAnswers(userAnswers)
+
+        val request   = FakeRequest(POST, removeSupplyChainActorRoute).withFormUrlEncodedBody(("value", ""))
+        val boundForm = form.bind(Map("value" -> ""))
+
+        val result    = route(app, request).value
+        val insetText = userAnswers.get(SupplyChainActorTypePage(actorIndex)).map(_.toString)
+
+        status(result) mustEqual BAD_REQUEST
+
+        val view = injector.instanceOf[RemoveSupplyChainActorView]
+
+        contentAsString(result) mustEqual
+          view(boundForm, lrn, mode, index, insetText)(request, messages).toString
+      }
 
     "must redirect to Session Expired for a GET" - {
       "when no existing data found" in {
@@ -188,4 +185,5 @@ class RemoveSupplyChainActorControllerSpec extends SpecBase with AppWithDefaultM
       }
     }
   }
+
 }

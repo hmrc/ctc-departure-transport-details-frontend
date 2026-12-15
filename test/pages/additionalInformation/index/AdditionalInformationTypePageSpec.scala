@@ -29,4 +29,5 @@ class AdditionalInformationTypePageSpec extends PageBehaviours {
 
     beRemovable[AdditionalInformationCode](AdditionalInformationTypePage(additionalInformationIndex))
   }
+
 }

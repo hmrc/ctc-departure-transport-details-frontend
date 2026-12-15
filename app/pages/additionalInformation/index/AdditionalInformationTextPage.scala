@@ -31,4 +31,5 @@ case class AdditionalInformationTextPage(additionalInformationIndex: Index) exte
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AdditionalInformationTextController.onPageLoad(userAnswers.lrn, additionalInformationIndex, mode))
+
 }

@@ -62,4 +62,5 @@ class AddAuthorisationsYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

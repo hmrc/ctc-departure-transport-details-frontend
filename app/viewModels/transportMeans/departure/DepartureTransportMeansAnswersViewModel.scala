@@ -31,7 +31,9 @@ object DepartureTransportMeansAnswersViewModel {
 
   class DepartureTransportMeansAnswersViewModelProvider @Inject() (implicit appConfig: FrontendAppConfig) {
 
-    def apply(userAnswers: UserAnswers, mode: Mode, index: Index)(implicit messages: Messages): DepartureTransportMeansAnswersViewModel = {
+    def apply(userAnswers: UserAnswers, mode: Mode, index: Index)(
+        implicit messages: Messages
+    ): DepartureTransportMeansAnswersViewModel = {
       val helper = new DepartureTransportMeansAnswersHelper(userAnswers, mode, index)
 
       val departureAddTypeYesNoRow = userAnswers.get(AddInlandModeYesNoPage) match {
@@ -55,5 +57,7 @@ object DepartureTransportMeansAnswersViewModel {
 
       new DepartureTransportMeansAnswersViewModel(Seq(Section(rows)))
     }
+
   }
+
 }

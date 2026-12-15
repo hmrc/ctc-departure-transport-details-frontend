@@ -41,4 +41,5 @@ object AuthorisationsDomain {
 
     authorisationsReader.map(AuthorisationsDomain.apply)
   }
+
 }

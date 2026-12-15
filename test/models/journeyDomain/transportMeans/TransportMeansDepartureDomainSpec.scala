@@ -101,4 +101,5 @@ class TransportMeansDepartureDomainSpec extends SpecBase with Generators with Sc
       }
     }
   }
+
 }

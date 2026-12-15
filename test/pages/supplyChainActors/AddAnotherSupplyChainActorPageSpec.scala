@@ -28,4 +28,5 @@ class AddAnotherSupplyChainActorPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherSupplyChainActorPage)
   }
+
 }

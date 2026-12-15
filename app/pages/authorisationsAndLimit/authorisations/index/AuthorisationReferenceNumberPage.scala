@@ -31,4 +31,5 @@ case class AuthorisationReferenceNumberPage(authorisationIndex: Index) extends Q
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, authorisationIndex))
+
 }

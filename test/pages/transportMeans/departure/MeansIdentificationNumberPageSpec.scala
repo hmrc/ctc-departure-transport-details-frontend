@@ -28,4 +28,5 @@ class MeansIdentificationNumberPageSpec extends PageBehaviours {
 
     beRemovable[String](MeansIdentificationNumberPage(departureIndex))
   }
+
 }

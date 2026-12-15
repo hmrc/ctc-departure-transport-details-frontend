@@ -29,34 +29,39 @@ import play.api.libs.json.*
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class AdditionalInformationService @Inject() (referenceDataConnector: ReferenceDataConnector)(implicit ec: ExecutionContext) {
+class AdditionalInformationService @Inject() (referenceDataConnector: ReferenceDataConnector)(
+    implicit ec: ExecutionContext
+) {
 
-  def getAdditionalInformationCodes(userAnswers: UserAnswers)(implicit hc: HeaderCarrier): Future[SelectableList[AdditionalInformationCode]] =
+  def getAdditionalInformationCodes(
+      userAnswers: UserAnswers
+  )(implicit hc: HeaderCarrier): Future[SelectableList[AdditionalInformationCode]] =
     referenceDataConnector
       .getAdditionalInformationCodes()
       .map(_.resolve())
-      .map {
-        additionalInformationList =>
-          val isConsignmentCountryOfDestinationInCL009 = userAnswers.get(ItemsDestinationCountryInCL009Page).contains(true)
+      .map { additionalInformationList =>
+        val isConsignmentCountryOfDestinationInCL009 =
+          userAnswers.get(ItemsDestinationCountryInCL009Page).contains(true)
 
-          val isConsigneeDetailsPresent: Boolean = userAnswers.get(ConsigneeSection).exists(_.value.nonEmpty)
+        val isConsigneeDetailsPresent: Boolean = userAnswers.get(ConsigneeSection).exists(_.value.nonEmpty)
 
-          val isAtLeastOneItemCountryOfDestinationInCL009 = {
-            val numberOfItems = userAnswers.get(ItemsSection).length
-            (0 until numberOfItems).map(Index(_)).exists {
-              index => userAnswers.get(ItemCountryOfDestinationInCL009Page(index)).contains(true)
-            }
+        val isAtLeastOneItemCountryOfDestinationInCL009 = {
+          val numberOfItems = userAnswers.get(ItemsSection).length
+          (0 until numberOfItems).map(Index(_)).exists { index =>
+            userAnswers.get(ItemCountryOfDestinationInCL009Page(index)).contains(true)
           }
+        }
 
-          val hide30600 =
-            isConsignmentCountryOfDestinationInCL009 ||
-              isAtLeastOneItemCountryOfDestinationInCL009 ||
-              isConsigneeDetailsPresent
+        val hide30600 =
+          isConsignmentCountryOfDestinationInCL009 ||
+            isAtLeastOneItemCountryOfDestinationInCL009 ||
+            isConsigneeDetailsPresent
 
-          if (hide30600) {
-            SelectableList(additionalInformationList.filterNot(_.code == `30600`).toSeq)
-          } else {
-            SelectableList(additionalInformationList)
-          }
+        if (hide30600) {
+          SelectableList(additionalInformationList.filterNot(_.code == `30600`).toSeq)
+        } else {
+          SelectableList(additionalInformationList)
+        }
       }
+
 }

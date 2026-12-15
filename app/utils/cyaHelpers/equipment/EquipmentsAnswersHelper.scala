@@ -28,18 +28,20 @@ import utils.cyaHelpers.{AnswersHelper, RichListItems}
 import viewModels.ListItem
 
 class EquipmentsAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode
+    userAnswers: UserAnswers,
+    mode: Mode
 )(implicit messages: Messages, appConfig: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(EquipmentsSection) {
-      equipmentIndex =>
-        buildListItem[EquipmentDomain](
-          nameWhenComplete = _.asString,
-          nameWhenInProgress = Some(EquipmentDomain.asString(userAnswers.get(ContainerIdentificationNumberPage(equipmentIndex)), equipmentIndex)),
-          removeRoute = Some(routes.RemoveTransportEquipmentController.onPageLoad(lrn, mode, equipmentIndex))
-        )(EquipmentDomain.userAnswersReader(equipmentIndex).apply(Nil))
+    buildListItems(EquipmentsSection) { equipmentIndex =>
+      buildListItem[EquipmentDomain](
+        nameWhenComplete = _.asString,
+        nameWhenInProgress = Some(
+          EquipmentDomain.asString(userAnswers.get(ContainerIdentificationNumberPage(equipmentIndex)), equipmentIndex)
+        ),
+        removeRoute = Some(routes.RemoveTransportEquipmentController.onPageLoad(lrn, mode, equipmentIndex))
+      )(EquipmentDomain.userAnswersReader(equipmentIndex).apply(Nil))
     }.checkRemoveLinks(userAnswers.get(AddTransportEquipmentYesNoPage).isEmpty)
+
 }

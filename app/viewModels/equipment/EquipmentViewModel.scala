@@ -30,7 +30,9 @@ object EquipmentViewModel {
 
   class EquipmentViewModelProvider @Inject() (implicit appConfig: FrontendAppConfig) {
 
-    def apply(userAnswers: UserAnswers, mode: Mode, equipmentIndex: Index)(implicit messages: Messages): EquipmentViewModel = {
+    def apply(userAnswers: UserAnswers, mode: Mode, equipmentIndex: Index)(
+        implicit messages: Messages
+    ): EquipmentViewModel = {
       val helper = new EquipmentAnswersHelper(userAnswers, mode, equipmentIndex)
 
       val preSection = Section(
@@ -48,5 +50,7 @@ object EquipmentViewModel {
 
       new EquipmentViewModel(Seq(preSection, sealsSection))
     }
+
   }
+
 }

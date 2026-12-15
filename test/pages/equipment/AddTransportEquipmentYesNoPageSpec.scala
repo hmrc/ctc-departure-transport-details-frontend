@@ -43,4 +43,5 @@ class AddTransportEquipmentYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

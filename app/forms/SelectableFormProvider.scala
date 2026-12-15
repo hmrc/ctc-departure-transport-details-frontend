@@ -28,6 +28,7 @@ trait SelectableFormProvider extends Mappings {
     Form(
       field -> selectable[T](selectableList, s"$prefix.error.required", args)
     )
+
 }
 
 object SelectableFormProvider {
@@ -63,4 +64,5 @@ object SelectableFormProvider {
   object AdditionalInformationTypeFormProvider {
     val field: String = "additional-information"
   }
+
 }

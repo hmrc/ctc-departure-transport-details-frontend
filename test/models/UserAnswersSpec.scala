@@ -40,6 +40,7 @@ class UserAnswersSpec extends SpecBase {
         case Some(_) => userAnswers.remove(TestCleanupPage)
         case _       => super.cleanup(value, userAnswers)
       }
+
   }
 
   case object TestCleanupPage extends QuestionPage[String] {
@@ -129,25 +130,25 @@ class UserAnswersSpec extends SpecBase {
       "must remove any transport equipment from items with given UUID" in {
         val data = Json
           .parse(s"""
-            |{
-            |  "items" : {
-            |    "items" : [
-            |      {
-            |        "description" : "item1",
-            |        "transportEquipment" : "$uuid"
-            |      },
-            |      {
-            |        "description" : "item2",
-            |        "transportEquipment" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-            |      },
-            |      {
-            |        "description" : "item3",
-            |        "transportEquipment" : "ac50154c-cad1-4320-8def-d282eea63b2e"
-            |      }
-            |    ]
-            |  }
-            |}
-            |""".stripMargin)
+                    |{
+                    |  "items" : {
+                    |    "items" : [
+                    |      {
+                    |        "description" : "item1",
+                    |        "transportEquipment" : "$uuid"
+                    |      },
+                    |      {
+                    |        "description" : "item2",
+                    |        "transportEquipment" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                    |      },
+                    |      {
+                    |        "description" : "item3",
+                    |        "transportEquipment" : "ac50154c-cad1-4320-8def-d282eea63b2e"
+                    |      }
+                    |    ]
+                    |  }
+                    |}
+                    |""".stripMargin)
           .as[JsObject]
 
         val userAnswers = emptyUserAnswers.copy(data = data)
@@ -156,28 +157,29 @@ class UserAnswersSpec extends SpecBase {
 
         val expectedResult = Json
           .parse(s"""
-            |{
-            |  "items" : {
-            |    "items" : [
-            |      {
-            |        "description" : "item1"
-            |      },
-            |      {
-            |        "description" : "item2",
-            |        "transportEquipment" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-            |      },
-            |      {
-            |        "description" : "item3",
-            |        "transportEquipment" : "ac50154c-cad1-4320-8def-d282eea63b2e"
-            |      }
-            |    ]
-            |  }
-            |}
-            |""".stripMargin)
+                    |{
+                    |  "items" : {
+                    |    "items" : [
+                    |      {
+                    |        "description" : "item1"
+                    |      },
+                    |      {
+                    |        "description" : "item2",
+                    |        "transportEquipment" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                    |      },
+                    |      {
+                    |        "description" : "item3",
+                    |        "transportEquipment" : "ac50154c-cad1-4320-8def-d282eea63b2e"
+                    |      }
+                    |    ]
+                    |  }
+                    |}
+                    |""".stripMargin)
           .as[JsObject]
 
         result mustEqual expectedResult
       }
     }
   }
+
 }

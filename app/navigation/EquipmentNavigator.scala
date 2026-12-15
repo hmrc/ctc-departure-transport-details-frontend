@@ -24,23 +24,27 @@ import models.{CheckMode, Index, Mode, NormalMode}
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class EquipmentNavigatorProviderImpl @Inject() (implicit appConfig: FrontendAppConfig) extends EquipmentNavigatorProvider {
+class EquipmentNavigatorProviderImpl @Inject() (implicit appConfig: FrontendAppConfig)
+    extends EquipmentNavigatorProvider {
 
   override def apply(mode: Mode, index: Index): UserAnswersNavigator =
     mode match {
       case NormalMode => new EquipmentNavigator(mode, index)
       case CheckMode  => new TransportNavigator(mode)
     }
+
 }
 
 trait EquipmentNavigatorProvider {
   def apply(mode: Mode, index: Index): UserAnswersNavigator
 }
 
-class EquipmentNavigator(override val mode: Mode, index: Index)(implicit override val appConfig: FrontendAppConfig) extends UserAnswersNavigator {
+class EquipmentNavigator(override val mode: Mode, index: Index)(implicit override val appConfig: FrontendAppConfig)
+    extends UserAnswersNavigator {
 
   override type T = EquipmentDomain
 
-  implicit override val reader: UserAnswersReader[EquipmentDomain] =
+  override implicit val reader: UserAnswersReader[EquipmentDomain] =
     EquipmentDomain.userAnswersReader(index).apply(Nil)
+
 }

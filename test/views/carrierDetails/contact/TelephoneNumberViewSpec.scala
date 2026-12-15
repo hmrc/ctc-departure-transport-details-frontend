@@ -34,17 +34,17 @@ class TelephoneNumberViewSpec extends TelephoneNumberViewBehaviours {
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
     injector.instanceOf[TelephoneNumberView].apply(form, lrn, NormalMode, name)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Carrier")
+  behave.like(pageWithSectionCaption("Transport details - Carrier"))
 
-  behave like pageWithHeading(name)
+  behave.like(pageWithHeading(name))
 
-  behave like pageWithHint("Include the country code, for example +44 808 157 0192.")
+  behave.like(pageWithHint("Include the country code, for example +44 808 157 0192."))
 
-  behave like pageWithTelephoneNumberInput()
+  behave.like(pageWithTelephoneNumberInput())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

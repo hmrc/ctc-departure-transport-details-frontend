@@ -32,4 +32,5 @@ case object PaymentMethodPage extends QuestionPage[PaymentMethod] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.PaymentMethodController.onPageLoad(userAnswers.lrn, mode))
+
 }

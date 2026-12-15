@@ -26,48 +26,42 @@ class AdditionalInformationCodeSpec extends SpecBase with ScalaCheckPropertyChec
 
   "AdditionalInformationCode" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val additionalInformationCode = AdditionalInformationCode(code, description)
-          Json.toJson(additionalInformationCode) mustEqual Json.parse(s"""
-              |{
-              |  "code": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val additionalInformationCode = AdditionalInformationCode(code, description)
+        Json.toJson(additionalInformationCode) mustEqual Json.parse(s"""
+                                                                       |{
+                                                                       |  "code": "$code",
+                                                                       |  "description": "$description"
+                                                                       |}
+                                                                       |""".stripMargin)
       }
-    }
 
-    "must deserialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val additionalInformationCode = AdditionalInformationCode(code, description)
-          Json
-            .parse(s"""
-                       |{
-                       |  "key": "$code",
-                       |  "value": "$description"
-                       |}
-                       |""".stripMargin)
-            .as[AdditionalInformationCode](AdditionalInformationCode.reads) mustEqual additionalInformationCode
+    "must deserialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val additionalInformationCode = AdditionalInformationCode(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "key": "$code",
+                    |  "value": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[AdditionalInformationCode](AdditionalInformationCode.reads) mustEqual additionalInformationCode
       }
-    }
 
-    "must read from mongo" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val additionalInformationCode = AdditionalInformationCode(code, description)
-          Json
-            .parse(s"""
-                 |{
-                 |  "code": "$code",
-                 |  "description": "$description"
-                 |}
-                 |""".stripMargin)
-            .as[AdditionalInformationCode] mustEqual additionalInformationCode
+    "must read from mongo" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val additionalInformationCode = AdditionalInformationCode(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "code": "$code",
+                    |  "description": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[AdditionalInformationCode] mustEqual additionalInformationCode
       }
-    }
 
   }
 

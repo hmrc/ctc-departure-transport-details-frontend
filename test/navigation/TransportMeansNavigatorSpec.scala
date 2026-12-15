@@ -35,15 +35,14 @@ class TransportMeansNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks
       val navigator         = navigatorProvider.apply(mode)
 
       "when answers complete" - {
-        "must redirect to transportMeans CYA" in {
-
-          forAll(arbitraryTransportMeansAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.transportMeans.routes.TransportMeansCheckYourAnswersController.onPageLoad(answers.lrn, mode))
+        "must redirect to transportMeans CYA" in
+          forAll(arbitraryTransportMeansAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(
+                controllers.transportMeans.routes.TransportMeansCheckYourAnswersController.onPageLoad(answers.lrn, mode)
+              )
           }
-        }
       }
 
       "when in CheckMode" - {
@@ -53,16 +52,15 @@ class TransportMeansNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks
         val navigator         = navigatorProvider.apply(mode)
 
         "when answers complete" - {
-          "must redirect to transport check your answers" in {
-            forAll(arbitraryTransportAnswers(emptyUserAnswers)) {
-              answers =>
-                navigator
-                  .nextPage(answers, None)
-                  .mustEqual(controllers.routes.TransportAnswersController.onPageLoad(answers.lrn))
+          "must redirect to transport check your answers" in
+            forAll(arbitraryTransportAnswers(emptyUserAnswers)) { answers =>
+              navigator
+                .nextPage(answers, None)
+                .mustEqual(controllers.routes.TransportAnswersController.onPageLoad(answers.lrn))
             }
-          }
         }
       }
     }
   }
+
 }

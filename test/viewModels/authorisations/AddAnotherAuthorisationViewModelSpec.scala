@@ -25,44 +25,46 @@ import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.authorisations.AddAnotherAuthorisationViewModel.AddAnotherAuthorisationViewModelProvider
 
-class AddAnotherAuthorisationViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherAuthorisationViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
-    "when there is one authorisation" in {
-      forAll(arbitrary[Mode]) {
-        mode =>
-          val userAnswers = arbitraryAuthorisationAnswers(emptyUserAnswers, authorisationIndex).sample.value
+    "when there is one authorisation" in
+      forAll(arbitrary[Mode]) { mode =>
+        val userAnswers = arbitraryAuthorisationAnswers(emptyUserAnswers, authorisationIndex).sample.value
 
-          val result = new AddAnotherAuthorisationViewModelProvider().apply(userAnswers, mode, Seq(AuthorisationType("foo", "bar")))
+        val result =
+          new AddAnotherAuthorisationViewModelProvider().apply(userAnswers, mode, Seq(AuthorisationType("foo", "bar")))
 
-          result.listItems.length mustEqual 1
-          result.title mustEqual "You have added 1 authorisation"
-          result.heading mustEqual "You have added 1 authorisation"
-          result.legend mustEqual "Do you want to add another authorisation?"
-          result.maxLimitLabel mustEqual "You cannot add any more authorisations. To add another, you need to remove one first."
-          result.allowMore mustEqual true
+        result.listItems.length mustEqual 1
+        result.title mustEqual "You have added 1 authorisation"
+        result.heading mustEqual "You have added 1 authorisation"
+        result.legend mustEqual "Do you want to add another authorisation?"
+        result.maxLimitLabel mustEqual "You cannot add any more authorisations. To add another, you need to remove one first."
+        result.allowMore mustEqual true
       }
-    }
 
     "when there are multiple authorisations" in {
       val formatter = java.text.NumberFormat.getIntegerInstance
 
-      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxAuthorisations)) {
-        (mode, authorisations) =>
-          val userAnswers = (0 until authorisations).foldLeft(emptyUserAnswers) {
-            (acc, i) =>
-              arbitraryAuthorisationAnswers(acc, Index(i)).sample.value
-          }
+      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxAuthorisations)) { (mode, authorisations) =>
+        val userAnswers = (0 until authorisations).foldLeft(emptyUserAnswers) { (acc, i) =>
+          arbitraryAuthorisationAnswers(acc, Index(i)).sample.value
+        }
 
-          val result = new AddAnotherAuthorisationViewModelProvider().apply(userAnswers, mode, Nil)
-          result.listItems.length mustEqual authorisations
-          result.title mustEqual s"You have added ${formatter.format(authorisations)} authorisations"
-          result.heading mustEqual s"You have added ${formatter.format(authorisations)} authorisations"
-          result.legend mustEqual "Do you want to add another authorisation?"
-          result.maxLimitLabel mustEqual "You cannot add any more authorisations. To add another, you need to remove one first."
-          result.allowMore mustEqual false
+        val result = new AddAnotherAuthorisationViewModelProvider().apply(userAnswers, mode, Nil)
+        result.listItems.length mustEqual authorisations
+        result.title mustEqual s"You have added ${formatter.format(authorisations)} authorisations"
+        result.heading mustEqual s"You have added ${formatter.format(authorisations)} authorisations"
+        result.legend mustEqual "Do you want to add another authorisation?"
+        result.maxLimitLabel mustEqual "You cannot add any more authorisations. To add another, you need to remove one first."
+        result.allowMore mustEqual false
       }
     }
   }
+
 }

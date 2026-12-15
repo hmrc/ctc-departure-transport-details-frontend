@@ -28,12 +28,13 @@ case class DepartureTransportAnswersViewModel(sections: Seq[Section])
 
 object DepartureTransportAnswersViewModel {
 
-  class DepartureTransportAnswersViewModelProvider @Inject() (implicit
-    val config: FrontendAppConfig
-  ) {
+  class DepartureTransportAnswersViewModelProvider @Inject() (implicit val config: FrontendAppConfig) {
 
     // scalastyle:off method.length
-    def apply(userAnswers: UserAnswers, index: Index)(implicit messages: Messages): DepartureTransportAnswersViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        index: Index
+    )(implicit messages: Messages): DepartureTransportAnswersViewModel = {
       val mode = CheckMode
 
       val helper = new DepartureTransportMeansAnswersHelper(userAnswers, mode, index)
@@ -58,5 +59,7 @@ object DepartureTransportAnswersViewModel {
       new DepartureTransportAnswersViewModel(sections)
     }
     // scalastyle:on method.length
+
   }
+
 }

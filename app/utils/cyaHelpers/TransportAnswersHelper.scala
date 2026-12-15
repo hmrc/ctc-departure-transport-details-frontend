@@ -52,8 +52,8 @@ import viewModels.Link
 import java.time.LocalDate
 
 class TransportAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode
+    userAnswers: UserAnswers,
+    mode: Mode
 )(implicit messages: Messages, appConfig: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
@@ -273,7 +273,9 @@ class TransportAnswersHelper(
     Link(
       id = "add-or-remove-additional-references",
       text = messages("checkYourAnswers.additionalReference.addOrRemove"),
-      href = controllers.additionalReference.routes.AddAnotherAdditionalReferenceController.onPageLoad(userAnswers.lrn, mode).url
+      href = controllers.additionalReference.routes.AddAnotherAdditionalReferenceController
+        .onPageLoad(userAnswers.lrn, mode)
+        .url
     )
   }
 
@@ -299,7 +301,9 @@ class TransportAnswersHelper(
     Link(
       id = "add-or-remove-additional-information",
       text = messages("checkYourAnswers.additionalInformation.addOrRemove"),
-      href = controllers.additionalInformation.routes.AddAnotherAdditionalInformationController.onPageLoad(userAnswers.lrn, mode).url
+      href = controllers.additionalInformation.routes.AddAnotherAdditionalInformationController
+        .onPageLoad(userAnswers.lrn, mode)
+        .url
     )
   }
 

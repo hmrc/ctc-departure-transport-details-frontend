@@ -23,11 +23,16 @@ import models.journeyDomain.Stage.{AccessingJourney, CompletingJourney}
 import models.journeyDomain.{JourneyDomainModel, Stage}
 import models.reference.authorisations.AuthorisationType
 import models.{Index, Mode, UserAnswers}
-import pages.authorisationsAndLimit.authorisations.index.{AuthorisationReferenceNumberPage, AuthorisationTypePage, InferredAuthorisationTypePage}
+import pages.authorisationsAndLimit.authorisations.index.{
+  AuthorisationReferenceNumberPage,
+  AuthorisationTypePage,
+  InferredAuthorisationTypePage
+}
 import play.api.i18n.Messages
 import play.api.mvc.Call
 
-case class AuthorisationDomain(authorisationType: AuthorisationType, referenceNumber: String)(index: Index) extends JourneyDomainModel {
+case class AuthorisationDomain(authorisationType: AuthorisationType, referenceNumber: String)(index: Index)
+    extends JourneyDomainModel {
 
   def asString(implicit messages: Messages): String =
     AuthorisationDomain.asString(authorisationType, referenceNumber)
@@ -38,12 +43,17 @@ case class AuthorisationDomain(authorisationType: AuthorisationType, referenceNu
         // User cannot change authorisation type, they have to remove it when they want to make a change.
         authorisationRoutes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, index)
       case CompletingJourney =>
-        (userAnswers.get(InferredAuthorisationTypePage(index.next)), userAnswers.get(AuthorisationReferenceNumberPage(index.next))) match {
-          case (Some(_), None) => authorisationRoutes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, index.next)
-          case _               => authorisationsRoutes.AddAnotherAuthorisationController.onPageLoad(userAnswers.lrn, mode)
+        (
+          userAnswers.get(InferredAuthorisationTypePage(index.next)),
+          userAnswers.get(AuthorisationReferenceNumberPage(index.next))
+        ) match {
+          case (Some(_), None) =>
+            authorisationRoutes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.lrn, mode, index.next)
+          case _ => authorisationsRoutes.AddAnotherAuthorisationController.onPageLoad(userAnswers.lrn, mode)
         }
     }
   }
+
 }
 
 object AuthorisationDomain {

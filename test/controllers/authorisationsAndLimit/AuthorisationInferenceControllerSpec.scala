@@ -37,7 +37,11 @@ import services.{AuthorisationInferenceService, AuthorisationTypesService}
 
 import scala.concurrent.Future
 
-class AuthorisationInferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AuthorisationInferenceControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val authorisationType1 = arbitrary[AuthorisationType].sample.value
   private val authorisationType2 = arbitrary[AuthorisationType].sample.value
@@ -64,7 +68,8 @@ class AuthorisationInferenceControllerSpec extends SpecBase with AppWithDefaultM
       setExistingUserAnswers(userAnswersBeforeInference)
 
       val userAnswersAfterInference = userAnswersBeforeInference.copy(data = Json.obj("foo" -> "bar"))
-      when(mockAuthorisationTypesService.getAuthorisationTypes()(any())).thenReturn(Future.successful(authorisationTypes))
+      when(mockAuthorisationTypesService.getAuthorisationTypes()(any()))
+        .thenReturn(Future.successful(authorisationTypes))
       when(mockAuthorisationInferenceService.inferAuthorisations(any(), any())).thenReturn(userAnswersAfterInference)
 
       val request = FakeRequest(GET, authorisationInferenceRoute)
@@ -74,11 +79,16 @@ class AuthorisationInferenceControllerSpec extends SpecBase with AppWithDefaultM
 
       redirectLocation(result).value mustEqual onwardRoute.url
 
-      verify(mockAuthorisationInferenceService).inferAuthorisations(eqTo(userAnswersBeforeInference), eqTo(authorisationTypes))
+      verify(mockAuthorisationInferenceService).inferAuthorisations(
+        eqTo(userAnswersBeforeInference),
+        eqTo(authorisationTypes)
+      )
 
       val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
       verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-      userAnswersCaptor.getValue.data mustEqual userAnswersAfterInference.setValue(AuthorisationsInferredPage, true).data
+      userAnswersCaptor.getValue.data mustEqual userAnswersAfterInference
+        .setValue(AuthorisationsInferredPage, true)
+        .data
       userAnswersCaptor.getValue.tasks.get(".transportDetails").value mustEqual TaskStatus.InProgress
     }
 
@@ -95,4 +105,5 @@ class AuthorisationInferenceControllerSpec extends SpecBase with AppWithDefaultM
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

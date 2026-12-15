@@ -52,4 +52,5 @@ class AddContactYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

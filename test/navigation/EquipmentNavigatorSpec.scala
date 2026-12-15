@@ -35,14 +35,15 @@ class EquipmentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with
       val navigator         = navigatorProvider.apply(mode, equipmentIndex)
 
       "when answers complete" - {
-        "must redirect to transport equipment answers page" in {
-          forAll(arbitraryEquipmentAnswers(emptyUserAnswers, equipmentIndex)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.equipment.index.routes.EquipmentAnswersController.onPageLoad(answers.lrn, mode, equipmentIndex))
+        "must redirect to transport equipment answers page" in
+          forAll(arbitraryEquipmentAnswers(emptyUserAnswers, equipmentIndex)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(
+                controllers.equipment.index.routes.EquipmentAnswersController
+                  .onPageLoad(answers.lrn, mode, equipmentIndex)
+              )
           }
-        }
       }
     }
 
@@ -53,15 +54,14 @@ class EquipmentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with
       val navigator         = navigatorProvider.apply(mode, equipmentIndex)
 
       "when answers complete" - {
-        "must redirect to transport answers" in {
-          forAll(arbitraryTransportAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.routes.TransportAnswersController.onPageLoad(answers.lrn))
+        "must redirect to transport answers" in
+          forAll(arbitraryTransportAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.routes.TransportAnswersController.onPageLoad(answers.lrn))
           }
-        }
       }
     }
   }
+
 }

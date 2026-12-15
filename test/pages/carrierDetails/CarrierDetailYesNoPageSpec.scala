@@ -43,4 +43,5 @@ class CarrierDetailYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

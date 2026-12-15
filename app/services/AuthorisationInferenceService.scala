@@ -35,30 +35,28 @@ class AuthorisationInferenceService @Inject() () {
 
     val reader: UserAnswersReader[Option[UserAnswers]] = {
       def updateUserAnswers(authorisationTypes: Option[AuthorisationType]*): Option[UserAnswers] =
-        authorisationTypes.flatten.zipWithIndex.foldLeft(Option(userAnswers)) {
-          case (acc, (authorisationType, i)) =>
-            acc
-              .flatMap(_.set(InferredAuthorisationTypePage(Index(i)), authorisationType).toOption)
-              .flatMap(_.set(IsMandatoryPage(Index(i)), true).toOption)
+        authorisationTypes.flatten.zipWithIndex.foldLeft(Option(userAnswers)) { case (acc, (authorisationType, i)) =>
+          acc
+            .flatMap(_.set(InferredAuthorisationTypePage(Index(i)), authorisationType).toOption)
+            .flatMap(_.set(IsMandatoryPage(Index(i)), true).toOption)
         }
 
       (
         ProcedureTypePage.reader,
         ApprovedOperatorPage.inferredReader
-      ).to {
-        case (procedureType, reducedDataset) =>
-          UserAnswersReader.success {
-            (procedureType, reducedDataset) match {
-              case (Simplified, false) =>
-                updateUserAnswers(authTypeACR)
-              case (Normal, true) =>
-                updateUserAnswers(authTypeTRD)
-              case (Simplified, true) =>
-                updateUserAnswers(authTypeACR, authTypeTRD)
-              case _ =>
-                Some(userAnswers)
-            }
+      ).to { case (procedureType, reducedDataset) =>
+        UserAnswersReader.success {
+          (procedureType, reducedDataset) match {
+            case (Simplified, false) =>
+              updateUserAnswers(authTypeACR)
+            case (Normal, true) =>
+              updateUserAnswers(authTypeTRD)
+            case (Simplified, true) =>
+              updateUserAnswers(authTypeACR, authTypeTRD)
+            case _ =>
+              Some(userAnswers)
           }
+        }
       }.apply(Nil)
     }
 
@@ -67,4 +65,5 @@ class AuthorisationInferenceService @Inject() () {
       case _                                    => userAnswers
     }
   }
+
 }

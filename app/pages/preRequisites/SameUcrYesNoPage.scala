@@ -47,4 +47,5 @@ case object SameUcrYesNoPage extends QuestionPage[Boolean] {
       case _       => super.cleanup(value, userAnswers)
     }
   }
+
 }

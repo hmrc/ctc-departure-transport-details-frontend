@@ -35,14 +35,14 @@ class SealNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
       val navigator         = navigatorProvider.apply(mode, equipmentIndex, sealIndex)
 
       "when answers complete" - {
-        "must redirect to add another seal page" in {
-          forAll(arbitrarySealAnswers(emptyUserAnswers, equipmentIndex, sealIndex)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.equipment.index.routes.AddAnotherSealController.onPageLoad(lrn, mode, equipmentIndex))
+        "must redirect to add another seal page" in
+          forAll(arbitrarySealAnswers(emptyUserAnswers, equipmentIndex, sealIndex)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(
+                controllers.equipment.index.routes.AddAnotherSealController.onPageLoad(lrn, mode, equipmentIndex)
+              )
           }
-        }
       }
     }
 
@@ -53,15 +53,17 @@ class SealNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
       val navigator         = navigatorProvider.apply(mode, equipmentIndex, sealIndex)
 
       "when answers complete" - {
-        "must redirect to transport equipment answers" in {
-          forAll(arbitraryEquipmentAnswers(emptyUserAnswers, equipmentIndex)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.equipment.index.routes.EquipmentAnswersController.onPageLoad(answers.lrn, mode, equipmentIndex))
+        "must redirect to transport equipment answers" in
+          forAll(arbitraryEquipmentAnswers(emptyUserAnswers, equipmentIndex)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(
+                controllers.equipment.index.routes.EquipmentAnswersController
+                  .onPageLoad(answers.lrn, mode, equipmentIndex)
+              )
           }
-        }
       }
     }
   }
+
 }

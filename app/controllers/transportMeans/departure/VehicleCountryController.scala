@@ -33,46 +33,50 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class VehicleCountryController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportMeansDepartureNavigatorProvider,
-  actions: Actions,
-  formProvider: CountryFormProvider,
-  service: NationalitiesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: VehicleCountryView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportMeansDepartureNavigatorProvider,
+    actions: Actions,
+    formProvider: CountryFormProvider,
+    service: NationalitiesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: VehicleCountryView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getNationalities().map {
-        nationalityList =>
-          val form = formProvider("transportMeans.departure.vehicleCountry", nationalityList)
-          val preparedForm = request.userAnswers.get(VehicleCountryPage(departureIndex)) match {
-            case None        => form
-            case Some(value) => form.fill(value)
-          }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getNationalities().map { nationalityList =>
+        val form = formProvider("transportMeans.departure.vehicleCountry", nationalityList)
+        val preparedForm = request.userAnswers.get(VehicleCountryPage(departureIndex)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
+        }
 
-          Ok(view(preparedForm, lrn, nationalityList.values, mode, departureIndex))
+        Ok(view(preparedForm, lrn, nationalityList.values, mode, departureIndex))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getNationalities().flatMap {
-        nationalityList =>
-          val form = formProvider("transportMeans.departure.vehicleCountry", nationalityList)
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, nationalityList.values, mode, departureIndex))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, departureIndex)
-                VehicleCountryPage(departureIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, departureIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getNationalities().flatMap { nationalityList =>
+        val form = formProvider("transportMeans.departure.vehicleCountry", nationalityList)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(BadRequest(view(formWithErrors, lrn, nationalityList.values, mode, departureIndex))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, departureIndex)
+              VehicleCountryPage(departureIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

@@ -50,12 +50,11 @@ class AuthorisationInferenceServiceSpec extends SpecBase with ScalaCheckProperty
   private val authTypes: NonEmptySet[AuthorisationType] = NonEmptySet.of(authTypeACR, authTypeSSE, authTypeTRD)
 
   private def userAnswersGen(reducedDatasetIndicator: Boolean, procedureType: ProcedureType.Value): Gen[UserAnswers] =
-    declarationTypeGen.map {
-      declarationType =>
-        emptyUserAnswers
-          .setValue(DeclarationTypePage, declarationType)
-          .setValue(ApprovedOperatorPage, reducedDatasetIndicator)
-          .setValue(ProcedureTypePage, procedureType)
+    declarationTypeGen.map { declarationType =>
+      emptyUserAnswers
+        .setValue(DeclarationTypePage, declarationType)
+        .setValue(ApprovedOperatorPage, reducedDatasetIndicator)
+        .setValue(ProcedureTypePage, procedureType)
     }
 
   "inferAuthorisations" - {
@@ -67,33 +66,29 @@ class AuthorisationInferenceServiceSpec extends SpecBase with ScalaCheckProperty
         val procedureType = Normal
 
         "and authorisation types present in reference data" - {
-          "must infer index 0 as TRD" in {
-            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) {
-              userAnswers =>
-                val service = new AuthorisationInferenceService()
+          "must infer index 0 as TRD" in
+            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) { userAnswers =>
+              val service = new AuthorisationInferenceService()
 
-                val result = service.inferAuthorisations(userAnswers, authTypes)
+              val result = service.inferAuthorisations(userAnswers, authTypes)
 
-                val expectedResult = userAnswers
-                  .setValue(InferredAuthorisationTypePage(Index(0)), authTypeTRD)
-                  .setValue(IsMandatoryPage(Index(0)), true)
+              val expectedResult = userAnswers
+                .setValue(InferredAuthorisationTypePage(Index(0)), authTypeTRD)
+                .setValue(IsMandatoryPage(Index(0)), true)
 
-                result mustBe expectedResult
+              result mustBe expectedResult
             }
-          }
         }
 
         "and authorisation type not present in reference data" - {
-          "must not infer anything" in {
-            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) {
-              userAnswers =>
-                val service = new AuthorisationInferenceService()
+          "must not infer anything" in
+            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) { userAnswers =>
+              val service = new AuthorisationInferenceService()
 
-                val result = service.inferAuthorisations(userAnswers, NonEmptySet.of(authTypeACR, authTypeSSE))
+              val result = service.inferAuthorisations(userAnswers, NonEmptySet.of(authTypeACR, authTypeSSE))
 
-                result mustEqual userAnswers
+              result mustEqual userAnswers
             }
-          }
         }
       }
 
@@ -101,35 +96,31 @@ class AuthorisationInferenceServiceSpec extends SpecBase with ScalaCheckProperty
         val procedureType = Simplified
 
         "and authorisation types present in reference data" - {
-          "must infer index 0 as ACR and index 1 as TRD" in {
-            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) {
-              userAnswers =>
-                val service = new AuthorisationInferenceService()
+          "must infer index 0 as ACR and index 1 as TRD" in
+            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) { userAnswers =>
+              val service = new AuthorisationInferenceService()
 
-                val result = service.inferAuthorisations(userAnswers, authTypes)
+              val result = service.inferAuthorisations(userAnswers, authTypes)
 
-                val expectedResult = userAnswers
-                  .setValue(InferredAuthorisationTypePage(Index(0)), authTypeACR)
-                  .setValue(IsMandatoryPage(Index(0)), true)
-                  .setValue(InferredAuthorisationTypePage(Index(1)), authTypeTRD)
-                  .setValue(IsMandatoryPage(Index(1)), true)
+              val expectedResult = userAnswers
+                .setValue(InferredAuthorisationTypePage(Index(0)), authTypeACR)
+                .setValue(IsMandatoryPage(Index(0)), true)
+                .setValue(InferredAuthorisationTypePage(Index(1)), authTypeTRD)
+                .setValue(IsMandatoryPage(Index(1)), true)
 
-                result mustEqual expectedResult
+              result mustEqual expectedResult
             }
-          }
         }
 
         "and authorisation type not present in reference data" - {
-          "must not infer anything" in {
-            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) {
-              userAnswers =>
-                val service = new AuthorisationInferenceService()
+          "must not infer anything" in
+            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) { userAnswers =>
+              val service = new AuthorisationInferenceService()
 
-                val result = service.inferAuthorisations(userAnswers, NonEmptySet.of(authTypeSSE))
+              val result = service.inferAuthorisations(userAnswers, NonEmptySet.of(authTypeSSE))
 
-                result mustEqual userAnswers
+              result mustEqual userAnswers
             }
-          }
         }
       }
     }
@@ -140,51 +131,46 @@ class AuthorisationInferenceServiceSpec extends SpecBase with ScalaCheckProperty
       "and ProcedureType is Normal" - {
         val procedureType = Normal
 
-        "must not infer anything" in {
-          forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) {
-            userAnswers =>
-              val service = new AuthorisationInferenceService()
+        "must not infer anything" in
+          forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) { userAnswers =>
+            val service = new AuthorisationInferenceService()
 
-              val result = service.inferAuthorisations(userAnswers, authTypes)
+            val result = service.inferAuthorisations(userAnswers, authTypes)
 
-              result mustEqual userAnswers
+            result mustEqual userAnswers
           }
-        }
       }
 
       "and ProcedureType is Simplified" - {
         val procedureType = Simplified
 
         "and authorisation type present in reference data" - {
-          "must infer index 0 as ACR" in {
-            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) {
-              userAnswers =>
-                val service = new AuthorisationInferenceService()
+          "must infer index 0 as ACR" in
+            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) { userAnswers =>
+              val service = new AuthorisationInferenceService()
 
-                val result = service.inferAuthorisations(userAnswers, authTypes)
+              val result = service.inferAuthorisations(userAnswers, authTypes)
 
-                val expectedResult = userAnswers
-                  .setValue(InferredAuthorisationTypePage(Index(0)), authTypeACR)
-                  .setValue(IsMandatoryPage(Index(0)), true)
+              val expectedResult = userAnswers
+                .setValue(InferredAuthorisationTypePage(Index(0)), authTypeACR)
+                .setValue(IsMandatoryPage(Index(0)), true)
 
-                result mustEqual expectedResult
+              result mustEqual expectedResult
             }
-          }
         }
 
         "and authorisation type not present in reference data" - {
-          "must not infer anything" in {
-            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) {
-              userAnswers =>
-                val service = new AuthorisationInferenceService()
+          "must not infer anything" in
+            forAll(userAnswersGen(reducedDatasetIndicator, procedureType)) { userAnswers =>
+              val service = new AuthorisationInferenceService()
 
-                val result = service.inferAuthorisations(userAnswers, NonEmptySet.of(authTypeSSE, authTypeTRD))
+              val result = service.inferAuthorisations(userAnswers, NonEmptySet.of(authTypeSSE, authTypeTRD))
 
-                result mustEqual userAnswers
+              result mustEqual userAnswers
             }
-          }
         }
       }
     }
   }
+
 }

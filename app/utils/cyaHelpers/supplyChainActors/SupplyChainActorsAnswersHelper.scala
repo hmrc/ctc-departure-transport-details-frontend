@@ -27,19 +27,18 @@ import utils.cyaHelpers.AnswersHelper
 import viewModels.ListItem
 
 class SupplyChainActorsAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode
+    userAnswers: UserAnswers,
+    mode: Mode
 )(implicit messages: Messages, appConfig: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(SupplyChainActorsSection) {
-      index =>
-        buildListItem[SupplyChainActorDomain](
-          nameWhenComplete = _.asString,
-          nameWhenInProgress = userAnswers.get(SupplyChainActorTypePage(index)).map(_.asString),
-          removeRoute = Some(routes.RemoveSupplyChainActorController.onPageLoad(lrn, mode, index))
-        )(SupplyChainActorDomain.userAnswersReader(index).apply(Nil))
+    buildListItems(SupplyChainActorsSection) { index =>
+      buildListItem[SupplyChainActorDomain](
+        nameWhenComplete = _.asString,
+        nameWhenInProgress = userAnswers.get(SupplyChainActorTypePage(index)).map(_.asString),
+        removeRoute = Some(routes.RemoveSupplyChainActorController.onPageLoad(lrn, mode, index))
+      )(SupplyChainActorDomain.userAnswersReader(index).apply(Nil))
     }
 
 }

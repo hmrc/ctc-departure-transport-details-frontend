@@ -27,8 +27,8 @@ import viewModels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherAdditionalReferenceViewModel(
-  listItems: Seq[ListItem],
-  onSubmitCall: Call
+    listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
 
   override val prefix: String = "additionalReference.addAnotherAdditionalReference"
@@ -40,8 +40,8 @@ object AddAnotherAdditionalReferenceViewModel {
 
   class AddAnotherAdditionalReferenceViewModelProvider @Inject() (implicit appConfig: FrontendAppConfig) {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit
-      messages: Messages
+    def apply(userAnswers: UserAnswers, mode: Mode)(
+        implicit messages: Messages
     ): AddAnotherAdditionalReferenceViewModel = {
       val helper = new AdditionalReferenceAnswersHelper(userAnswers, mode)
 
@@ -55,5 +55,7 @@ object AddAnotherAdditionalReferenceViewModel {
         onSubmitCall = routes.AddAnotherAdditionalReferenceController.onSubmit(userAnswers.lrn, mode)
       )
     }
+
   }
+
 }

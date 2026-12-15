@@ -36,12 +36,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveTransportEquipmentController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveTransportEquipmentView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveTransportEquipmentView
 )(implicit ec: ExecutionContext, appConfig: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -52,37 +52,42 @@ class RemoveTransportEquipmentController @Inject() (
   private def form(equipmentIndex: Index): Form[Boolean] =
     formProvider("equipment.index.removeTransportEquipment", equipmentIndex.display)
 
-  private def formatInsetText(userAnswers: UserAnswers, transportEquipmentIndex: Index)(implicit messages: Messages): Option[String] =
+  private def formatInsetText(userAnswers: UserAnswers, transportEquipmentIndex: Index)(
+      implicit messages: Messages
+  ): Option[String] =
     TransportEquipment(userAnswers, transportEquipmentIndex).flatMap(_.forRemoveDisplay)
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, EquipmentSection(equipmentIndex), addAnother(lrn, mode)) {
-      implicit request =>
-        Ok(view(form(equipmentIndex), lrn, mode, equipmentIndex, formatInsetText(request.userAnswers, equipmentIndex)))
+    .requireIndex(lrn, EquipmentSection(equipmentIndex), addAnother(lrn, mode)) { implicit request =>
+      Ok(view(form(equipmentIndex), lrn, mode, equipmentIndex, formatInsetText(request.userAnswers, equipmentIndex)))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] = actions
     .requireIndex(lrn, EquipmentSection(equipmentIndex), addAnother(lrn, mode))
-    .async {
-      implicit request =>
-        form(equipmentIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors =>
-              Future.successful(BadRequest(view(formWithErrors, lrn, mode, equipmentIndex, formatInsetText(request.userAnswers, equipmentIndex)))),
-            {
-              case true =>
-                EquipmentSection(equipmentIndex)
-                  .removeFromUserAnswers()
-                  .removeTransportEquipmentFromItems(request.userAnswers.get(UuidPage(equipmentIndex)))
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .getNextPage(addAnother(lrn, mode))
-                  .updateItems(lrn)
-                  .navigate()
-              case false =>
-                Future.successful(Redirect(addAnother(lrn, mode)))
-            }
-          )
+    .async { implicit request =>
+      form(equipmentIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                view(formWithErrors, lrn, mode, equipmentIndex, formatInsetText(request.userAnswers, equipmentIndex))
+              )
+            ),
+          {
+            case true =>
+              EquipmentSection(equipmentIndex)
+                .removeFromUserAnswers()
+                .removeTransportEquipmentFromItems(request.userAnswers.get(UuidPage(equipmentIndex)))
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .getNextPage(addAnother(lrn, mode))
+                .updateItems(lrn)
+                .navigate()
+            case false =>
+              Future.successful(Redirect(addAnother(lrn, mode)))
+          }
+        )
     }
+
 }

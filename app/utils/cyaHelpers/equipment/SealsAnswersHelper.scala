@@ -28,20 +28,19 @@ import utils.cyaHelpers.{AnswersHelper, RichListItems}
 import viewModels.ListItem
 
 class SealsAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode,
-  equipmentIndex: Index
+    userAnswers: UserAnswers,
+    mode: Mode,
+    equipmentIndex: Index
 )(implicit messages: Messages, appConfig: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(SealsSection(equipmentIndex)) {
-      sealIndex =>
-        buildListItem[SealDomain](
-          nameWhenComplete = _.identificationNumber,
-          nameWhenInProgress = userAnswers.get(IdentificationNumberPage(equipmentIndex, sealIndex)),
-          removeRoute = Some(routes.RemoveSealYesNoController.onPageLoad(lrn, mode, equipmentIndex, sealIndex))
-        )(SealDomain.userAnswersReader(equipmentIndex, sealIndex).apply(Nil))
+    buildListItems(SealsSection(equipmentIndex)) { sealIndex =>
+      buildListItem[SealDomain](
+        nameWhenComplete = _.identificationNumber,
+        nameWhenInProgress = userAnswers.get(IdentificationNumberPage(equipmentIndex, sealIndex)),
+        removeRoute = Some(routes.RemoveSealYesNoController.onPageLoad(lrn, mode, equipmentIndex, sealIndex))
+      )(SealDomain.userAnswersReader(equipmentIndex, sealIndex).apply(Nil))
     }.checkRemoveLinks(userAnswers.get(AddSealYesNoPage(equipmentIndex)).isEmpty)
 
 }

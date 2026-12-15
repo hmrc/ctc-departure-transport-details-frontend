@@ -31,35 +31,59 @@ class AddDepartureTransportMeansYesNoViewSpec extends YesNoViewBehaviours {
   private def viewModel(addInlandModeYesNo: Boolean) = AddDepartureTransportMeansYesNoViewModel(addInlandModeYesNo)
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[AddDepartureTransportMeansYesNoView].apply(form, lrn, NormalMode, viewModel(addInlandModeYesNo))(fakeRequest, messages)
+    injector
+      .instanceOf[AddDepartureTransportMeansYesNoView]
+      .apply(form, lrn, NormalMode, viewModel(addInlandModeYesNo))(fakeRequest, messages)
 
-  override val prefix: String = s"transportMeans.addDepartureTransportMeansYesNo.${if (addInlandModeYesNo) "inlandModeYes" else "inlandModeNo"}"
+  override val prefix: String =
+    s"transportMeans.addDepartureTransportMeansYesNo.${if (addInlandModeYesNo) "inlandModeYes" else "inlandModeNo"}"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Departure means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Departure means of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when addInlandModeYesNo is false must display paragraph" - {
 
     val doc =
-      parseView(injector.instanceOf[AddDepartureTransportMeansYesNoView].apply(form, lrn, NormalMode, viewModel(false))(fakeRequest, messages))
+      parseView(
+        injector
+          .instanceOf[AddDepartureTransportMeansYesNoView]
+          .apply(form, lrn, NormalMode, viewModel(false))(fakeRequest, messages)
+      )
 
-    behave like pageWithContent(doc, "p", "This is the means of transport used from the UK office of departure to a UK port or airport.")
+    behave.like(
+      pageWithContent(
+        doc,
+        "p",
+        "This is the means of transport used from the UK office of departure to a UK port or airport."
+      )
+    )
   }
 
   "when addInlandModeYesNo is true must not display paragraph" - {
 
     val doc =
-      parseView(injector.instanceOf[AddDepartureTransportMeansYesNoView].apply(form, lrn, NormalMode, viewModel(true))(fakeRequest, messages))
+      parseView(
+        injector
+          .instanceOf[AddDepartureTransportMeansYesNoView]
+          .apply(form, lrn, NormalMode, viewModel(true))(fakeRequest, messages)
+      )
 
-    behave like pageWithoutContent(doc, "p", "This is the means of transport used from the UK office of departure to a UK port or airport.")
+    behave.like(
+      pageWithoutContent(
+        doc,
+        "p",
+        "This is the means of transport used from the UK office of departure to a UK port or airport."
+      )
+    )
   }
+
 }

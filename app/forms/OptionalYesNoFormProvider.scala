@@ -28,4 +28,5 @@ class OptionalYesNoFormProvider @Inject() extends Mappings {
     Form(
       "value" -> optionalBoolean(s"$prefix.error.required", args = args)
     )
+
 }

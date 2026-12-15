@@ -28,9 +28,9 @@ import viewModels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherAuthorisationViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  numberOfAvailableAuthorisationsYetToAdd: Int
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    numberOfAvailableAuthorisationsYetToAdd: Int
 ) extends AddAnotherViewModel {
 
   override val prefix: String = "authorisations.addAnotherAuthorisation"
@@ -43,9 +43,9 @@ object AddAnotherAuthorisationViewModel {
   class AddAnotherAuthorisationViewModelProvider @Inject() (implicit appConfig: FrontendAppConfig) {
 
     def apply(
-      userAnswers: UserAnswers,
-      mode: Mode,
-      availableAuthorisationsYetToAdd: Seq[AuthorisationType]
+        userAnswers: UserAnswers,
+        mode: Mode,
+        availableAuthorisationsYetToAdd: Seq[AuthorisationType]
     )(implicit messages: Messages): AddAnotherAuthorisationViewModel = {
       val helper = new AuthorisationsAnswersHelper(userAnswers, mode)
 
@@ -60,5 +60,7 @@ object AddAnotherAuthorisationViewModel {
         numberOfAvailableAuthorisationsYetToAdd = availableAuthorisationsYetToAdd.length
       )
     }
+
   }
+
 }

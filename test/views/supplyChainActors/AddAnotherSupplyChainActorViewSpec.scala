@@ -49,13 +49,13 @@ class AddAnotherSupplyChainActorViewSpec extends ListWithActionsViewBehaviours {
 
   override val prefix: String = "supplyChainActors.addAnotherSupplyChainActor"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Supply chain actor")
+  behave.like(pageWithSectionCaption("Transport details - Supply chain actor"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count)()
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel.count)())
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count)
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

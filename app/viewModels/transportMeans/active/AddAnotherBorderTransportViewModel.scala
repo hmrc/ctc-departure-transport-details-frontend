@@ -28,8 +28,8 @@ import viewModels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherBorderTransportViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
   override val prefix: String = "transportMeans.active.addAnotherBorderTransport"
 
@@ -52,8 +52,11 @@ object AddAnotherBorderTransportViewModel {
 
       new AddAnotherBorderTransportViewModel(
         listItems,
-        onSubmitCall = controllers.transportMeans.active.routes.AddAnotherBorderTransportController.onSubmit(userAnswers.lrn, mode)
+        onSubmitCall =
+          controllers.transportMeans.active.routes.AddAnotherBorderTransportController.onSubmit(userAnswers.lrn, mode)
       )
     }
+
   }
+
 }

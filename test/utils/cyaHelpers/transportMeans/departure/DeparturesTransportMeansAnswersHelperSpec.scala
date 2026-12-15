@@ -28,7 +28,11 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.transportMeans.departure.*
 import viewModels.ListItem
 
-class DeparturesTransportMeansAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DeparturesTransportMeansAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "DeparturesTransportMeansAnswersHelperSpec" - {
 
@@ -41,23 +45,20 @@ class DeparturesTransportMeansAnswersHelperSpec extends SpecBase with AppWithDef
       }
     }
 
-    "when user answers populated with a complete departure transport means" in {
-
-      forAll(arbitraryTransportMeansDepartureAnswers(emptyUserAnswers, index), arbitrary[Mode]) {
-        (userAnswers, mode) =>
-          val helper    = new DeparturesTransportMeansAnswersHelper(userAnswers, mode)(messages, frontendAppConfig)
-          val departure = TransportMeansDepartureDomain.userAnswersReader(index).apply(Nil).run(userAnswers).value.value
-          helper.listItems mustEqual Seq(
-            Right(
-              ListItem(
-                name = departure.asString,
-                changeUrl = routes.DepartureTransportAnswersController.onPageLoad(userAnswers.lrn, mode, index).url,
-                removeUrl = None
-              )
+    "when user answers populated with a complete departure transport means" in
+      forAll(arbitraryTransportMeansDepartureAnswers(emptyUserAnswers, index), arbitrary[Mode]) { (userAnswers, mode) =>
+        val helper    = new DeparturesTransportMeansAnswersHelper(userAnswers, mode)(messages, frontendAppConfig)
+        val departure = TransportMeansDepartureDomain.userAnswersReader(index).apply(Nil).run(userAnswers).value.value
+        helper.listItems mustEqual Seq(
+          Right(
+            ListItem(
+              name = departure.asString,
+              changeUrl = routes.DepartureTransportAnswersController.onPageLoad(userAnswers.lrn, mode, index).url,
+              removeUrl = None
             )
           )
+        )
       }
-    }
 
     "when user answers populated with an in progress departure transport means" - {
       "and identification type is defined" - {
@@ -66,18 +67,17 @@ class DeparturesTransportMeansAnswersHelperSpec extends SpecBase with AppWithDef
           .setValue(AddIdentificationTypeYesNoPage(departureIndex), true)
           .setValue(IdentificationPage(departureIndex), identificationType)
 
-        forAll(arbitrary[Mode]) {
-          mode =>
-            val helper = new DeparturesTransportMeansAnswersHelper(userAnswers, mode)(messages, frontendAppConfig)
-            helper.listItems mustEqual Seq(
-              Left(
-                ListItem(
-                  name = s"Departure means of transport ${index.display} - ${identificationType.asString}",
-                  changeUrl = routes.MeansIdentificationNumberController.onPageLoad(userAnswers.lrn, mode, index).url,
-                  removeUrl = None
-                )
+        forAll(arbitrary[Mode]) { mode =>
+          val helper = new DeparturesTransportMeansAnswersHelper(userAnswers, mode)(messages, frontendAppConfig)
+          helper.listItems mustEqual Seq(
+            Left(
+              ListItem(
+                name = s"Departure means of transport ${index.display} - ${identificationType.asString}",
+                changeUrl = routes.MeansIdentificationNumberController.onPageLoad(userAnswers.lrn, mode, index).url,
+                removeUrl = None
               )
             )
+          )
         }
 
       }
@@ -98,32 +98,40 @@ class DeparturesTransportMeansAnswersHelperSpec extends SpecBase with AppWithDef
           .setValue(MeansIdentificationNumberPage(secondIndex), identificationNumber)
           .setValue(VehicleCountryPage(secondIndex), nationality)
 
-        forAll(arbitrary[Mode]) {
-          mode =>
-            val helper = new DeparturesTransportMeansAnswersHelper(userAnswers, mode)(messages, frontendAppConfig)
-            helper.listItems mustEqual Seq(
-              Right(
-                ListItem(
-                  name = s"Departure means of transport ${index.display} - ${identificationType.asString} - $identificationNumber",
-                  changeUrl = routes.DepartureTransportAnswersController.onPageLoad(userAnswers.lrn, mode, departureIndex).url,
-                  removeUrl = Some(
-                    controllers.transportMeans.departure.routes.RemoveDepartureMeansOfTransportYesNoController.onPageLoad(lrn, mode, departureIndex).url
-                  )
+        forAll(arbitrary[Mode]) { mode =>
+          val helper = new DeparturesTransportMeansAnswersHelper(userAnswers, mode)(messages, frontendAppConfig)
+          helper.listItems mustEqual Seq(
+            Right(
+              ListItem(
+                name =
+                  s"Departure means of transport ${index.display} - ${identificationType.asString} - $identificationNumber",
+                changeUrl =
+                  routes.DepartureTransportAnswersController.onPageLoad(userAnswers.lrn, mode, departureIndex).url,
+                removeUrl = Some(
+                  controllers.transportMeans.departure.routes.RemoveDepartureMeansOfTransportYesNoController
+                    .onPageLoad(lrn, mode, departureIndex)
+                    .url
                 )
-              ),
-              Right(
-                ListItem(
-                  name = s"Departure means of transport ${secondIndex.display} - ${identificationType.asString} - $identificationNumber",
-                  changeUrl = routes.DepartureTransportAnswersController.onPageLoad(userAnswers.lrn, mode, secondIndex).url,
-                  removeUrl = Some(
-                    controllers.transportMeans.departure.routes.RemoveDepartureMeansOfTransportYesNoController.onPageLoad(lrn, mode, secondIndex).url
-                  )
+              )
+            ),
+            Right(
+              ListItem(
+                name =
+                  s"Departure means of transport ${secondIndex.display} - ${identificationType.asString} - $identificationNumber",
+                changeUrl =
+                  routes.DepartureTransportAnswersController.onPageLoad(userAnswers.lrn, mode, secondIndex).url,
+                removeUrl = Some(
+                  controllers.transportMeans.departure.routes.RemoveDepartureMeansOfTransportYesNoController
+                    .onPageLoad(lrn, mode, secondIndex)
+                    .url
                 )
               )
             )
+          )
         }
 
       }
     }
   }
+
 }

@@ -38,14 +38,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherEquipmentController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  navigatorProvider: TransportNavigatorProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherEquipmentView,
-  viewModelProvider: AddAnotherEquipmentViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    navigatorProvider: TransportNavigatorProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherEquipmentView,
+    viewModelProvider: AddAnotherEquipmentViewModelProvider
 )(implicit config: FrontendAppConfig, ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -67,8 +67,8 @@ class AddAnotherEquipmentController @Inject() (
       }
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       lazy val currentPage = AddAnotherEquipmentPage
       val viewModel        = viewModelProvider(request.userAnswers, mode)
       form(viewModel)
@@ -82,13 +82,17 @@ class AddAnotherEquipmentController @Inject() (
               .writeToSession(sessionRepository)
               .and {
                 if (value) {
-                  implicit val reader: UserAnswersReader[EquipmentDomain] = EquipmentDomain.userAnswersReader(viewModel.nextIndex).apply(Nil)
-                  _.navigateTo(UserAnswersNavigator.nextPage[EquipmentDomain](request.userAnswers, Some(currentPage), mode))
+                  implicit val reader: UserAnswersReader[EquipmentDomain] =
+                    EquipmentDomain.userAnswersReader(viewModel.nextIndex).apply(Nil)
+                  _.navigateTo(
+                    UserAnswersNavigator.nextPage[EquipmentDomain](request.userAnswers, Some(currentPage), mode)
+                  )
                 } else {
                   val navigator: UserAnswersNavigator = navigatorProvider(mode)
                   _.navigateWith(navigator)
                 }
               }
         )
-  }
+    }
+
 }

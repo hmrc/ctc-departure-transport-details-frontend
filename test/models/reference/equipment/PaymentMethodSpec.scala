@@ -25,60 +25,53 @@ class PaymentMethodSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   "PaymentMethod" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val paymentMethod = PaymentMethod(code, description)
-          Json.toJson(paymentMethod) mustEqual Json.parse(s"""
-               |{
-               |  "method": "$code",
-               |  "description": "$description"
-               |}
-               |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val paymentMethod = PaymentMethod(code, description)
+        Json.toJson(paymentMethod) mustEqual Json.parse(s"""
+                                                           |{
+                                                           |  "method": "$code",
+                                                           |  "description": "$description"
+                                                           |}
+                                                           |""".stripMargin)
       }
-    }
 
-    "must deserialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val paymentMethod = PaymentMethod(code, description)
-          Json
-            .parse(s"""
-                       |{
-                       |  "key": "$code",
-                       |  "value": "$description"
-                       |}
-                       |""".stripMargin)
-            .as[PaymentMethod](PaymentMethod.reads) mustEqual paymentMethod
+    "must deserialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val paymentMethod = PaymentMethod(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "key": "$code",
+                    |  "value": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[PaymentMethod](PaymentMethod.reads) mustEqual paymentMethod
       }
-    }
 
-    "must read from mongo" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val paymentMethod = PaymentMethod(code, description)
-          Json
-            .parse(s"""
-                 |{
-                 |  "method": "$code",
-                 |  "description": "$description"
-                 |}
-                 |""".stripMargin)
-            .as[PaymentMethod] mustEqual paymentMethod
+    "must read from mongo" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val paymentMethod = PaymentMethod(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "method": "$code",
+                    |  "description": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[PaymentMethod] mustEqual paymentMethod
       }
-    }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val paymentMethod = PaymentMethod(code, description)
-          paymentMethod.toString mustEqual s"$description"
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val paymentMethod = PaymentMethod(code, description)
+        paymentMethod.toString mustEqual s"$description"
       }
-    }
 
     "when description contains raw HTML" in {
       val paymentMethod = PaymentMethod("test", "one &amp; two")
       paymentMethod.toString mustEqual "one & two"
     }
   }
+
 }

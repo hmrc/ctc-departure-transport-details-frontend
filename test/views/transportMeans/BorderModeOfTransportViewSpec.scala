@@ -42,15 +42,15 @@ class BorderModeOfTransportViewSpec extends EnumerableViewBehaviours[BorderMode]
     BorderMode("2", "Rail")
   )
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Border mode of transport")
+  behave.like(pageWithSectionCaption("Transport details - Border mode of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

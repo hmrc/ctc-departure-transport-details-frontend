@@ -41,7 +41,11 @@ import views.html.authorisationsAndLimit.authorisations.AddAnotherAuthorisationV
 
 import scala.concurrent.Future
 
-class AddAnotherAuthorisationControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherAuthorisationControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider                      = new AddAnotherFormProvider()
   private val mode                              = NormalMode
@@ -72,13 +76,17 @@ class AddAnotherAuthorisationControllerSpec extends SpecBase with AppWithDefault
       .thenReturn(Future.successful(authorisationTypes))
   }
 
-  private val numberOfAvailableAuthorisationsYetToAdd = Gen.choose(1, frontendAppConfig.maxAuthorisations - 1).sample.value
+  private val numberOfAvailableAuthorisationsYetToAdd =
+    Gen.choose(1, frontendAppConfig.maxAuthorisations - 1).sample.value
 
   private val viewModel = arbitrary[AddAnotherAuthorisationViewModel].sample.value
 
   private val viewModelWithNoItems = viewModel.copy(listItems = Nil)
-  private val notMaxedOutViewModel = viewModel.copy(numberOfAvailableAuthorisationsYetToAdd = numberOfAvailableAuthorisationsYetToAdd)
-  private val maxedOutViewModel    = viewModel.copy(numberOfAvailableAuthorisationsYetToAdd = 0)
+
+  private val notMaxedOutViewModel =
+    viewModel.copy(numberOfAvailableAuthorisationsYetToAdd = numberOfAvailableAuthorisationsYetToAdd)
+
+  private val maxedOutViewModel = viewModel.copy(numberOfAvailableAuthorisationsYetToAdd = 0)
 
   "AddAnotherSupplyChainActor Controller" - {
 
@@ -307,4 +315,5 @@ class AddAnotherAuthorisationControllerSpec extends SpecBase with AppWithDefault
       }
     }
   }
+
 }

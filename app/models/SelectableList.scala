@@ -31,17 +31,16 @@ object SelectableList {
   def apply[T <: Selectable](nonEmptySet: NonEmptySet[T]): SelectableList[T] =
     apply(nonEmptySet.toSeq)
 
-  private def customsOfficeListReads(key: String): Reads[SelectableList[CustomsOffice]] = Reads[SelectableList[CustomsOffice]] {
-    case JsArray(values) =>
-      JsSuccess(
-        SelectableList(
-          values.flatMap {
-            value => (value \ key).validate[CustomsOffice].asOpt
-          }.toSeq
+  private def customsOfficeListReads(key: String): Reads[SelectableList[CustomsOffice]] =
+    Reads[SelectableList[CustomsOffice]] {
+      case JsArray(values) =>
+        JsSuccess(
+          SelectableList(
+            values.flatMap(value => (value \ key).validate[CustomsOffice].asOpt).toSeq
+          )
         )
-      )
-    case _ => JsError(s"SelectableList::customsOfficeListReads: Failed to read $key list from cache")
-  }
+      case _ => JsError(s"SelectableList::customsOfficeListReads: Failed to read $key list from cache")
+    }
 
   val officesOfExitReads: Reads[SelectableList[CustomsOffice]]    = customsOfficeListReads("officeOfExit")
   val officesOfTransitReads: Reads[SelectableList[CustomsOffice]] = customsOfficeListReads("officeOfTransit")

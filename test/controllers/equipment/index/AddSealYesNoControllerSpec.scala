@@ -177,4 +177,5 @@ class AddSealYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixture
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -23,20 +23,24 @@ import models.journeyDomain.{TransportDomain, UserAnswersReader}
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class TransportNavigatorProviderImpl @Inject() (implicit appConfig: FrontendAppConfig) extends TransportNavigatorProvider {
+class TransportNavigatorProviderImpl @Inject() (implicit appConfig: FrontendAppConfig)
+    extends TransportNavigatorProvider {
 
   override def apply(mode: Mode): UserAnswersNavigator =
     new TransportNavigator(mode)
+
 }
 
 trait TransportNavigatorProvider {
   def apply(mode: Mode): UserAnswersNavigator
 }
 
-class TransportNavigator(override val mode: Mode)(implicit override val appConfig: FrontendAppConfig) extends UserAnswersNavigator {
+class TransportNavigator(override val mode: Mode)(implicit override val appConfig: FrontendAppConfig)
+    extends UserAnswersNavigator {
 
   override type T = TransportDomain
 
-  implicit override val reader: UserAnswersReader[TransportDomain] =
+  override implicit val reader: UserAnswersReader[TransportDomain] =
     TransportDomain.userAnswersReader
+
 }

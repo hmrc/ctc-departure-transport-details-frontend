@@ -37,20 +37,27 @@ import views.html.additionalReference.index.RemoveAdditionalReferenceYesNoView
 
 import scala.concurrent.Future
 
-class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class RemoveAdditionalReferenceYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
   private val formProvider = new YesNoFormProvider()
 
   private def form: Form[Boolean] =
     formProvider("additionalReference.index.removeAdditionalReference")
 
-  private val mode                                = NormalMode
-  private lazy val removeAdditionalReferenceRoute = routes.RemoveAdditionalReferenceYesNoController.onPageLoad(lrn, mode, additionalReferenceIndex).url
+  private val mode = NormalMode
+
+  private lazy val removeAdditionalReferenceRoute =
+    routes.RemoveAdditionalReferenceYesNoController.onPageLoad(lrn, mode, additionalReferenceIndex).url
 
   val additionalReferenceType: AdditionalReferenceType = arbitrary[AdditionalReferenceType].sample.value
   val additionalReferenceNumber: String                = Gen.alphaStr.sample.value
 
-  val additionalReference: AdditionalReference = AdditionalReference(additionalReferenceType, Some(additionalReferenceNumber))
+  val additionalReference: AdditionalReference =
+    AdditionalReference(additionalReferenceType, Some(additionalReferenceNumber))
 
   "RemoveAdditionalReferenceYesNoControllerSpec" - {
 
@@ -69,7 +76,10 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, lrn, mode, additionalReferenceIndex, Some(additionalReference.forRemoveDisplay))(request, messages).toString
+        view(form, lrn, mode, additionalReferenceIndex, Some(additionalReference.forRemoveDisplay))(
+          request,
+          messages
+        ).toString
     }
 
     "when yes submitted must redirect to add another additional reference and remove additional reference at specified index" in {
@@ -128,7 +138,7 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
 
       setExistingUserAnswers(userAnswers)
 
-      val request   = FakeRequest(POST, removeAdditionalReferenceRoute).withFormUrlEncodedBody(("value", "invalid value"))
+      val request = FakeRequest(POST, removeAdditionalReferenceRoute).withFormUrlEncodedBody(("value", "invalid value"))
       val boundForm = form.bind(Map("value" -> "invalid value"))
 
       val result = route(app, request).value
@@ -138,7 +148,10 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
       val view = injector.instanceOf[RemoveAdditionalReferenceYesNoView]
 
       contentAsString(result) mustEqual
-        view(boundForm, lrn, mode, additionalReferenceIndex, Some(additionalReference.forRemoveDisplay))(request, messages).toString
+        view(boundForm, lrn, mode, additionalReferenceIndex, Some(additionalReference.forRemoveDisplay))(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET" - {
@@ -199,4 +212,5 @@ class RemoveAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWith
       }
     }
   }
+
 }

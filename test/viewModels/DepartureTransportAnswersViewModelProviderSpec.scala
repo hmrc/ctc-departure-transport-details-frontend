@@ -25,7 +25,11 @@ import pages.transportMeans.AddInlandModeYesNoPage
 import pages.transportMeans.departure.*
 import viewModels.DepartureTransportAnswersViewModel.DepartureTransportAnswersViewModelProvider
 
-class DepartureTransportAnswersViewModelProviderSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DepartureTransportAnswersViewModelProviderSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "MiniTransportAnswersViewModelProviderSpec" - {
 
@@ -49,4 +53,5 @@ class DepartureTransportAnswersViewModelProviderSpec extends SpecBase with AppWi
     }
 
   }
+
 }

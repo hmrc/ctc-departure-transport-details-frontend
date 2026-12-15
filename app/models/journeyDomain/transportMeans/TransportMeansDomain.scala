@@ -17,7 +17,10 @@
 package models.journeyDomain.transportMeans
 
 import config.Constants.SecurityType.NoSecurityDetails
-import models.journeyDomain.transportMeans.TransportMeansDomain.{borderModeOfTransportReader, transportMeansActiveReader}
+import models.journeyDomain.transportMeans.TransportMeansDomain.{
+  borderModeOfTransportReader,
+  transportMeansActiveReader
+}
 import models.journeyDomain.{JourneyDomainModel, *}
 import models.reference.BorderMode
 import models.{Index, UserAnswers}
@@ -35,9 +38,7 @@ object TransportMeansDomain {
 
   implicit val userAnswersReader: Read[TransportMeansDomain] =
     UserAnswersReader
-      .success {
-        ua => TransportMeansActiveDomain.hasMultiplicity(ua)
-      }
+      .success(ua => TransportMeansActiveDomain.hasMultiplicity(ua))
       .to {
         case true =>
           TransportMeansMultipleActiveDomain.userAnswersReader
@@ -62,9 +63,9 @@ object TransportMeansDomain {
 }
 
 case class TransportMeansMultipleActiveDomain(
-  transportMeansDepartureList: TransportMeansDepartureListDomain,
-  borderModeOfTransport: Option[BorderMode],
-  transportMeansActiveList: Option[TransportMeansActiveListDomain]
+    transportMeansDepartureList: TransportMeansDepartureListDomain,
+    borderModeOfTransport: Option[BorderMode],
+    transportMeansActiveList: Option[TransportMeansActiveListDomain]
 ) extends TransportMeansDomain
 
 object TransportMeansMultipleActiveDomain {
@@ -75,12 +76,13 @@ object TransportMeansMultipleActiveDomain {
       borderModeOfTransportReader,
       transportMeansActiveReader(TransportMeansActiveListDomain.userAnswersReader)
     ).map(TransportMeansMultipleActiveDomain.apply)
+
 }
 
 case class TransportMeansSingleActiveDomain(
-  transportMeansDepartureList: TransportMeansDepartureListDomain,
-  borderModeOfTransport: Option[BorderMode],
-  transportMeansActiveList: Option[TransportMeansActiveDomain]
+    transportMeansDepartureList: TransportMeansDepartureListDomain,
+    borderModeOfTransport: Option[BorderMode],
+    transportMeansActiveList: Option[TransportMeansActiveDomain]
 ) extends TransportMeansDomain
 
 object TransportMeansSingleActiveDomain {
@@ -91,4 +93,5 @@ object TransportMeansSingleActiveDomain {
       borderModeOfTransportReader,
       transportMeansActiveReader(TransportMeansActiveDomain.userAnswersReader(Index(0)))
     ).map(TransportMeansSingleActiveDomain.apply)
+
 }

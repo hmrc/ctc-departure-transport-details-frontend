@@ -29,20 +29,22 @@ class AddTransportEquipmentYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "equipment.addTransportEquipmentYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Transport equipment")
+  behave.like(pageWithSectionCaption("Transport details - Transport equipment"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "This means anything used to transport goods in transit. For example, a swap body, articulated lorry or trailer."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This means anything used to transport goods in transit. For example, a swap body, articulated lorry or trailer."
+    )
   )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

@@ -27,9 +27,9 @@ import play.api.i18n.Messages
 import play.api.mvc.Call
 
 case class TransportMeansDepartureDomain(
-  identification: Identification,
-  identificationNumber: String,
-  nationality: Nationality
+    identification: Identification,
+    identificationNumber: String,
+    nationality: Nationality
 )(val index: Index)
     extends JourneyDomainModel {
 
@@ -47,7 +47,9 @@ case class TransportMeansDepartureDomain(
 
 object TransportMeansDepartureDomain {
 
-  def asString(identification: Identification, identificationNumber: String, index: Index)(implicit messages: Messages): String =
+  def asString(identification: Identification, identificationNumber: String, index: Index)(
+      implicit messages: Messages
+  ): String =
     TransportMeans(index, Some(identification), Some(identificationNumber)).forAddAnotherDisplay
 
   implicit def userAnswersReader(index: Index): Read[TransportMeansDepartureDomain] =
@@ -56,4 +58,5 @@ object TransportMeansDepartureDomain {
       MeansIdentificationNumberPage(index).reader,
       VehicleCountryPage(index).reader
     ).map(TransportMeansDepartureDomain.apply(_, _, _)(index))
+
 }

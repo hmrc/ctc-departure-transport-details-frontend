@@ -33,12 +33,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ConfirmRemoveBorderTransportController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: ConfirmRemoveBorderTransportView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: ConfirmRemoveBorderTransportView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -53,29 +53,31 @@ class ConfirmRemoveBorderTransportController @Inject() (
     formProvider("transportMeans.active.confirmRemoveBorderTransport", activeIndex.display)
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, ActiveSection(activeIndex), addAnother(lrn, mode)) {
-      implicit request =>
-        Ok(view(form(activeIndex), lrn, mode, activeIndex, insetText(request.userAnswers, activeIndex)))
+    .requireIndex(lrn, ActiveSection(activeIndex), addAnother(lrn, mode)) { implicit request =>
+      Ok(view(form(activeIndex), lrn, mode, activeIndex, insetText(request.userAnswers, activeIndex)))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, activeIndex: Index): Action[AnyContent] = actions
     .requireIndex(lrn, ActiveSection(activeIndex), addAnother(lrn, mode))
-    .async {
-      implicit request =>
-        form(activeIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, activeIndex, insetText(request.userAnswers, activeIndex)))),
-            {
-              case true =>
-                ActiveSection(activeIndex)
-                  .removeFromUserAnswers()
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateTo(addAnother(lrn, mode))
-              case false =>
-                Future.successful(Redirect(addAnother(lrn, mode)))
-            }
-          )
+    .async { implicit request =>
+      form(activeIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(view(formWithErrors, lrn, mode, activeIndex, insetText(request.userAnswers, activeIndex)))
+            ),
+          {
+            case true =>
+              ActiveSection(activeIndex)
+                .removeFromUserAnswers()
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateTo(addAnother(lrn, mode))
+            case false =>
+              Future.successful(Redirect(addAnother(lrn, mode)))
+          }
+        )
     }
+
 }

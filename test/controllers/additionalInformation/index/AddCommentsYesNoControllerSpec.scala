@@ -42,7 +42,9 @@ class AddCommentsYesNoControllerSpec extends SpecBase with AppWithDefaultMockFix
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[AdditionalInformationNavigatorProvider]).toInstance(fakeAdditionalInformationNavigatorProvider))
+      .overrides(
+        bind(classOf[AdditionalInformationNavigatorProvider]).toInstance(fakeAdditionalInformationNavigatorProvider)
+      )
 
   "AddCommentsYesNoController" - {
 
@@ -140,4 +142,5 @@ class AddCommentsYesNoControllerSpec extends SpecBase with AppWithDefaultMockFix
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

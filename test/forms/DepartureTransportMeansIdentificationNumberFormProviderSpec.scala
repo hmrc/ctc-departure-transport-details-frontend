@@ -22,7 +22,10 @@ import models.domain.StringFieldRegex.alphaNumericRegex
 import org.scalacheck.Gen
 import play.api.data.FormError
 
-class DepartureTransportMeansIdentificationNumberFormProviderSpec extends StringFieldBehaviours with SpecBase with AppWithDefaultMockFixtures {
+class DepartureTransportMeansIdentificationNumberFormProviderSpec
+    extends StringFieldBehaviours
+    with SpecBase
+    with AppWithDefaultMockFixtures {
 
   private val prefix = Gen.alphaNumStr.sample.value
 
@@ -37,30 +40,38 @@ class DepartureTransportMeansIdentificationNumberFormProviderSpec extends String
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(maxLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(maxLength)
+      )
     )
 
-    behave like fieldWithMaxLength(
-      form,
-      fieldName,
-      maxLength = maxLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(maxLength))
+    behave.like(
+      fieldWithMaxLength(
+        form,
+        fieldName,
+        maxLength = maxLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(maxLength))
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form,
-      fieldName,
-      error = FormError(fieldName, invalidKey, Seq(alphaNumericRegex.toString())),
-      maxLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form,
+        fieldName,
+        error = FormError(fieldName, invalidKey, Seq(alphaNumericRegex.toString())),
+        maxLength
+      )
     )
 
     "must convert input to upper case" in {
@@ -68,4 +79,5 @@ class DepartureTransportMeansIdentificationNumberFormProviderSpec extends String
       result.value.value mustEqual "ABC123DEF456"
     }
   }
+
 }

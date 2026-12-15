@@ -35,12 +35,17 @@ import views.html.equipment.index.AddContainerIdentificationNumberYesNoView
 import java.util.UUID
 import scala.concurrent.Future
 
-class AddContainerIdentificationNumberYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
+class AddContainerIdentificationNumberYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar {
 
-  private val formProvider                                    = new YesNoFormProvider()
-  private val form                                            = formProvider("equipment.index.addContainerIdentificationNumberYesNo")
-  private val mode                                            = NormalMode
-  private lazy val addContainerIdentificationNumberYesNoRoute = routes.AddContainerIdentificationNumberYesNoController.onPageLoad(lrn, mode, equipmentIndex).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("equipment.index.addContainerIdentificationNumberYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addContainerIdentificationNumberYesNoRoute =
+    routes.AddContainerIdentificationNumberYesNoController.onPageLoad(lrn, mode, equipmentIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -136,7 +141,7 @@ class AddContainerIdentificationNumberYesNoControllerSpec extends SpecBase with 
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      val request   = FakeRequest(POST, addContainerIdentificationNumberYesNoRoute).withFormUrlEncodedBody(("value", ""))
+      val request = FakeRequest(POST, addContainerIdentificationNumberYesNoRoute).withFormUrlEncodedBody(("value", ""))
       val boundForm = form.bind(Map("value" -> ""))
 
       val result = route(app, request).value
@@ -176,4 +181,5 @@ class AddContainerIdentificationNumberYesNoControllerSpec extends SpecBase with 
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

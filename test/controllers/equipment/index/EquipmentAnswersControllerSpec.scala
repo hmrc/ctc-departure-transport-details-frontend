@@ -89,4 +89,5 @@ class EquipmentAnswersControllerSpec extends SpecBase with AppWithDefaultMockFix
 
     }
   }
+
 }

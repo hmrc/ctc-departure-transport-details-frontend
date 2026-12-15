@@ -34,10 +34,12 @@ import scala.concurrent.Future
 
 class AddIdentificationNumberYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                           = new YesNoFormProvider()
-  private val form                                   = formProvider("transportMeans.departure.addIdentificationNumberYesNo")
-  private val mode                                   = NormalMode
-  private lazy val addIdentificationNumberYesNoRoute = routes.AddIdentificationNumberYesNoController.onPageLoad(lrn, mode, departureIndex).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("transportMeans.departure.addIdentificationNumberYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addIdentificationNumberYesNoRoute =
+    routes.AddIdentificationNumberYesNoController.onPageLoad(lrn, mode, departureIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -140,4 +142,5 @@ class AddIdentificationNumberYesNoControllerSpec extends SpecBase with AppWithDe
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

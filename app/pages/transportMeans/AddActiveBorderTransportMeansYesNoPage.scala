@@ -38,4 +38,5 @@ case object AddActiveBorderTransportMeansYesNoPage extends QuestionPage[Boolean]
     case Some(false) => userAnswers.remove(ActivesSection)
     case _           => super.cleanup(value, userAnswers)
   }
+
 }

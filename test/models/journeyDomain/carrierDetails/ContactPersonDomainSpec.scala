@@ -83,4 +83,5 @@ class ContactPersonDomainSpec extends SpecBase with UserAnswersSpecHelper with G
       }
     }
   }
+
 }

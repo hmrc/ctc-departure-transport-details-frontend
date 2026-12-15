@@ -32,4 +32,5 @@ case class VehicleCountryPage(departureIndex: Index) extends QuestionPage[Nation
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.VehicleCountryController.onPageLoad(userAnswers.lrn, mode, departureIndex))
+
 }

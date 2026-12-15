@@ -18,7 +18,7 @@ package models.reference.additionalReference
 
 import cats.Order
 import models.Selectable
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 import models.reference.RichComparison
 import play.api.libs.functional.syntax.toFunctionalBuilderOps
 
@@ -32,10 +32,7 @@ case class AdditionalReferenceType(documentType: String, description: String) ex
 object AdditionalReferenceType {
 
   val reads: Reads[AdditionalReferenceType] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(AdditionalReferenceType.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(AdditionalReferenceType.apply)
 
   implicit val format: Format[AdditionalReferenceType] = Json.format[AdditionalReferenceType]
 

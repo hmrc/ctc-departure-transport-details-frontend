@@ -42,7 +42,7 @@ class AuthorisationReferenceNumberViewSpec extends InputTextViewBehaviours[Strin
       .instanceOf[AuthorisationReferenceNumberView]
       .apply(form, lrn, authorisationType, NormalMode, authorisationIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
   private val paragraphACR: String = "This authorisation is for the status of authorised consignor for Union transit."
 
@@ -50,19 +50,19 @@ class AuthorisationReferenceNumberViewSpec extends InputTextViewBehaviours[Strin
 
   private val paragraphSSE: String = "You need to enter this as you are using seals of a special type."
 
-  behave like pageWithTitle(authorisationType.forDisplay)
+  behave.like(pageWithTitle(authorisationType.forDisplay))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Authorisations")
+  behave.like(pageWithSectionCaption("Transport details - Authorisations"))
 
-  behave like pageWithHeading(authorisationType.forDisplay)
+  behave.like(pageWithHeading(authorisationType.forDisplay))
 
-  behave like pageWithHint("This can be up to 35 characters long and include both letters and numbers.")
+  behave.like(pageWithHint("This can be up to 35 characters long and include both letters and numbers."))
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when auth type is ACR" - {
     val authorisationType = arbitrary[AuthorisationType](arbitraryACRAuthorisationType).sample.value
@@ -71,7 +71,7 @@ class AuthorisationReferenceNumberViewSpec extends InputTextViewBehaviours[Strin
       view.apply(form, lrn, authorisationType, NormalMode, authorisationIndex)(fakeRequest, messages)
     )
 
-    behave like pageWithContent(doc, "p", paragraphACR)
+    behave.like(pageWithContent(doc, "p", paragraphACR))
   }
 
   "when auth type is not ACR" - {
@@ -81,7 +81,7 @@ class AuthorisationReferenceNumberViewSpec extends InputTextViewBehaviours[Strin
       view.apply(form, lrn, authorisationType, NormalMode, authorisationIndex)(fakeRequest, messages)
     )
 
-    behave like pageWithoutContent(doc, "p", paragraphACR)
+    behave.like(pageWithoutContent(doc, "p", paragraphACR))
   }
 
   "when auth type is TRD" - {
@@ -91,7 +91,7 @@ class AuthorisationReferenceNumberViewSpec extends InputTextViewBehaviours[Strin
       view.apply(form, lrn, authorisationType, NormalMode, authorisationIndex)(fakeRequest, messages)
     )
 
-    behave like pageWithContent(doc, "p", paragraphTRD)
+    behave.like(pageWithContent(doc, "p", paragraphTRD))
   }
 
   "when auth type is not TRD" - {
@@ -101,7 +101,7 @@ class AuthorisationReferenceNumberViewSpec extends InputTextViewBehaviours[Strin
       view.apply(form, lrn, authorisationType, NormalMode, authorisationIndex)(fakeRequest, messages)
     )
 
-    behave like pageWithoutContent(doc, "p", paragraphTRD)
+    behave.like(pageWithoutContent(doc, "p", paragraphTRD))
   }
 
   "when auth type is SSE" - {
@@ -111,7 +111,7 @@ class AuthorisationReferenceNumberViewSpec extends InputTextViewBehaviours[Strin
       view.apply(form, lrn, authorisationType, NormalMode, authorisationIndex)(fakeRequest, messages)
     )
 
-    behave like pageWithContent(doc, "p", paragraphSSE)
+    behave.like(pageWithContent(doc, "p", paragraphSSE))
   }
 
   "when auth type is not SSE" - {
@@ -121,6 +121,7 @@ class AuthorisationReferenceNumberViewSpec extends InputTextViewBehaviours[Strin
       view.apply(form, lrn, authorisationType, NormalMode, authorisationIndex)(fakeRequest, messages)
     )
 
-    behave like pageWithoutContent(doc, "p", paragraphSSE)
+    behave.like(pageWithoutContent(doc, "p", paragraphSSE))
   }
+
 }

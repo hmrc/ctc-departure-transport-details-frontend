@@ -35,14 +35,21 @@ import viewModels.transportMeans.departure.MeansIdentificationNumberViewModel
 import viewModels.transportMeans.departure.MeansIdentificationNumberViewModel.MeansIdentificationNumberViewModelProvider
 import views.html.transportMeans.departure.MeansIdentificationNumberView
 
-class MeansIdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class MeansIdentificationNumberControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val prefix: String = "transportMeans.departure.meansIdentificationNumber"
 
-  private def form: Form[String] = app.injector.instanceOf[DepartureTransportMeansIdentificationNumberFormProvider].apply(prefix)
+  private def form: Form[String] =
+    app.injector.instanceOf[DepartureTransportMeansIdentificationNumberFormProvider].apply(prefix)
 
-  private val mode                                = NormalMode
-  private lazy val meansIdentificationNumberRoute = routes.MeansIdentificationNumberController.onPageLoad(lrn, mode, departureIndex).url
+  private val mode = NormalMode
+
+  private lazy val meansIdentificationNumberRoute =
+    routes.MeansIdentificationNumberController.onPageLoad(lrn, mode, departureIndex).url
 
   private lazy val mockViewModelProvider = mock[MeansIdentificationNumberViewModelProvider]
 
@@ -51,7 +58,9 @@ class MeansIdentificationNumberControllerSpec extends SpecBase with AppWithDefau
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[TransportMeansDepartureNavigatorProvider]).toInstance(fakeTransportMeansDepartureNavigatorProvider))
+      .overrides(
+        bind(classOf[TransportMeansDepartureNavigatorProvider]).toInstance(fakeTransportMeansDepartureNavigatorProvider)
+      )
       .overrides(bind(classOf[MeansIdentificationNumberViewModelProvider]).toInstance(mockViewModelProvider))
 
   private val viewModel = arbitrary[MeansIdentificationNumberViewModel].sample.value
@@ -163,4 +172,5 @@ class MeansIdentificationNumberControllerSpec extends SpecBase with AppWithDefau
       }
     }
   }
+
 }

@@ -40,4 +40,5 @@ case object AddAdditionalReferenceYesNoPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(AdditionalReferencesSection)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

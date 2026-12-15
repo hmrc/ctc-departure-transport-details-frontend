@@ -31,7 +31,11 @@ import viewModels.transportMeans.departure.MeansIdentificationNumberViewModel
 import views.behaviours.InputTextViewBehaviours
 import views.html.transportMeans.departure.MeansIdentificationNumberView
 
-class MeansIdentificationNumberViewSpec extends InputTextViewBehaviours[String] with Generators with SpecBase with AppWithDefaultMockFixtures {
+class MeansIdentificationNumberViewSpec
+    extends InputTextViewBehaviours[String]
+    with Generators
+    with SpecBase
+    with AppWithDefaultMockFixtures {
 
   private val viewModel       = arbitrary[MeansIdentificationNumberViewModel].sample.value
   override val prefix: String = viewModel.prefix
@@ -44,20 +48,26 @@ class MeansIdentificationNumberViewSpec extends InputTextViewBehaviours[String] 
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
     applyView(app, form, viewModel)
 
-  private def applyView(app: Application, form: Form[String], viewModel: MeansIdentificationNumberViewModel): HtmlFormat.Appendable =
-    app.injector.instanceOf[MeansIdentificationNumberView].apply(form, lrn, NormalMode, viewModel, departureIndex)(fakeRequest, messages)
+  private def applyView(
+      app: Application,
+      form: Form[String],
+      viewModel: MeansIdentificationNumberViewModel
+  ): HtmlFormat.Appendable =
+    app.injector
+      .instanceOf[MeansIdentificationNumberView]
+      .apply(form, lrn, NormalMode, viewModel, departureIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Departure means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Departure means of transport"))
 
-  behave like pageWithHint("This can be up to 35 characters long and include both letters and numbers.")
+  behave.like(pageWithHint("This can be up to 35 characters long and include both letters and numbers."))
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when no identification type is present in user answers" - {
 
@@ -66,11 +76,11 @@ class MeansIdentificationNumberViewSpec extends InputTextViewBehaviours[String] 
     val view           = applyView(app, formProvider(prefix), viewModel)
     val doc            = parseView(view)
 
-    behave like pageWithTitle(doc, prefix)
+    behave.like(pageWithTitle(doc, prefix))
 
-    behave like pageWithHeading(doc, prefix)
+    behave.like(pageWithHeading(doc, prefix))
 
-    behave like pageWithoutInsetText(doc)
+    behave.like(pageWithoutInsetText(doc))
   }
 
   "when identification type is present in user answers" - {
@@ -81,10 +91,11 @@ class MeansIdentificationNumberViewSpec extends InputTextViewBehaviours[String] 
     val view           = applyView(app, formProvider(prefix), viewModel)
     val doc            = parseView(view)
 
-    behave like pageWithTitle(doc, prefix)
+    behave.like(pageWithTitle(doc, prefix))
 
-    behave like pageWithHeading(doc, prefix)
+    behave.like(pageWithHeading(doc, prefix))
 
-    behave like pageWithInsetText(doc, identification.asString)
+    behave.like(pageWithInsetText(doc, identification.asString))
   }
+
 }

@@ -41,4 +41,5 @@ object SealsDomain {
 
     sealsReader.map(SealsDomain.apply(_)(equipmentIndex))
   }
+
 }

@@ -35,46 +35,50 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class BorderModeOfTransportController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportMeansNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: BorderModeOfTransportView,
-  service: TransportModeCodesService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportMeansNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: BorderModeOfTransportView,
+    service: TransportModeCodesService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(borderModeCodes: Seq[BorderMode]): Form[BorderMode] = formProvider[BorderMode]("transportMeans.borderModeOfTransport", borderModeCodes)
+  private def form(borderModeCodes: Seq[BorderMode]): Form[BorderMode] =
+    formProvider[BorderMode]("transportMeans.borderModeOfTransport", borderModeCodes)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getBorderModes().map {
-        borderModeCodes =>
-          val preparedForm = request.userAnswers.get(BorderModeOfTransportPage) match {
-            case None        => form(borderModeCodes)
-            case Some(value) => form(borderModeCodes).fill(value)
-          }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getBorderModes().map { borderModeCodes =>
+        val preparedForm = request.userAnswers.get(BorderModeOfTransportPage) match {
+          case None        => form(borderModeCodes)
+          case Some(value) => form(borderModeCodes).fill(value)
+        }
 
-          Ok(view(preparedForm, lrn, borderModeCodes, mode))
+        Ok(view(preparedForm, lrn, borderModeCodes, mode))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getBorderModes().flatMap {
-        borderModeCodes =>
-          form(borderModeCodes)
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, borderModeCodes, mode))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode)
-                BorderModeOfTransportPage.writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getBorderModes().flatMap { borderModeCodes =>
+        form(borderModeCodes)
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, borderModeCodes, mode))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode)
+              BorderModeOfTransportPage
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

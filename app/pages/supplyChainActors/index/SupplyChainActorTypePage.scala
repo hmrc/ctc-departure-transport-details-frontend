@@ -40,4 +40,5 @@ case class SupplyChainActorTypePage(actorIndex: Index) extends QuestionPage[Supp
       case Some(_) => userAnswers.remove(IdentificationNumberPage(actorIndex))
       case None    => super.cleanup(value, userAnswers)
     }
+
 }

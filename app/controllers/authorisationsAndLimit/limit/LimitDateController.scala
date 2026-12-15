@@ -38,16 +38,16 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class LimitDateController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TransportNavigatorProvider,
-  formProvider: DateFormProvider,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  config: FrontendAppConfig,
-  val controllerComponents: MessagesControllerComponents,
-  view: LimitDateView,
-  dateTimeService: DateTimeService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TransportNavigatorProvider,
+    formProvider: DateFormProvider,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    config: FrontendAppConfig,
+    val controllerComponents: MessagesControllerComponents,
+    view: LimitDateView,
+    dateTimeService: DateTimeService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -57,13 +57,12 @@ class LimitDateController @Inject() (
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
-    .andThen(getMandatoryPage.getFirst(OfficeOfDestinationPage)) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(LimitDatePage) match {
-          case None        => form
-          case Some(value) => form.fill(value)
-        }
-        Ok(view(preparedForm, lrn, mode, maxDateArg, request.arg.toString))
+    .andThen(getMandatoryPage.getFirst(OfficeOfDestinationPage)) { implicit request =>
+      val preparedForm = request.userAnswers.get(LimitDatePage) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
+      Ok(view(preparedForm, lrn, mode, maxDateArg, request.arg.toString))
     }
 
   private def form: Form[LocalDate] = {
@@ -74,16 +73,21 @@ class LimitDateController @Inject() (
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage.getFirst(OfficeOfDestinationPage))
-    .async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, maxDateArg, request.arg.toString))),
-            value => {
-              val navigator: UserAnswersNavigator = navigatorProvider(mode)
-              LimitDatePage.writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-            }
-          )
+    .async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, lrn, mode, maxDateArg, request.arg.toString))),
+          value => {
+            val navigator: UserAnswersNavigator = navigatorProvider(mode)
+            LimitDatePage
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
+          }
+        )
     }
+
 }

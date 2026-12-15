@@ -35,25 +35,24 @@ class AuthorisationTypePageSpec extends PageBehaviours {
     beRemovable[AuthorisationType](AuthorisationTypePage(index))
 
     "cleanup" - {
-      "must remove authorisation number, inferred value, limit section and equipments section" in {
-        forAll(arbitrary[AuthorisationType]) {
-          authorisationType =>
-            val userAnswers = emptyUserAnswers
-              .setValue(InferredAuthorisationTypePage(authorisationIndex), authorisationType)
-              .setValue(AuthorisationReferenceNumberPage(authorisationIndex), arbitrary[String].sample.value)
-              .setValue(LimitSection, Json.obj("foo" -> "bar"))
-              .setValue(EquipmentsSection, array)
+      "must remove authorisation number, inferred value, limit section and equipments section" in
+        forAll(arbitrary[AuthorisationType]) { authorisationType =>
+          val userAnswers = emptyUserAnswers
+            .setValue(InferredAuthorisationTypePage(authorisationIndex), authorisationType)
+            .setValue(AuthorisationReferenceNumberPage(authorisationIndex), arbitrary[String].sample.value)
+            .setValue(LimitSection, Json.obj("foo" -> "bar"))
+            .setValue(EquipmentsSection, array)
 
-            val result = userAnswers.setValue(AuthorisationTypePage(authorisationIndex), authorisationType)
+          val result = userAnswers.setValue(AuthorisationTypePage(authorisationIndex), authorisationType)
 
-            result.get(InferredAuthorisationTypePage(authorisationIndex)) must not be defined
-            result.get(AuthorisationReferenceNumberPage(authorisationIndex)) must not be defined
-            result.get(LimitSection) must not be defined
-            result.get(EquipmentsSection) must not be defined
+          result.get(InferredAuthorisationTypePage(authorisationIndex)) must not be defined
+          result.get(AuthorisationReferenceNumberPage(authorisationIndex)) must not be defined
+          result.get(LimitSection) must not be defined
+          result.get(EquipmentsSection) must not be defined
         }
-      }
     }
   }
+
 }
 
 class InferredAuthorisationTypePageSpec extends PageBehaviours {
@@ -68,23 +67,22 @@ class InferredAuthorisationTypePageSpec extends PageBehaviours {
     beRemovable[AuthorisationType](InferredAuthorisationTypePage(index))
 
     "cleanup" - {
-      "must remove authorisation number, non-inferred value, limit section and equipments section" in {
-        forAll(arbitrary[AuthorisationType]) {
-          authorisationType =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AuthorisationTypePage(authorisationIndex), authorisationType)
-              .setValue(AuthorisationReferenceNumberPage(authorisationIndex), arbitrary[String].sample.value)
-              .setValue(LimitSection, Json.obj("foo" -> "bar"))
-              .setValue(EquipmentsSection, array)
+      "must remove authorisation number, non-inferred value, limit section and equipments section" in
+        forAll(arbitrary[AuthorisationType]) { authorisationType =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AuthorisationTypePage(authorisationIndex), authorisationType)
+            .setValue(AuthorisationReferenceNumberPage(authorisationIndex), arbitrary[String].sample.value)
+            .setValue(LimitSection, Json.obj("foo" -> "bar"))
+            .setValue(EquipmentsSection, array)
 
-            val result = userAnswers.setValue(InferredAuthorisationTypePage(authorisationIndex), authorisationType)
+          val result = userAnswers.setValue(InferredAuthorisationTypePage(authorisationIndex), authorisationType)
 
-            result.get(AuthorisationTypePage(authorisationIndex)) must not be defined
-            result.get(AuthorisationReferenceNumberPage(authorisationIndex)) must not be defined
-            result.get(LimitSection) must not be defined
-            result.get(EquipmentsSection) must not be defined
+          result.get(AuthorisationTypePage(authorisationIndex)) must not be defined
+          result.get(AuthorisationReferenceNumberPage(authorisationIndex)) must not be defined
+          result.get(LimitSection) must not be defined
+          result.get(EquipmentsSection) must not be defined
         }
-      }
     }
   }
+
 }

@@ -30,7 +30,11 @@ import uk.gov.hmrc.govukfrontend.views.Aliases.{Key, SummaryListRow, Value}
 import uk.gov.hmrc.govukfrontend.views.html.components.implicits.*
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.{ActionItem, Actions}
 
-class DepartureTransportMeansAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DepartureTransportMeansAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "DepartureTransportMeansAnswersHelper" - {
 
@@ -43,14 +47,12 @@ class DepartureTransportMeansAnswersHelperSpec extends SpecBase with AppWithDefa
       }
 
       "must return None" - {
-        "when departureAddTypeYesNo undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
-              val result = helper.departureAddTypeYesNo(prefix(false))
-              result must not be defined
+        "when departureAddTypeYesNo undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
+            val result = helper.departureAddTypeYesNo(prefix(false))
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
@@ -59,32 +61,32 @@ class DepartureTransportMeansAnswersHelperSpec extends SpecBase with AppWithDefa
 
           val addInlandModeYesNo = true
 
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers
-                .setValue(AddIdentificationTypeYesNoPage(departureIndex), true)
-                .setValue(AddInlandModeYesNoPage, addInlandModeYesNo)
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers
+              .setValue(AddIdentificationTypeYesNoPage(departureIndex), true)
+              .setValue(AddInlandModeYesNoPage, addInlandModeYesNo)
 
-              val helper = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
-              val result = helper.departureAddTypeYesNo(prefix(addInlandModeYesNo))
+            val helper = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
+            val result = helper.departureAddTypeYesNo(prefix(addInlandModeYesNo))
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Do you want to add the type of identification for this vehicle?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = routes.AddIdentificationTypeYesNoController.onPageLoad(answers.lrn, mode, departureIndex).url,
-                          visuallyHiddenText = Some("if you want to add the type of identification for this vehicle"),
-                          attributes = Map("id" -> "change-transport-means-departure-add-identification-type")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Do you want to add the type of identification for this vehicle?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href =
+                          routes.AddIdentificationTypeYesNoController.onPageLoad(answers.lrn, mode, departureIndex).url,
+                        visuallyHiddenText = Some("if you want to add the type of identification for this vehicle"),
+                        attributes = Map("id" -> "change-transport-means-departure-add-identification-type")
                       )
                     )
                   )
                 )
+              )
           }
         }
 
@@ -92,32 +94,33 @@ class DepartureTransportMeansAnswersHelperSpec extends SpecBase with AppWithDefa
 
           val addInlandModeYesNo = false
 
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers
-                .setValue(AddIdentificationTypeYesNoPage(departureIndex), true)
-                .setValue(AddInlandModeYesNoPage, addInlandModeYesNo)
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers
+              .setValue(AddIdentificationTypeYesNoPage(departureIndex), true)
+              .setValue(AddInlandModeYesNoPage, addInlandModeYesNo)
 
-              val helper = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
-              val result = helper.departureAddTypeYesNo(prefix(addInlandModeYesNo))
+            val helper = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
+            val result = helper.departureAddTypeYesNo(prefix(addInlandModeYesNo))
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Do you want to add the type of identification for the departure means of transport?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = routes.AddIdentificationTypeYesNoController.onPageLoad(answers.lrn, mode, departureIndex).url,
-                          visuallyHiddenText = Some("if you want to add the type of identification for the departure means of transport"),
-                          attributes = Map("id" -> "change-transport-means-departure-add-identification-type")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Do you want to add the type of identification for the departure means of transport?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href =
+                          routes.AddIdentificationTypeYesNoController.onPageLoad(answers.lrn, mode, departureIndex).url,
+                        visuallyHiddenText =
+                          Some("if you want to add the type of identification for the departure means of transport"),
+                        attributes = Map("id" -> "change-transport-means-departure-add-identification-type")
                       )
                     )
                   )
                 )
+              )
           }
         }
       }
@@ -125,219 +128,209 @@ class DepartureTransportMeansAnswersHelperSpec extends SpecBase with AppWithDefa
 
     "departureAddIdentificationNumber" - {
       "must return None" - {
-        "when departureAddIdentificationNumber undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
-              val result = helper.departureAddIdentificationNumber
-              result must not be defined
+        "when departureAddIdentificationNumber undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
+            val result = helper.departureAddIdentificationNumber
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when AddIdentificationTypeYesNoPage defined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers
-                .setValue(AddIdentificationNumberYesNoPage(departureIndex), true)
+        "when AddIdentificationTypeYesNoPage defined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers
+              .setValue(AddIdentificationNumberYesNoPage(departureIndex), true)
 
-              val helper = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
-              val result = helper.departureAddIdentificationNumber
+            val helper = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
+            val result = helper.departureAddIdentificationNumber
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Do you want to add an identification for this vehicle?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = controllers.transportMeans.departure.routes.AddIdentificationNumberYesNoController
-                            .onPageLoad(answers.lrn, mode, departureIndex)
-                            .url,
-                          visuallyHiddenText = Some("if you want to add an identification for the departure means of transport"),
-                          attributes = Map("id" -> "change-transport-means-departure-add-identification-number")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Do you want to add an identification for this vehicle?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = controllers.transportMeans.departure.routes.AddIdentificationNumberYesNoController
+                          .onPageLoad(answers.lrn, mode, departureIndex)
+                          .url,
+                        visuallyHiddenText =
+                          Some("if you want to add an identification for the departure means of transport"),
+                        attributes = Map("id" -> "change-transport-means-departure-add-identification-number")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "departureAddNationality" - {
       "must return None" - {
-        "when departureAddNationality undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
-              val result = helper.departureAddNationality
-              result must not be defined
+        "when departureAddNationality undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
+            val result = helper.departureAddNationality
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when AddIdentificationTypeYesNoPage defined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val answers = emptyUserAnswers
-                .setValue(AddVehicleCountryYesNoPage(departureIndex), true)
+        "when AddIdentificationTypeYesNoPage defined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val answers = emptyUserAnswers
+              .setValue(AddVehicleCountryYesNoPage(departureIndex), true)
 
-              val helper = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
-              val result = helper.departureAddNationality
+            val helper = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
+            val result = helper.departureAddNationality
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Do you want to add the registered country for this vehicle?".toText),
-                  value = Value("Yes".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = controllers.transportMeans.departure.routes.AddVehicleCountryYesNoController.onPageLoad(answers.lrn, mode, departureIndex).url,
-                          visuallyHiddenText = Some("if you want to add the registered country for the departure means of transport"),
-                          attributes = Map("id" -> "change-transport-means-departure-add-nationality")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Do you want to add the registered country for this vehicle?".toText),
+                value = Value("Yes".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = controllers.transportMeans.departure.routes.AddVehicleCountryYesNoController
+                          .onPageLoad(answers.lrn, mode, departureIndex)
+                          .url,
+                        visuallyHiddenText =
+                          Some("if you want to add the registered country for the departure means of transport"),
+                        attributes = Map("id" -> "change-transport-means-departure-add-nationality")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "departureIdentificationType" - {
       "must return None" - {
-        "when departureIdentificationPage undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
-              val result = helper.departureIdentificationType
-              result must not be defined
+        "when departureIdentificationPage undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
+            val result = helper.departureIdentificationType
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when departureIdentificationPage is defined" in {
-          forAll(arbitrary[Mode], arbitrary[Identification]) {
-            (mode, departureIdentification) =>
-              val answers = emptyUserAnswers.setValue(IdentificationPage(departureIndex), departureIdentification)
-              val helper  = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
-              val result  = helper.departureIdentificationType
+        "when departureIdentificationPage is defined" in
+          forAll(arbitrary[Mode], arbitrary[Identification]) { (mode, departureIdentification) =>
+            val answers = emptyUserAnswers.setValue(IdentificationPage(departureIndex), departureIdentification)
+            val helper  = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
+            val result  = helper.departureIdentificationType
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Identification type".toText),
-                  value = Value(departureIdentification.asString.toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = controllers.transportMeans.departure.routes.IdentificationController.onPageLoad(answers.lrn, mode, departureIndex).url,
-                          visuallyHiddenText = Some("identification type for the departure means of transport"),
-                          attributes = Map("id" -> "change-transport-means-departure-identification")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Identification type".toText),
+                value = Value(departureIdentification.asString.toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = controllers.transportMeans.departure.routes.IdentificationController
+                          .onPageLoad(answers.lrn, mode, departureIndex)
+                          .url,
+                        visuallyHiddenText = Some("identification type for the departure means of transport"),
+                        attributes = Map("id" -> "change-transport-means-departure-identification")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "departureIdentificationNumber" - {
       "must return None" - {
-        "when departureIdentificationNumberPage is undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
-              val result = helper.departureIdentificationNumber
-              result must not be defined
+        "when departureIdentificationNumberPage is undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
+            val result = helper.departureIdentificationNumber
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when departureIdentificationNumberPage is defined" in {
-          forAll(arbitrary[Mode], arbitrary[String]) {
-            (mode, identificationNumber) =>
-              val answers = emptyUserAnswers.setValue(MeansIdentificationNumberPage(departureIndex), identificationNumber)
-              val helper  = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
-              val result  = helper.departureIdentificationNumber
+        "when departureIdentificationNumberPage is defined" in
+          forAll(arbitrary[Mode], arbitrary[String]) { (mode, identificationNumber) =>
+            val answers = emptyUserAnswers.setValue(MeansIdentificationNumberPage(departureIndex), identificationNumber)
+            val helper  = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
+            val result  = helper.departureIdentificationNumber
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Identification".toText),
-                  value = Value(s"$identificationNumber".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href =
-                            controllers.transportMeans.departure.routes.MeansIdentificationNumberController.onPageLoad(answers.lrn, mode, departureIndex).url,
-                          visuallyHiddenText = Some("identification for the departure means of transport"),
-                          attributes = Map("id" -> "change-transport-means-departure-identification-number")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Identification".toText),
+                value = Value(s"$identificationNumber".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = controllers.transportMeans.departure.routes.MeansIdentificationNumberController
+                          .onPageLoad(answers.lrn, mode, departureIndex)
+                          .url,
+                        visuallyHiddenText = Some("identification for the departure means of transport"),
+                        attributes = Map("id" -> "change-transport-means-departure-identification-number")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
 
     "departureNationality" - {
       "must return None" - {
-        "when VehicleCountryPage undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
-              val result = helper.departureNationality
-              result must not be defined
+        "when VehicleCountryPage undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = new DepartureTransportMeansAnswersHelper(emptyUserAnswers, mode, departureIndex)
+            val result = helper.departureNationality
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when VehicleCountryPage is defined" in {
-          forAll(arbitrary[Mode], arbitrary[Nationality]) {
-            (mode, nationality) =>
-              val answers = emptyUserAnswers.setValue(VehicleCountryPage(departureIndex), nationality)
-              val helper  = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
-              val result  = helper.departureNationality
+        "when VehicleCountryPage is defined" in
+          forAll(arbitrary[Mode], arbitrary[Nationality]) { (mode, nationality) =>
+            val answers = emptyUserAnswers.setValue(VehicleCountryPage(departureIndex), nationality)
+            val helper  = new DepartureTransportMeansAnswersHelper(answers, mode, departureIndex)
+            val result  = helper.departureNationality
 
-              result.value mustEqual
-                SummaryListRow(
-                  key = Key("Registered country".toText),
-                  value = Value(s"$nationality".toText),
-                  actions = Some(
-                    Actions(
-                      items = List(
-                        ActionItem(
-                          content = "Change".toText,
-                          href = controllers.transportMeans.departure.routes.VehicleCountryController.onPageLoad(answers.lrn, mode, departureIndex).url,
-                          visuallyHiddenText = Some("registered country for the departure means of transport"),
-                          attributes = Map("id" -> "change-transport-means-departure-vehicle-nationality")
-                        )
+            result.value mustEqual
+              SummaryListRow(
+                key = Key("Registered country".toText),
+                value = Value(s"$nationality".toText),
+                actions = Some(
+                  Actions(
+                    items = List(
+                      ActionItem(
+                        content = "Change".toText,
+                        href = controllers.transportMeans.departure.routes.VehicleCountryController
+                          .onPageLoad(answers.lrn, mode, departureIndex)
+                          .url,
+                        visuallyHiddenText = Some("registered country for the departure means of transport"),
+                        attributes = Map("id" -> "change-transport-means-departure-vehicle-nationality")
                       )
                     )
                   )
                 )
+              )
           }
-        }
       }
     }
   }
+
 }

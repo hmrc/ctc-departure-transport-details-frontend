@@ -25,19 +25,21 @@ import views.html.transportMeans.departure.AddIdentificationNumberYesNoView
 class AddIdentificationNumberYesNoViewSpec extends YesNoViewBehaviours {
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[AddIdentificationNumberYesNoView].apply(form, lrn, NormalMode, departureIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[AddIdentificationNumberYesNoView]
+      .apply(form, lrn, NormalMode, departureIndex)(fakeRequest, messages)
 
   override val prefix: String = "transportMeans.departure.addIdentificationNumberYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Departure means of transport")
+  behave.like(pageWithSectionCaption("Transport details - Departure means of transport"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

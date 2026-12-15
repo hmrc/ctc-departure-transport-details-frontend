@@ -29,19 +29,24 @@ class AddAdditionalInformationYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "additionalInformation.addAdditionalInformationYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Additional information")
+  behave.like(pageWithSectionCaption("Transport details - Additional information"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This can be any other information you want to declare, such as a contact, any safety risks or further descriptions.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This can be any other information you want to declare, such as a contact, any safety risks or further descriptions."
+    )
+  )
 
-  behave like pageWithHint("Adding additional information is optional.")
+  behave.like(pageWithHint("Adding additional information is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

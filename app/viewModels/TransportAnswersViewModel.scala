@@ -29,8 +29,8 @@ case class TransportAnswersViewModel(sections: Seq[Section])
 object TransportAnswersViewModel {
 
   class TransportAnswersViewModelProvider @Inject() (
-    transportMeansAnswersViewModelProvider: TransportMeansAnswersViewModelProvider,
-    implicit val config: FrontendAppConfig
+      transportMeansAnswersViewModelProvider: TransportMeansAnswersViewModelProvider,
+      implicit val config: FrontendAppConfig
   ) {
 
     // scalastyle:off method.length
@@ -128,5 +128,7 @@ object TransportAnswersViewModel {
       new TransportAnswersViewModel(sections)
     }
     // scalastyle:on method.length
+
   }
+
 }

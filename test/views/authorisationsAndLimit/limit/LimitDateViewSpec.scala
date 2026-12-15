@@ -41,19 +41,19 @@ class LimitDateViewSpec extends DateInputViewBehaviours {
 
   override val prefix: String = "authorisationsAndLimit.limit.limitDate"
 
-  behave like pageWithTitle(officeOfDestination)
+  behave.like(pageWithTitle(officeOfDestination))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Authorisations")
+  behave.like(pageWithSectionCaption("Transport details - Authorisations"))
 
-  behave like pageWithHeading(officeOfDestination)
+  behave.like(pageWithHeading(officeOfDestination))
 
-  behave like pageWithContent("p", "This has to be before 15 08 2022.")
+  behave.like(pageWithContent("p", "This has to be before 15 08 2022."))
 
-  behave like pageWithoutHint()
+  behave.like(pageWithoutHint())
 
-  behave like pageWithDateInput()
+  behave.like(pageWithDateInput())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

@@ -25,61 +25,54 @@ class SupplyChainActorTypeSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   "SupplyChainActorType" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val supplyChainActorType = SupplyChainActorType(code, description)
-          Json.toJson(supplyChainActorType) mustEqual Json.parse(s"""
-                                                            |{
-                                                            |  "role": "$code",
-                                                            |  "description": "$description"
-                                                            |}
-                                                            |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val supplyChainActorType = SupplyChainActorType(code, description)
+        Json.toJson(supplyChainActorType) mustEqual Json.parse(s"""
+                                                                  |{
+                                                                  |  "role": "$code",
+                                                                  |  "description": "$description"
+                                                                  |}
+                                                                  |""".stripMargin)
       }
-    }
 
-    "must deserialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val supplyChainActorType = SupplyChainActorType(code, description)
-          Json
-            .parse(s"""
-                       |{
-                       |  "key": "$code",
-                       |  "value": "$description"
-                       |}
-                       |""".stripMargin)
-            .as[SupplyChainActorType](SupplyChainActorType.reads) mustEqual supplyChainActorType
+    "must deserialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val supplyChainActorType = SupplyChainActorType(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "key": "$code",
+                    |  "value": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[SupplyChainActorType](SupplyChainActorType.reads) mustEqual supplyChainActorType
       }
-    }
 
-    "must read from mongo" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val country = SupplyChainActorType(code, description)
-          Json
-            .parse(s"""
-                 | {
-                 | "role" :"$code",
-                 | "description": "$description"
-                 | }
-                 |""".stripMargin)
-            .as[SupplyChainActorType] mustEqual country
+    "must read from mongo" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val country = SupplyChainActorType(code, description)
+        Json
+          .parse(s"""
+                    | {
+                    | "role" :"$code",
+                    | "description": "$description"
+                    | }
+                    |""".stripMargin)
+          .as[SupplyChainActorType] mustEqual country
 
       }
-    }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val supplyChainActorType = SupplyChainActorType(code, description)
-          supplyChainActorType.toString mustEqual s"$description"
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val supplyChainActorType = SupplyChainActorType(code, description)
+        supplyChainActorType.toString mustEqual s"$description"
       }
-    }
 
     "when description contains raw HTML" in {
       val supplyChainActorType = SupplyChainActorType("test", "one &amp; two")
       supplyChainActorType.toString mustEqual "one & two"
     }
   }
+
 }

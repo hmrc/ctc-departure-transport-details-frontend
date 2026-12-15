@@ -96,35 +96,34 @@ class TransportMeansActiveDomainSpec extends SpecBase with Generators with Scala
 
         "and security detail type is 1 and inland mode is Air" in {
           val securityGen = arbitrary[String](arbitrarySomeSecurityDetailsType)
-          forAll(securityGen) {
-            securityType =>
-              val userAnswers = emptyUserAnswers
-                .setValue(SecurityDetailsTypePage, securityType)
-                .setValue(BorderModeOfTransportPage, BorderMode("4", "Air"))
-                .setValue(IdentificationPage(index), identification)
-                .setValue(IdentificationNumberPage(index), identificationNumber)
-                .setValue(NationalityPage(index), nationality)
-                .setValue(CustomsOfficeActiveBorderPage(index), customsOffice)
-                .setValue(ConveyanceReferenceNumberPage(index), conveyanceNumber)
+          forAll(securityGen) { securityType =>
+            val userAnswers = emptyUserAnswers
+              .setValue(SecurityDetailsTypePage, securityType)
+              .setValue(BorderModeOfTransportPage, BorderMode("4", "Air"))
+              .setValue(IdentificationPage(index), identification)
+              .setValue(IdentificationNumberPage(index), identificationNumber)
+              .setValue(NationalityPage(index), nationality)
+              .setValue(CustomsOfficeActiveBorderPage(index), customsOffice)
+              .setValue(ConveyanceReferenceNumberPage(index), conveyanceNumber)
 
-              val expectedResult = TransportMeansActiveDomain(
-                identification = identification,
-                identificationNumber = identificationNumber,
-                nationality = nationality,
-                customsOffice = customsOffice,
-                conveyanceReferenceNumber = Some(conveyanceNumber)
-              )(index)
+            val expectedResult = TransportMeansActiveDomain(
+              identification = identification,
+              identificationNumber = identificationNumber,
+              nationality = nationality,
+              customsOffice = customsOffice,
+              conveyanceReferenceNumber = Some(conveyanceNumber)
+            )(index)
 
-              val result = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers)
+            val result = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                IdentificationPage(index),
-                IdentificationNumberPage(index),
-                NationalityPage(index),
-                CustomsOfficeActiveBorderPage(index),
-                ConveyanceReferenceNumberPage(index)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              IdentificationPage(index),
+              IdentificationNumberPage(index),
+              NationalityPage(index),
+              CustomsOfficeActiveBorderPage(index),
+              ConveyanceReferenceNumberPage(index)
+            )
           }
         }
       }
@@ -132,19 +131,17 @@ class TransportMeansActiveDomainSpec extends SpecBase with Generators with Scala
 
     "can not be parsed from user answers" - {
       "when border mode is answered" - {
-        "must go to identification type" in {
-          forAll(arbitrary[BorderMode]) {
-            borderModeOfTransport =>
-              val userAnswers = emptyUserAnswers.setValue(BorderModeOfTransportPage, borderModeOfTransport)
+        "must go to identification type" in
+          forAll(arbitrary[BorderMode]) { borderModeOfTransport =>
+            val userAnswers = emptyUserAnswers.setValue(BorderModeOfTransportPage, borderModeOfTransport)
 
-              val result = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers)
+            val result = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers)
 
-              result.left.value.page mustEqual IdentificationPage(index)
-              result.left.value.pages mustEqual Seq(
-                IdentificationPage(index)
-              )
+            result.left.value.page mustEqual IdentificationPage(index)
+            result.left.value.pages mustEqual Seq(
+              IdentificationPage(index)
+            )
           }
-        }
       }
 
       "when nationality is unanswered" in {
@@ -182,66 +179,43 @@ class TransportMeansActiveDomainSpec extends SpecBase with Generators with Scala
 
       "when security is in set {1,2,3}" - {
         "and border mode of transport is 4 (Air)" in {
-          val securityGen       = arbitrary[String](arbitrarySomeSecurityDetailsType)
-          val identificationGen = Gen.oneOf(Identification("40", "IATA flight number"), Identification("41", "Registration number of an aircraft"))
-          forAll(securityGen, identificationGen) {
-            (securityType, identification) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(SecurityDetailsTypePage, securityType)
-                .setValue(BorderModeOfTransportPage, BorderMode("4", "Air"))
-                .setValue(IdentificationPage(index), identification)
-                .setValue(IdentificationNumberPage(index), identificationNumber)
-                .setValue(NationalityPage(index), nationality)
-                .setValue(CustomsOfficeActiveBorderPage(index), customsOffice)
+          val securityGen = arbitrary[String](arbitrarySomeSecurityDetailsType)
+          val identificationGen = Gen.oneOf(
+            Identification("40", "IATA flight number"),
+            Identification("41", "Registration number of an aircraft")
+          )
+          forAll(securityGen, identificationGen) { (securityType, identification) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(SecurityDetailsTypePage, securityType)
+              .setValue(BorderModeOfTransportPage, BorderMode("4", "Air"))
+              .setValue(IdentificationPage(index), identification)
+              .setValue(IdentificationNumberPage(index), identificationNumber)
+              .setValue(NationalityPage(index), nationality)
+              .setValue(CustomsOfficeActiveBorderPage(index), customsOffice)
 
-              val result = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers)
+            val result = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers)
 
-              result.left.value.page mustEqual ConveyanceReferenceNumberPage(index)
-              result.left.value.pages mustEqual Seq(
-                IdentificationPage(index),
-                IdentificationNumberPage(index),
-                NationalityPage(index),
-                CustomsOfficeActiveBorderPage(index),
-                ConveyanceReferenceNumberPage(index)
-              )
+            result.left.value.page mustEqual ConveyanceReferenceNumberPage(index)
+            result.left.value.pages mustEqual Seq(
+              IdentificationPage(index),
+              IdentificationNumberPage(index),
+              NationalityPage(index),
+              CustomsOfficeActiveBorderPage(index),
+              ConveyanceReferenceNumberPage(index)
+            )
           }
         }
 
         "and border mode of transport is not 4 (Air)" in {
-          val securityGen       = arbitrary[String](arbitrarySomeSecurityDetailsType)
-          val borderModeGen     = arbitrary[Option[BorderMode]](arbitraryOptionalNonAirBorderModeOfTransport).sample.value
-          val identificationGen = Gen.oneOf(Identification("40", "IATA flight number"), Identification("41", "Registration number of an aircraft"))
-          forAll(securityGen, borderModeGen, identificationGen) {
-            (securityType, borderMode, identification) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(SecurityDetailsTypePage, securityType)
-                .setValue(BorderModeOfTransportPage, borderMode)
-                .setValue(IdentificationPage(index), identification)
-                .setValue(IdentificationNumberPage(index), identificationNumber)
-                .setValue(NationalityPage(index), nationality)
-                .setValue(CustomsOfficeActiveBorderPage(index), customsOffice)
-
-              val result = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers)
-
-              result.left.value.page mustEqual ConveyanceReferenceNumberYesNoPage(index)
-              result.left.value.pages mustEqual Seq(
-                IdentificationPage(index),
-                IdentificationNumberPage(index),
-                NationalityPage(index),
-                CustomsOfficeActiveBorderPage(index),
-                ConveyanceReferenceNumberYesNoPage(index)
-              )
-          }
-        }
-      }
-
-      "when security is 0 (No security)" in {
-        val borderModeGen     = arbitrary[BorderMode]
-        val identificationGen = arbitrary[Identification]
-        forAll(borderModeGen, identificationGen) {
-          (borderMode, identification) =>
+          val securityGen   = arbitrary[String](arbitrarySomeSecurityDetailsType)
+          val borderModeGen = arbitrary[Option[BorderMode]](arbitraryOptionalNonAirBorderModeOfTransport).sample.value
+          val identificationGen = Gen.oneOf(
+            Identification("40", "IATA flight number"),
+            Identification("41", "Registration number of an aircraft")
+          )
+          forAll(securityGen, borderModeGen, identificationGen) { (securityType, borderMode, identification) =>
             val userAnswers = emptyUserAnswers
-              .setValue(SecurityDetailsTypePage, NoSecurityDetails)
+              .setValue(SecurityDetailsTypePage, securityType)
               .setValue(BorderModeOfTransportPage, borderMode)
               .setValue(IdentificationPage(index), identification)
               .setValue(IdentificationNumberPage(index), identificationNumber)
@@ -258,37 +232,63 @@ class TransportMeansActiveDomainSpec extends SpecBase with Generators with Scala
               CustomsOfficeActiveBorderPage(index),
               ConveyanceReferenceNumberYesNoPage(index)
             )
+          }
+        }
+      }
+
+      "when security is 0 (No security)" in {
+        val borderModeGen     = arbitrary[BorderMode]
+        val identificationGen = arbitrary[Identification]
+        forAll(borderModeGen, identificationGen) { (borderMode, identification) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(SecurityDetailsTypePage, NoSecurityDetails)
+            .setValue(BorderModeOfTransportPage, borderMode)
+            .setValue(IdentificationPage(index), identification)
+            .setValue(IdentificationNumberPage(index), identificationNumber)
+            .setValue(NationalityPage(index), nationality)
+            .setValue(CustomsOfficeActiveBorderPage(index), customsOffice)
+
+          val result = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers)
+
+          result.left.value.page mustEqual ConveyanceReferenceNumberYesNoPage(index)
+          result.left.value.pages mustEqual Seq(
+            IdentificationPage(index),
+            IdentificationNumberPage(index),
+            NationalityPage(index),
+            CustomsOfficeActiveBorderPage(index),
+            ConveyanceReferenceNumberYesNoPage(index)
+          )
         }
       }
 
       "when conveyance reference number needs to be answered" in {
         val borderModeGen     = arbitrary[BorderMode]
         val identificationGen = arbitrary[Identification]
-        forAll(borderModeGen, identificationGen) {
-          (borderMode, identification) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(SecurityDetailsTypePage, NoSecurityDetails)
-              .setValue(BorderModeOfTransportPage, borderMode)
-              .setValue(IdentificationPage(index), identification)
-              .setValue(IdentificationNumberPage(index), identificationNumber)
-              .setValue(NationalityPage(index), nationality)
-              .setValue(CustomsOfficeActiveBorderPage(index), customsOffice)
-              .setValue(ConveyanceReferenceNumberYesNoPage(index), true)
+        forAll(borderModeGen, identificationGen) { (borderMode, identification) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(SecurityDetailsTypePage, NoSecurityDetails)
+            .setValue(BorderModeOfTransportPage, borderMode)
+            .setValue(IdentificationPage(index), identification)
+            .setValue(IdentificationNumberPage(index), identificationNumber)
+            .setValue(NationalityPage(index), nationality)
+            .setValue(CustomsOfficeActiveBorderPage(index), customsOffice)
+            .setValue(ConveyanceReferenceNumberYesNoPage(index), true)
 
-            val result = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers)
+          val result = TransportMeansActiveDomain.userAnswersReader(index).apply(Nil).run(userAnswers)
 
-            result.left.value.page mustEqual ConveyanceReferenceNumberPage(index)
-            result.left.value.pages mustEqual Seq(
-              IdentificationPage(index),
-              IdentificationNumberPage(index),
-              NationalityPage(index),
-              CustomsOfficeActiveBorderPage(index),
-              ConveyanceReferenceNumberYesNoPage(index),
-              ConveyanceReferenceNumberPage(index)
-            )
+          result.left.value.page mustEqual ConveyanceReferenceNumberPage(index)
+          result.left.value.pages mustEqual Seq(
+            IdentificationPage(index),
+            IdentificationNumberPage(index),
+            NationalityPage(index),
+            CustomsOfficeActiveBorderPage(index),
+            ConveyanceReferenceNumberYesNoPage(index),
+            ConveyanceReferenceNumberPage(index)
+          )
         }
       }
     }
 
   }
+
 }

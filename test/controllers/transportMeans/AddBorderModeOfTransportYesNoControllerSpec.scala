@@ -34,10 +34,12 @@ import scala.concurrent.Future
 
 class AddBorderModeOfTransportYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                            = new YesNoFormProvider()
-  private val form                                    = formProvider("transportMeans.addBorderModeOfTransportYesNo")
-  private val mode                                    = NormalMode
-  private lazy val addBorderModeOfTransportYesNoRoute = routes.AddBorderModeOfTransportYesNoController.onPageLoad(lrn, mode).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("transportMeans.addBorderModeOfTransportYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addBorderModeOfTransportYesNoRoute =
+    routes.AddBorderModeOfTransportYesNoController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -140,4 +142,5 @@ class AddBorderModeOfTransportYesNoControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

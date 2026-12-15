@@ -42,7 +42,10 @@ class CheckYourAnswersControllerSpec extends SpecBase with AppWithDefaultMockFix
     super
       .guiceApplicationBuilder()
       .overrides(bind[ActiveBorderAnswersViewModelProvider].toInstance(mockViewModelProvider))
-      .overrides(bind(classOf[TransportMeansActiveListNavigatorProvider]).toInstance(fakeTransportMeansActiveListNavigatorProvider))
+      .overrides(
+        bind(classOf[TransportMeansActiveListNavigatorProvider])
+          .toInstance(fakeTransportMeansActiveListNavigatorProvider)
+      )
 
   "CheckYourAnswers Controller" - {
 
@@ -90,4 +93,5 @@ class CheckYourAnswersControllerSpec extends SpecBase with AppWithDefaultMockFix
       redirectLocation(result).value mustEqual onwardRoute.url
     }
   }
+
 }

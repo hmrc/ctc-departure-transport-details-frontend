@@ -36,13 +36,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ContainerIdentificationNumberController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: EquipmentNavigatorProvider,
-  formProvider: ContainerIdentificationNumberFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: ContainerIdentificationNumberView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: EquipmentNavigatorProvider,
+    formProvider: ContainerIdentificationNumberFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: ContainerIdentificationNumberView
 )(implicit ec: ExecutionContext, appConfig: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -50,7 +50,9 @@ class ContainerIdentificationNumberController @Inject() (
   private def form(equipmentIndex: Index)(implicit request: DataRequest[?]): Form[String] =
     formProvider("equipment.index.containerIdentificationNumber", otherContainerIdentificationNumbers(equipmentIndex))
 
-  private def otherContainerIdentificationNumbers(equipmentIndex: Index)(implicit request: DataRequest[?]): Seq[String] = {
+  private def otherContainerIdentificationNumbers(
+      equipmentIndex: Index
+  )(implicit request: DataRequest[?]): Seq[String] = {
     val numberOfEquipments = request.userAnswers.get(EquipmentsSection).length
     (0 until numberOfEquipments)
       .map(Index(_))
@@ -59,17 +61,17 @@ class ContainerIdentificationNumberController @Inject() (
       .flatMap(request.userAnswers.get(_))
   }
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val preparedForm = request.userAnswers.get(ContainerIdentificationNumberPage(equipmentIndex)) match {
         case None        => form(equipmentIndex)
         case Some(value) => form(equipmentIndex).fill(value)
       }
       Ok(view(preparedForm, lrn, mode, equipmentIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, equipmentIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       form(equipmentIndex)
         .bindFromRequest()
         .fold(
@@ -86,5 +88,6 @@ class ContainerIdentificationNumberController @Inject() (
               .navigate()
           }
         )
-  }
+    }
+
 }

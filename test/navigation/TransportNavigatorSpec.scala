@@ -30,17 +30,16 @@ class TransportNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with
   "Transport Navigator" - {
 
     "when answers complete" - {
-      "must redirect to transport check your answers" in {
-        forAll(arbitraryTransportAnswers(emptyUserAnswers), arbitrary[Mode]) {
-          (answers, mode) =>
-            val navigatorProvider = new TransportNavigatorProviderImpl()(mockFrontendAppConfig)
-            val navigator         = navigatorProvider.apply(mode)
+      "must redirect to transport check your answers" in
+        forAll(arbitraryTransportAnswers(emptyUserAnswers), arbitrary[Mode]) { (answers, mode) =>
+          val navigatorProvider = new TransportNavigatorProviderImpl()(mockFrontendAppConfig)
+          val navigator         = navigatorProvider.apply(mode)
 
-            navigator
-              .nextPage(answers, None)
-              .mustEqual(controllers.routes.TransportAnswersController.onPageLoad(answers.lrn))
+          navigator
+            .nextPage(answers, None)
+            .mustEqual(controllers.routes.TransportAnswersController.onPageLoad(answers.lrn))
         }
-      }
     }
   }
+
 }

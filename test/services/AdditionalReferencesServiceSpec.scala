@@ -34,11 +34,18 @@ class AdditionalReferencesServiceSpec extends SpecBase with BeforeAndAfterEach w
   private val mockRefDataConnector: ReferenceDataConnector = mock[ReferenceDataConnector]
   private val service                                      = new AdditionalReferencesService(mockRefDataConnector)
 
-  private val additionalReference1: AdditionalReferenceType = AdditionalReferenceType("Y015", "The rough diamonds are contained in tamper-resistant containers")
-  private val additionalReference2: AdditionalReferenceType = AdditionalReferenceType("C658", "Consignor / exporter (AEO certificate number)")
+  private val additionalReference1: AdditionalReferenceType =
+    AdditionalReferenceType("Y015", "The rough diamonds are contained in tamper-resistant containers")
+
+  private val additionalReference2: AdditionalReferenceType =
+    AdditionalReferenceType("C658", "Consignor / exporter (AEO certificate number)")
 
   private val additionalReference3: AdditionalReferenceType =
-    AdditionalReferenceType("Y016", "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009")
+    AdditionalReferenceType(
+      "Y016",
+      "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
+    )
+
   private val additionalReferences = NonEmptySet.of(additionalReference2, additionalReference1, additionalReference3)
 
   override def beforeEach(): Unit = {
@@ -61,4 +68,5 @@ class AdditionalReferencesServiceSpec extends SpecBase with BeforeAndAfterEach w
       }
     }
   }
+
 }

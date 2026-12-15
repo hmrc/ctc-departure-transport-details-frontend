@@ -26,7 +26,11 @@ import play.api.i18n.Messages
 
 import javax.inject.Inject
 
-case class IdentificationViewModel(identification: Option[Identification], departureIndex: Index, inlandMode: Option[InlandMode]) {
+case class IdentificationViewModel(
+    identification: Option[Identification],
+    departureIndex: Index,
+    inlandMode: Option[InlandMode]
+) {
 
   val prefix: String = "transportMeans.departure.identification"
 
@@ -43,6 +47,7 @@ case class IdentificationViewModel(identification: Option[Identification], depar
     case (Some(InlandMode(Road, _)), _)        => Some(paragraph2)
     case _                                     => None
   }
+
 }
 
 object IdentificationViewModel {
@@ -50,6 +55,12 @@ object IdentificationViewModel {
   class IdentificationViewModelProvider @Inject() () {
 
     def apply(userAnswers: UserAnswers, departureIndex: Index): IdentificationViewModel =
-      new IdentificationViewModel(userAnswers.get(IdentificationPage(departureIndex)), departureIndex, userAnswers.get(InlandModePage))
+      new IdentificationViewModel(
+        userAnswers.get(IdentificationPage(departureIndex)),
+        departureIndex,
+        userAnswers.get(InlandModePage)
+      )
+
   }
+
 }

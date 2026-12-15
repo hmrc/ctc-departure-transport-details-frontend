@@ -28,4 +28,5 @@ class AddAnotherAdditionalInformationPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddAnotherAdditionalInformationPage)
   }
+
 }

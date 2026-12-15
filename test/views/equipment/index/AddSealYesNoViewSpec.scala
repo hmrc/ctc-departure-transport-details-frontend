@@ -31,17 +31,17 @@ class AddSealYesNoViewSpec extends YesNoViewBehaviours {
 
   private val paragraph: String = "You can only add a seal if you are authorised to use customs seals."
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Transport equipment")
+  behave.like(pageWithSectionCaption("Transport details - Transport equipment"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
-  behave like pageWithContent(doc, "p", paragraph)
+  behave.like(pageWithContent(doc, "p", paragraph))
 }

@@ -21,7 +21,7 @@ import config.Constants.AuthorisationType.*
 import models.{DynamicEnumerableType, Radioable}
 import org.apache.commons.text.StringEscapeUtils
 import play.api.i18n.Messages
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 import models.reference.RichComparison
 import play.api.libs.functional.syntax.toFunctionalBuilderOps
 
@@ -42,17 +42,17 @@ case class AuthorisationType(code: String, description: String) extends Radioabl
       case TRD => messages(s"$messageKeyPrefix.forDisplay.TRD")
       case _   => code
     }
+
 }
 
 object AuthorisationType extends DynamicEnumerableType[AuthorisationType] {
 
   val reads: Reads[AuthorisationType] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(AuthorisationType.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(AuthorisationType.apply)
 
   implicit val format: Format[AuthorisationType] = Json.format[AuthorisationType]
 
-  implicit val order: Order[AuthorisationType] = (x: AuthorisationType, y: AuthorisationType) => (x, y).compareBy(_.code)
+  implicit val order: Order[AuthorisationType] = (x: AuthorisationType, y: AuthorisationType) =>
+    (x, y).compareBy(_.code)
+
 }

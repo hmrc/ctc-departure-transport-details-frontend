@@ -29,19 +29,19 @@ class AddLimitDateYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "authorisationsAndLimit.limit.addLimitDateYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Transport details - Authorisations")
+  behave.like(pageWithSectionCaption("Transport details - Authorisations"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is the latest date you expect the transit to arrive.")
+  behave.like(pageWithContent("p", "This is the latest date you expect the transit to arrive."))
 
-  behave like pageWithHint("Adding the arrival date is optional.")
+  behave.like(pageWithHint("Adding the arrival date is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

@@ -27,10 +27,12 @@ import uk.gov.hmrc.http.HeaderCarrier
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class AuthorisationTypesService @Inject() (referenceDataConnector: ReferenceDataConnector)(implicit ec: ExecutionContext) {
+class AuthorisationTypesService @Inject() (referenceDataConnector: ReferenceDataConnector)(
+    implicit ec: ExecutionContext
+) {
 
-  def getAuthorisationTypes(userAnswers: UserAnswers, index: Option[Index])(implicit
-    hc: HeaderCarrier
+  def getAuthorisationTypes(userAnswers: UserAnswers, index: Option[Index])(
+      implicit hc: HeaderCarrier
   ): Future[Seq[AuthorisationType]] =
     getAuthorisationTypes()
       .map(_.toSeq)
@@ -38,18 +40,20 @@ class AuthorisationTypesService @Inject() (referenceDataConnector: ReferenceData
       .map(_.filterNot(_.isACR))
 
   private def filter(
-    authorisationTypes: Seq[AuthorisationType],
-    userAnswers: UserAnswers,
-    index: Option[Index]
+      authorisationTypes: Seq[AuthorisationType],
+      userAnswers: UserAnswers,
+      index: Option[Index]
   ): Seq[AuthorisationType] = {
     val numberOfAuthorisations = userAnswers.getArraySize(AuthorisationsSection)
-    val authorisationTypesEntered = (0 until numberOfAuthorisations).map(Index(_)).foldLeft[Seq[AuthorisationType]](Nil) {
-      (acc, authorisationIndex) =>
-        userAnswers.get(AuthorisationTypePage(authorisationIndex)) orElse userAnswers.get(InferredAuthorisationTypePage(authorisationIndex)) match {
+    val authorisationTypesEntered =
+      (0 until numberOfAuthorisations).map(Index(_)).foldLeft[Seq[AuthorisationType]](Nil) { (acc, authorisationIndex) =>
+        userAnswers
+          .get(AuthorisationTypePage(authorisationIndex))
+          .orElse(userAnswers.get(InferredAuthorisationTypePage(authorisationIndex))) match {
           case Some(value) if !index.contains(authorisationIndex) => acc :+ value
           case _                                                  => acc
         }
-    }
+      }
     authorisationTypes.diff(authorisationTypesEntered)
   }
 

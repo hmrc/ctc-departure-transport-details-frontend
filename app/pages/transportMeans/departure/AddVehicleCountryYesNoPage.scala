@@ -39,4 +39,5 @@ case class AddVehicleCountryYesNoPage(departureIndex: Index) extends QuestionPag
       case Some(false) => userAnswers.remove(VehicleCountryPage(departureIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

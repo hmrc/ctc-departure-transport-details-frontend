@@ -28,7 +28,11 @@ import pages.transportMeans.*
 import play.api.libs.json.{JsArray, Json}
 import viewModels.transportMeans.TransportMeansAnswersViewModel.TransportMeansAnswersViewModelProvider
 
-class TransportMeansAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class TransportMeansAnswersViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val mode = arbitrary[Mode].sample.value
 
@@ -65,21 +69,18 @@ class TransportMeansAnswersViewModelSpec extends SpecBase with AppWithDefaultMoc
 
       "when 1 or more were added" in {
         val initialAnswers = emptyUserAnswers.setValue(AddDepartureTransportMeansYesNoPage, true)
-        forAll(arbitrary[Mode], Gen.choose(1, frontendAppConfig.maxDepartureTransportMeans)) {
-          (mode, amount) =>
-            val userAnswersGen = (0 until amount).foldLeft(Gen.const(initialAnswers)) {
-              (acc, i) =>
-                acc.flatMap(arbitraryTransportMeansDepartureAnswers(_, Index(i)))
-            }
-            forAll(userAnswersGen) {
-              userAnswers =>
-                val viewModelProvider = new TransportMeansAnswersViewModelProvider()
-                val result            = viewModelProvider.apply(userAnswers, mode)(messages)
-                val section           = result.sections(1)
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual amount + 1
-                section.addAnotherLink must be(defined)
-            }
+        forAll(arbitrary[Mode], Gen.choose(1, frontendAppConfig.maxDepartureTransportMeans)) { (mode, amount) =>
+          val userAnswersGen = (0 until amount).foldLeft(Gen.const(initialAnswers)) { (acc, i) =>
+            acc.flatMap(arbitraryTransportMeansDepartureAnswers(_, Index(i)))
+          }
+          forAll(userAnswersGen) { userAnswers =>
+            val viewModelProvider = new TransportMeansAnswersViewModelProvider()
+            val result            = viewModelProvider.apply(userAnswers, mode)(messages)
+            val section           = result.sections(1)
+            section.sectionTitle.get mustEqual sectionTitle
+            section.rows.size mustEqual amount + 1
+            section.addAnotherLink must be(defined)
+          }
         }
       }
     }
@@ -118,21 +119,18 @@ class TransportMeansAnswersViewModelSpec extends SpecBase with AppWithDefaultMoc
 
         "when 1 or more were added" in {
           val initialAnswers = baseAnswers.setValue(AddActiveBorderTransportMeansYesNoPage, true)
-          forAll(arbitrary[Mode], Gen.choose(1, frontendAppConfig.maxActiveBorderTransports)) {
-            (mode, amount) =>
-              val userAnswersGen = (0 until amount).foldLeft(Gen.const(initialAnswers)) {
-                (acc, i) =>
-                  acc.flatMap(arbitraryTransportMeansActiveAnswers(_, Index(i)))
-              }
-              forAll(userAnswersGen) {
-                userAnswers =>
-                  val viewModelProvider = new TransportMeansAnswersViewModelProvider()
-                  val result            = viewModelProvider.apply(userAnswers, mode)(messages)
-                  val section           = result.sections(3)
-                  section.sectionTitle.get mustEqual sectionTitle
-                  section.rows.size mustEqual amount + 1
-                  section.addAnotherLink must be(defined)
-              }
+          forAll(arbitrary[Mode], Gen.choose(1, frontendAppConfig.maxActiveBorderTransports)) { (mode, amount) =>
+            val userAnswersGen = (0 until amount).foldLeft(Gen.const(initialAnswers)) { (acc, i) =>
+              acc.flatMap(arbitraryTransportMeansActiveAnswers(_, Index(i)))
+            }
+            forAll(userAnswersGen) { userAnswers =>
+              val viewModelProvider = new TransportMeansAnswersViewModelProvider()
+              val result            = viewModelProvider.apply(userAnswers, mode)(messages)
+              val section           = result.sections(3)
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual amount + 1
+              section.addAnotherLink must be(defined)
+            }
           }
         }
       }
@@ -152,19 +150,19 @@ class TransportMeansAnswersViewModelSpec extends SpecBase with AppWithDefaultMoc
         "when 1 was added" in {
           val initialAnswers = emptyUserAnswers.setValue(AddActiveBorderTransportMeansYesNoPage, true)
           val userAnswersGen = arbitraryTransportMeansActiveAnswers(initialAnswers, index)
-          forAll(arbitrary[Mode], userAnswersGen) {
-            (mode, userAnswers) =>
-              val viewModelProvider = new TransportMeansAnswersViewModelProvider()
-              val result            = viewModelProvider.apply(userAnswers, mode)(messages)
-              val section           = result.sections(3)
-              section.sectionTitle.get mustEqual sectionTitle
-              section.rows.size must be > 1
-              section.rows.head.key.value mustEqual "Do you want to add identification for this vehicle?"
-              section.addAnotherLink must not be defined
+          forAll(arbitrary[Mode], userAnswersGen) { (mode, userAnswers) =>
+            val viewModelProvider = new TransportMeansAnswersViewModelProvider()
+            val result            = viewModelProvider.apply(userAnswers, mode)(messages)
+            val section           = result.sections(3)
+            section.sectionTitle.get mustEqual sectionTitle
+            section.rows.size must be > 1
+            section.rows.head.key.value mustEqual "Do you want to add identification for this vehicle?"
+            section.addAnotherLink must not be defined
           }
         }
       }
 
     }
   }
+
 }

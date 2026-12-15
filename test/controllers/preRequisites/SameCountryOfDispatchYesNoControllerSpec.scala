@@ -34,10 +34,12 @@ import scala.concurrent.Future
 
 class SameCountryOfDispatchYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                         = new YesNoFormProvider()
-  private val form                                 = formProvider("preRequisites.sameCountryOfDispatchYesNo")
-  private val mode                                 = NormalMode
-  private lazy val sameCountryOfDispatchYesNoRoute = routes.SameCountryOfDispatchYesNoController.onPageLoad(lrn, mode).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("preRequisites.sameCountryOfDispatchYesNo")
+  private val mode         = NormalMode
+
+  private lazy val sameCountryOfDispatchYesNoRoute =
+    routes.SameCountryOfDispatchYesNoController.onPageLoad(lrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -142,4 +144,5 @@ class SameCountryOfDispatchYesNoControllerSpec extends SpecBase with AppWithDefa
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }
